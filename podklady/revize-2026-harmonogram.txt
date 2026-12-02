@@ -1,0 +1,113 @@
+Út 01.09. | Jevíčko | Jevíčko 10 H (den 1/2)
+St 02.09. | Jevíčko | Jevíčko 10 H (den 2/2)
+St 02.09. | Moravská Třebová | Moravská Třebová 12 H (den 1/3)
+St 02.09. | Polička, pracoviště Litomyšl | Strakov 10 H 
+Čt 03.09. | Moravská Třebová | Moravská Třebová 12 H (den 2/3)
+Pá 04.09. | Jevíčko | Víska u Jevíčka 3 H 
+Pá 04.09. | Moravská Třebová | Moravská Třebová 12 H (den 3/3)
+Pá 04.09. | Moravská Třebová, pracoviště Svitavy | Opatovec 8 H 
+Po 07.09. | Polička | Polička 13 H (den 1/6)
+Po 07.09. | Polička, pracoviště Litomyšl | Janov 9 H (den 1/2)
+Út 08.09. | Jevíčko | Chornice 5 H 
+Út 08.09. | Moravská Třebová | Boršov 9 H 
+Út 08.09. | Polička | Polička 14 H (den 2/6)
+Út 08.09. | Polička, pracoviště Litomyšl | Janov 9 H (den 2/2)
+St 09.09. | Polička | Polička 14 H (den 3/6)
+Čt 10.09. | Jevíčko | Vrážné 3 H 
+Čt 10.09. | Moravská Třebová | Útěchov 6 H (den 1/2)
+Čt 10.09. | Polička | Polička 13 H (den 4/6)
+Pá 11.09. | Jevíčko | Březinky 3 H 
+Pá 11.09. | Moravská Třebová | Útěchov 6 H (den 2/2)
+Pá 11.09. | Polička | Polička 14 H (den 5/6)
+Pá 11.09. | Polička, pracoviště Litomyšl | Gajer 2 H 
+Po 14.09. | Moravská Třebová, pracoviště Svitavy | Mikuleč 10 H 
+Po 14.09. | Polička | Polička 14 H (den 6/6)
+Út 15.09. | Jevíčko | Vysoká 2 H 
+Út 15.09. | Moravská Třebová | Dlouhá Loučka 6 H 
+Čt 17.09. | Jevíčko | Hartinkov 4 H 
+Čt 17.09. | Moravská Třebová | Křenov 9 H 
+Čt 17.09. | Polička | Kamenec u Poličky 8 H (den 1/2)
+Čt 17.09. | Polička, pracoviště Litomyšl | Dolní Újezd 10 H (den 1/3)
+Pá 18.09. | Polička | Kamenec u Poličky 8 H (den 2/2)
+Pá 18.09. | Polička, pracoviště Litomyšl | Dolní Újezd 11 H (den 2/3)
+Po 21.09. | Jevíčko | Stará Roveň 3 H 
+Po 21.09. | Moravská Třebová | Janůvky 4 H 
+Po 21.09. | Polička, pracoviště Litomyšl | Dolní Újezd 11 H (den 3/3)
+Út 22.09. | Moravská Třebová | Rudná 5 H 
+Út 22.09. | Moravská Třebová, pracoviště Svitavy | Dětřichov u Svitav 10 H 
+St 23.09. | Jevíčko | Pěčíkov 1 H 
+St 23.09. | Polička, pracoviště Litomyšl | Jiříkov 4 H 
+Čt 24.09. | Moravská Třebová | Malíkov 1 H 
+Čt 24.09. | Polička | Sádek 6 H (den 1/2)
+Pá 25.09. | Jevíčko | Hraničky 1 H 
+Pá 25.09. | Polička | Sádek 7 H (den 2/2)
+Pá 25.09. | Polička, pracoviště Litomyšl | Václavky 1 H 
+Út 29.09. | Moravská Třebová | Rozstání 4 H 
+St 30.09. | Jevíčko | Vranová Lhota 4 H 
+Čt 01.10. | Moravská Třebová | Radkov 7 H 
+Čt 01.10. | Moravská Třebová, pracoviště Svitavy | Sklené 4 H 
+Čt 01.10. | Polička, pracoviště Litomyšl | Sedlišťka 3 H 
+Pá 02.10. | Jevíčko | Plechtinec 1 H 
+Po 05.10. | Moravská Třebová | Linhartice 10 H 
+Po 05.10. | Polička | Oldříš 11 H (den 1/2)
+Út 06.10. | Jevíčko | Petrůvka 1 H 
+Út 06.10. | Moravská Třebová, pracoviště Svitavy | Pohledy 9 H 
+Út 06.10. | Polička | Oldříš 12 H (den 2/2)
+Út 06.10. | Polička, pracoviště Litomyšl | Nová Sídla 5 H 
+Čt 08.10. | Jevíčko | Městečko Trnávka 6 H 
+Čt 08.10. | Moravská Třebová | Bílá Studně 3 H 
+Pá 09.10. | Jevíčko | Lázy 2 H 
+Pá 09.10. | Moravská Třebová, pracoviště Svitavy | Hradec nad Svitavou 5 H (den 1/2)
+Pá 09.10. | Polička, pracoviště Litomyšl | Tržek 7 H 
+Po 12.10. | Moravská Třebová | Staré Město 10 H (den 1/3)
+Po 12.10. | Moravská Třebová, pracoviště Svitavy | Hradec nad Svitavou 6 H (den 2/2)
+Po 12.10. | Polička | Široký Důl 6 H 
+Út 13.10. | Jevíčko | Bezděčí u Trnávky 5 H 
+Út 13.10. | Moravská Třebová | Staré Město 10 H (den 2/3)
+St 14.10. | Moravská Třebová | Staré Město 11 H (den 3/3)
+St 14.10. | Polička, pracoviště Litomyšl | Vidlatá Seč 9 H 
+Čt 15.10. | Jevíčko | Bohdalov 3 H 
+Pá 16.10. | Moravská Třebová | Radišov 4 H 
+Po 19.10. | Jevíčko | Ludvíkov 1 H 
+Po 19.10. | Polička | Lezník 7 H 
+Po 19.10. | Polička, pracoviště Litomyšl | Desná 9 H 
+St 21.10. | Jevíčko | Pacov 2 H 
+St 21.10. | Moravská Třebová | Kunčina 10 H 
+St 21.10. | Moravská Třebová, pracoviště Svitavy | Radiměř 6 H (den 1/2)
+Čt 22.10. | Moravská Třebová, pracoviště Svitavy | Radiměř 6 H (den 2/2)
+Čt 22.10. | Polička, pracoviště Litomyšl | Horní Újezd 9 H (den 1/2)
+Pá 23.10. | Jevíčko | Přední Arnoštov 1 H 
+Pá 23.10. | Moravská Třebová | Nová Ves 6 H 
+Pá 23.10. | Polička, pracoviště Litomyšl | Horní Újezd 9 H (den 2/2)
+Po 26.10. | Jevíčko | Zadní Arnoštov 2 H 
+Út 27.10. | Jevíčko | Bělá u Jevíčka 7 H 
+Út 27.10. | Moravská Třebová | Mladějov na Moravě 6 H (den 1/2)
+Čt 29.10. | Jevíčko | Slatina 6 H 
+Čt 29.10. | Moravská Třebová | Mladějov na Moravě 6 H (den 2/2)
+Čt 29.10. | Polička | Pomezí 9 H (den 1/2)
+Čt 29.10. | Polička, pracoviště Litomyšl | Mladočov 3 H 
+Pá 30.10. | Moravská Třebová | Rychnov na Moravě 5 H 
+Pá 30.10. | Polička | Pomezí 10 H (den 2/2)
+Po 02.11. | Jevíčko | Roubanina 4 H 
+Po 02.11. | Moravská Třebová | Třebařov 9 H 
+Út 03.11. | Moravská Třebová | Koruna 4 H 
+Út 03.11. | Moravská Třebová, pracoviště Svitavy | Bělá nad Svitavou 6 H 
+Út 03.11. | Polička, pracoviště Litomyšl | Poříčí u Litomyšle 7 H 
+St 04.11. | Jevíčko | Březina 5 H 
+St 04.11. | Moravská Třebová | Dětřichov u Moravské Třebové 7 H (den 1/2)
+Čt 05.11. | Moravská Třebová | Dětřichov u Moravské Třebové 7 H (den 2/2)
+Čt 05.11. | Polička, pracoviště Litomyšl | Zrnětín 2 H 
+Pá 06.11. | Jevíčko | Jaroměřice 8 H (den 1/2)
+Po 09.11. | Jevíčko | Jaroměřice 8 H (den 2/2)
+Po 09.11. | Moravská Třebová | Borušov 7 H 
+Po 09.11. | Polička | Korouhev 11 H (den 1/2)
+Út 10.11. | Polička | Korouhev 11 H (den 2/2)
+Út 10.11. | Polička, pracoviště Litomyšl | Budislav 6 H (den 1/2)
+St 11.11. | Jevíčko | Biskupice 10 H 
+St 11.11. | Moravská Třebová, pracoviště Svitavy | Študlov 7 H 
+St 11.11. | Polička, pracoviště Litomyšl | Budislav 7 H (den 2/2)
+Pá 13.11. | Polička, pracoviště Litomyšl | Sebranice 7 H (den 1/2)
+Po 16.11. | Polička, pracoviště Litomyšl | Sebranice 7 H (den 2/2)
+St 18.11. | Polička | Jedlová 11 H (den 1/3)
+Čt 19.11. | Polička | Jedlová 11 H (den 2/3)
+Pá 20.11. | Polička | Jedlová 11 H (den 3/3)
