@@ -1548,7 +1548,7 @@ let COVERAGE_RADIUS = 200; // metrů, dle ČSN 73 0873 (přepínatelné selektor
 const PRUTOK_MIN = 4;        // l/s – min. odběr dle ČSN 73 0873 (rodinné domy / objekty do 120 m²)
 const PRUTOK_MIN_LMIN = PRUTOK_MIN*60; // totéž v l/min (240) – zobrazení na obrazovce
 const TLAK_STAT_MIN = 0.2;   // MPa – min. hydrostatický přetlak pro splnění ČSN (dohodnuto 0,2 MPa)
-const APP_VERSION = '1.263';
+const APP_VERSION = '1.264';
 const APP_YEAR = 2026;
 const APP_UPDATED = '2. 12. 2026';
 
@@ -3226,7 +3226,11 @@ function protokolSectionHtml(items, oblast){
     if(isFinite(ca)&&isFinite(cb)&&ca!==cb) return ca-cb; if(isFinite(ca)&&!isFinite(cb)) return -1; if(!isFinite(ca)&&isFinite(cb)) return 1;
     return String(label(a)).localeCompare(String(label(b)),'cs',{numeric:true}); });
   var h0=items[0]||{};
-  var dnes=(function(){ var d=new Date(); return d.getDate()+'.'+(d.getMonth()+1)+'.'+d.getFullYear(); })();
+  // datum kontroly = skutečné dny revizí hydrantů v obci (ne dnešek); protokol je ke dni poslední revize
+  var _revD=[]; items.forEach(function(x){ var d=_souhrnParse(candVal(x,'datumRevize')); if(d) _revD.push(d); });
+  _revD.sort(function(a,b){return a-b;});
+  var dnes=_revD.length?_souhrnFmt(_revD[_revD.length-1]):(function(){ var d=new Date(); return d.getDate()+'. '+(d.getMonth()+1)+'. '+d.getFullYear(); })();
+  var dnyKontroly=_revD.length?_souhrnDny(_revD):dnes;
   var kdo=(typeof flMeName==='function'&&flMeName())||'';
   var okC=0,badC=0,naC=0;
   var _cCount={}; items.forEach(function(x){ var n=_cisloNum(x); if(n>0) _cCount[n]=(_cCount[n]||0)+1; }); // detekce duplicitních čísel v obci
@@ -3237,8 +3241,9 @@ function protokolSectionHtml(items, oblast){
     var m3=prutokM3h(candVal(h,'prutok')), ls=meas(candVal(h,'prutok'));
     var _cn=_cisloNum(h), _cdup=(_cn>0&&_cCount[_cn]>1);
     return '<tr><td'+(_cdup?' style="color:#b71c1c;font-weight:800" title="Duplicitní číslo v obci"':'')+'>'+esc(txt(cisloLabel(h)))+(_cdup?' ⚠':'')+'</td><td class="l">'+esc(candVal(h,'umisteniText')||h.upresneni||txt(h.umisteni))+'</td>'+
+      '<td style="white-space:nowrap">'+esc((function(d){ return d?(d.getDate()+'. '+(d.getMonth()+1)+'.'):'—'; })(_souhrnParse(candVal(h,'datumRevize'))))+'</td>'+
       '<td>'+(h.typ==='nadzemní'?'nadz.':'podz.')+'</td><td>'+esc(txt(candVal(h,'dn')))+'</td><td>'+esc(txt(candVal(h,'dnPotrubi')))+'</td>'+
-      '<td>'+meas(candVal(h,'tlakStat'))+'</td><td>'+(m3||'—')+'</td><td>'+ls+'</td>'+
+      '<td>'+meas(candVal(h,'tlakStat'))+'</td><td>'+meas(candVal(h,'tlakDyn'))+'</td><td>'+(m3||'—')+'</td><td>'+ls+'</td>'+
       '<td class="'+cls+'">'+verd+'</td></tr>';
   }).join('');
   var lim=2*COVERAGE_RADIUS, maxD=0, allOk=true;
@@ -3256,10 +3261,10 @@ function protokolSectionHtml(items, oblast){
     '<div class="meta"><div><b>Obec / lokalita:</b> '+esc(oblast)+'</div>'+
       '<div><b>Provozní středisko:</b> '+esc(txt(h0.provozniStredisko))+'</div>'+
       '<div><b>Vlastník:</b> '+esc(txt(h0.vlastnik))+'</div><div><b>Provozovatel:</b> '+esc(provoz(h0.provozovatel))+'</div>'+
-      '<div><b>Datum kontroly:</b> '+dnes+'</div><div><b>Kontrolu provedl:</b> '+(kdo?esc(kdo):'………………………')+'</div></div>'+
+      '<div><b>Datum kontroly:</b> '+esc(dnyKontroly)+'</div><div><b>Kontrolu provedl:</b> '+(kdo?esc(kdo):'………………………')+'</div></div>'+
     '<div class="req">Požadavky ČSN 73 0873: hydrostatický přetlak ≥ '+String(TLAK_STAT_MIN).replace('.',',')+' MPa · průtok ≥ '+PRUTOK_MIN+' l/s · rozestup hydrantů ≤ '+lim+' m (2× poloměr pokrytí '+COVERAGE_RADIUS+' m) · 1 l/s = 3,6 m³/h.</div>'+
     '<h2>A) Kontrola hydrantů – tlak a průtok</h2>'+
-    '<table><thead><tr><th>Č. H</th><th>Umístění</th><th>Typ</th><th>DN hydr.</th><th>DN řadu</th><th>Stat. [MPa]</th><th>Průtok [m³/h]</th><th>Průtok [l/s]</th><th>Hodnocení</th></tr></thead><tbody>'+rowsA+'</tbody></table>'+
+    '<table><thead><tr><th>Č. H</th><th>Umístění</th><th>Datum revize</th><th>Typ</th><th>DN hydr.</th><th>DN řadu</th><th>Stat. [MPa]</th><th>Dyn. [MPa]</th><th>Průtok [m³/h]</th><th>Průtok [l/s]</th><th>Hodnocení</th></tr></thead><tbody>'+rowsA+'</tbody></table>'+
     '<div class="sum">Souhrn: kontrolováno '+items.length+' · vyhovuje '+okC+' · nevyhovuje '+badC+(naC?(' · nezměřeno '+naC):'')+'</div>'+
     '<h2>B) Posouzení rozmístění (rozestup hydrantů)</h2>'+
     '<table><thead><tr><th>Č. H</th><th>Nejbližší hydrant</th><th>Vzdálenost [m]</th><th>Hodnocení</th></tr></thead><tbody>'+rowsB+'</tbody></table>'+
