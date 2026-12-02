@@ -1548,7 +1548,7 @@ let COVERAGE_RADIUS = 200; // metrů, dle ČSN 73 0873 (přepínatelné selektor
 const PRUTOK_MIN = 4;        // l/s – min. odběr dle ČSN 73 0873 (rodinné domy / objekty do 120 m²)
 const PRUTOK_MIN_LMIN = PRUTOK_MIN*60; // totéž v l/min (240) – zobrazení na obrazovce
 const TLAK_STAT_MIN = 0.2;   // MPa – min. hydrostatický přetlak pro splnění ČSN (dohodnuto 0,2 MPa)
-const APP_VERSION = '1.264';
+const APP_VERSION = '1.265';
 const APP_YEAR = 2026;
 const APP_UPDATED = '2. 12. 2026';
 
@@ -3262,14 +3262,11 @@ function protokolSectionHtml(items, oblast){
       '<div><b>Provozní středisko:</b> '+esc(txt(h0.provozniStredisko))+'</div>'+
       '<div><b>Vlastník:</b> '+esc(txt(h0.vlastnik))+'</div><div><b>Provozovatel:</b> '+esc(provoz(h0.provozovatel))+'</div>'+
       '<div><b>Datum kontroly:</b> '+esc(dnyKontroly)+'</div><div><b>Kontrolu provedl:</b> '+(kdo?esc(kdo):'………………………')+'</div></div>'+
-    '<div class="req">Požadavky ČSN 73 0873: hydrostatický přetlak ≥ '+String(TLAK_STAT_MIN).replace('.',',')+' MPa · průtok ≥ '+PRUTOK_MIN+' l/s · rozestup hydrantů ≤ '+lim+' m (2× poloměr pokrytí '+COVERAGE_RADIUS+' m) · 1 l/s = 3,6 m³/h.</div>'+
-    '<h2>A) Kontrola hydrantů – tlak a průtok</h2>'+
+    '<div class="req">Požadavky ČSN 73 0873: hydrostatický přetlak ≥ '+String(TLAK_STAT_MIN).replace('.',',')+' MPa · průtok ≥ '+PRUTOK_MIN+' l/s · 1 l/s = 3,6 m³/h.</div>'+
+    '<h2>Kontrola hydrantů – tlak a průtok</h2>'+
     '<table><thead><tr><th>Č. H</th><th>Umístění</th><th>Datum revize</th><th>Typ</th><th>DN hydr.</th><th>DN řadu</th><th>Stat. [MPa]</th><th>Dyn. [MPa]</th><th>Průtok [m³/h]</th><th>Průtok [l/s]</th><th>Hodnocení</th></tr></thead><tbody>'+rowsA+'</tbody></table>'+
     '<div class="sum">Souhrn: kontrolováno '+items.length+' · vyhovuje '+okC+' · nevyhovuje '+badC+(naC?(' · nezměřeno '+naC):'')+'</div>'+
-    '<h2>B) Posouzení rozmístění (rozestup hydrantů)</h2>'+
-    '<table><thead><tr><th>Č. H</th><th>Nejbližší hydrant</th><th>Vzdálenost [m]</th><th>Hodnocení</th></tr></thead><tbody>'+rowsB+'</tbody></table>'+
-    '<div class="zav">'+(items.length>1?('Rozmístění '+(allOk?'vyhovuje':'NEvyhovuje')+' – největší vzdálenost k nejbližšímu hydrantu '+Math.round(maxD)+' m ('+(allOk?'≤':'>')+' '+lim+' m).'):'Jediný hydrant v obci – rozestup se neposuzuje.')+'</div>'+
-    '<div class="zav"><b>Závěr:</b> Kontrolované požární hydranty byly prověřeny dle ČSN 73 0873 (funkčnost i rozmístění). '+(badC?('Nevyhovuje '+badC+' hydrantů – viz tabulka.'):'Uvedené hydranty vyhovují požadavkům normy.')+'</div>'+
+    '<div class="zav"><b>Závěr:</b> Kontrolované požární hydranty byly prověřeny dle ČSN 73 0873 (měření hydrostatického tlaku a průtoku). '+(badC?('Nevyhovuje '+badC+' hydrantů – viz tabulka.'):'Uvedené hydranty vyhovují požadavkům normy.')+'</div>'+
     '<table class="sign"><tr><td>V ……………………… dne '+dnes+'</td><td style="text-align:right">Podpis a razítko: ………………………………</td></tr></table>'+
     '<div class="note">Vygenerováno aplikací Florián 2.0 · verze '+APP_VERSION+'.'+(naC?' U nezměřených hydrantů doplňte hodnoty (dle ČSN je měření tlaku a průtoku povinné).':'')+'</div>'+
   '</div>';
