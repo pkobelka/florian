@@ -1375,6 +1375,7 @@ body.rez-H .card .navacts .btn{font-size:16px;padding:14px 10px}
 .uk-play{margin-top:6px}
 /* Režim „Náhled pro obec" (starosta) – read-only, skryté provozní nástroje */
 body.starosta .op-only{display:none !important}
+body.starosta .souhrn-only, body.rez-M .souhrn-only, body.rez-H .souhrn-only{display:none !important}
 body.starosta .uk-badge{display:none !important}  /* úkoly (🛠️) externím uživatelům (obce/starostové) neukazuj */
 .starosta-banner{display:none}
 body.starosta .starosta-banner{display:block;position:fixed;left:50%;bottom:8px;transform:translateX(-50%);z-index:1500;background:rgba(11,58,99,.94);color:#fff;font-weight:700;font-size:12.5px;padding:6px 15px;border-radius:999px;box-shadow:0 2px 10px rgba(0,0,0,.35);pointer-events:none;white-space:nowrap;max-width:92vw;overflow:hidden;text-overflow:ellipsis}
@@ -1547,7 +1548,7 @@ let COVERAGE_RADIUS = 200; // metrů, dle ČSN 73 0873 (přepínatelné selektor
 const PRUTOK_MIN = 4;        // l/s – min. odběr dle ČSN 73 0873 (rodinné domy / objekty do 120 m²)
 const PRUTOK_MIN_LMIN = PRUTOK_MIN*60; // totéž v l/min (240) – zobrazení na obrazovce
 const TLAK_STAT_MIN = 0.2;   // MPa – min. hydrostatický přetlak pro splnění ČSN (dohodnuto 0,2 MPa)
-const APP_VERSION = '1.261';
+const APP_VERSION = '1.262';
 const APP_YEAR = 2026;
 const APP_UPDATED = '2. 12. 2026';
 
@@ -3399,6 +3400,102 @@ function generateSeznam(towns){
   if(!w){ flToast('Povol vyskakovací okna a zkus to znovu.'); return; }
   w.document.open(); w.document.write(doc); w.document.close();
 }
+// ===== Souhrn kontrol za pracoviště – podklad pro fakturaci (v1.262) =====
+// Jen požární hydranty z dat (HYDRANTY) daného pracoviště; bez zrušených jako požární
+// (domereni[id].neniPozarni) a bez vybraných/povýšených bodů „k doměření".
+// Po obcích: počet, nadzemní, podzemní, dny provedení revize (candVal → i ruční úpravy z appky).
+function _souhrnParse(s){ var m=String(s||'').trim().match(/^(\d{1,2})\.\s*(\d{1,2})\.\s*(\d{4})$/); return m?new Date(+m[3],+m[2]-1,+m[1]):null; }
+function _souhrnDny(dates){ // [Date] → „2., 3. a 4. 9. 2026" / „30. 9. a 1. 10. 2026"
+  var u={}; dates.forEach(function(d){ u[d.getTime()]=d; });
+  var ds=Object.keys(u).map(Number).sort(function(a,b){return a-b;}).map(function(k){return u[k];});
+  if(!ds.length) return '—';
+  var grp=[]; ds.forEach(function(d){ var g=grp[grp.length-1]; if(g&&g.m===d.getMonth()&&g.y===d.getFullYear()) g.d.push(d.getDate()); else grp.push({m:d.getMonth(),y:d.getFullYear(),d:[d.getDate()]}); });
+  var parts=grp.map(function(g,i){ var last=i===grp.length-1, nxtY=!last&&grp[i+1].y!==g.y;
+    var days=g.d.map(function(x){return x+'.';});
+    return days.join(', ')+' '+(g.m+1)+'.'+((last||nxtY)?' '+g.y:''); });
+  var s=parts.length>1?parts.slice(0,-1).join(', ')+' a '+parts[parts.length-1]:parts[0];
+  if(grp.length===1&&grp[0].d.length>1){ var p=s.lastIndexOf(', '); s=s.slice(0,p)+' a '+s.slice(p+2); }
+  return s;
+}
+function _souhrnFmt(d){ return d.getDate()+'. '+(d.getMonth()+1)+'. '+d.getFullYear(); }
+function souhrnStrediskaData(st){
+  var items=HYDRANTY.filter(function(h){ return h.provozniStredisko===st && !isNeniPozarni(h); });
+  var m={};
+  items.forEach(function(h){ var t=filterTown(h)||'—'; var o=m[t]||(m[t]={t:t,n:0,nad:0,pod:0,dates:[],bez:0});
+    o.n++; if(h.typ==='nadzemní') o.nad++; else o.pod++;
+    var d=_souhrnParse(candVal(h,'datumRevize')); if(d) o.dates.push(d); else o.bez++; });
+  var rows=Object.keys(m).map(function(k){return m[k];}).sort(function(a,b){ return a.t.localeCompare(b.t,'cs'); });
+  var all=[]; rows.forEach(function(r){ all=all.concat(r.dates); });
+  all.sort(function(a,b){return a-b;});
+  var dny={}; all.forEach(function(d){ dny[d.getTime()]=1; });
+  return { st:st, rows:rows, n:items.length,
+    nad:items.filter(function(h){return h.typ==='nadzemní';}).length,
+    od:all[0]||null, do_:all[all.length-1]||null, dnu:Object.keys(dny).length,
+    bez:rows.reduce(function(s,r){return s+r.bez;},0) };
+}
+function souhrnStrediskaHtml(st){
+  var D=souhrnStrediskaData(st), nm=(PRAC_NAME[st]||st);
+  var now=new Date(), dnes=_souhrnFmt(now);
+  var zkr=nm.split(/\s+/).map(function(w){return w[0];}).join('').toUpperCase();
+  var cislo='REV-'+zkr+'-'+(D.do_?D.do_.getFullYear():now.getFullYear())+'/'+String(now.getMonth()+1).padStart(2,'0')+String(now.getDate()).padStart(2,'0');
+  var obdobi=D.od?(_souhrnFmt(D.od)+' – '+_souhrnFmt(D.do_)):'—';
+  var kdo=(typeof flMeName==='function'&&flMeName())||'';
+  var rows=D.rows.map(function(r,i){
+    return '<tr><td class="n">'+(i+1)+'.</td><td class="l">'+esc(r.t)+'</td><td class="b">'+r.n+'</td><td>'+r.nad+'</td><td>'+r.pod+'</td>'+
+      '<td class="l d">'+esc(_souhrnDny(r.dates))+(r.bez?' <span class="w">('+r.bez+'× bez záznamu)</span>':'')+'</td></tr>';
+  }).join('');
+  var css='@page{size:A4 portrait;margin:12mm 14mm 10mm}*{box-sizing:border-box;-webkit-print-color-adjust:exact;print-color-adjust:exact}'+
+    'body{font-family:"Segoe UI",Arial,sans-serif;color:#16202b;margin:0;font-size:9.5pt}'+
+    '.hdr{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:3px solid #0b3a63;padding-bottom:8px}'+
+    '.hdr img{height:34px}.hdr .r{text-align:right;font-size:8.5pt;color:#44505c;line-height:1.45}.hdr .r b{color:#0b3a63;font-size:9.5pt}'+
+    '.cis{display:flex;justify-content:space-between;font-size:8.5pt;color:#5a6672;margin:6px 0 0}'+
+    'h1{font-size:15pt;text-align:center;margin:10px 0 2px;color:#0b3a63;letter-spacing:.5px}'+
+    '.sub{text-align:center;font-size:10.5pt;font-weight:700;color:#c0392b;margin-bottom:12px;letter-spacing:.3px}'+
+    '.meta{display:grid;grid-template-columns:auto 1fr auto 1fr;gap:4px 12px;border:1px solid #cfd9e3;border-radius:6px;padding:9px 12px;margin-bottom:10px;font-size:9.5pt}'+
+    '.meta span{color:#5a6672}.meta b{color:#16202b}'+
+    'table{border-collapse:collapse;width:100%;font-size:9pt}'+
+    'th,td{padding:2px 7px;border:1px solid #cfd9e3;text-align:center;vertical-align:middle}'+
+    'th{background:#0b3a63;color:#fff;font-weight:600;font-size:8.8pt}'+
+    'td.l{text-align:left}td.n{color:#7a8590;width:28px}td.b{font-weight:700;color:#0b3a63}td.d{font-size:9pt}'+
+    'tbody tr:nth-child(even){background:#f2f7fc}'+
+    'tfoot td{background:#e3edf7;font-weight:800;color:#0b3a63;border-top:2px solid #0b3a63}'+
+    '.w{color:#b71c1c;font-size:8pt}'+
+    '.sum{margin:8px 0 0;font-size:9.5pt;line-height:1.45}'+
+    '.sig{display:grid;grid-template-columns:1fr 1fr 1fr;gap:18px;margin-top:16px;font-size:8.8pt;color:#44505c}'+
+    '.sig div{border-top:1px dotted #7a8590;padding-top:4px;text-align:center}'+
+    '.fine{margin-top:8px;font-size:7.6pt;color:#6b7682;line-height:1.45;border-top:1px solid #e3e9f0;padding-top:7px}'+
+    '.foot{margin-top:5px;font-size:7.8pt;color:#7a8590;display:flex;align-items:center;justify-content:space-between}'+
+    '.foot img{height:18px;vertical-align:middle;margin-right:6px}';
+  var body=
+    '<div class="hdr"><img src="'+FL_LOGO_VHOS+'" alt="VHOS a.s."><div class="r"><b>VHOS, a.s.</b><br>Provozní středisko '+esc(nm)+'<br>Vnější odběrní místa požární vody dle ČSN 73 0873</div></div>'+
+    '<div class="cis"><span>Č. dokladu: <b>'+esc(cislo)+'</b></span><span>Vystaveno: <b>'+dnes+'</b></span></div>'+
+    '<h1>SOUHRNNÝ DOKLAD O PROVEDENÍ KONTROL POŽÁRNÍCH HYDRANTŮ</h1>'+
+    '<div class="sub">PODKLAD PRO FAKTURACI</div>'+
+    '<div class="meta">'+
+      '<span>Provozovatel:</span><b>VHOS, a.s.</b><span>Kontroly provedlo:</span><b>Provozní středisko '+esc(nm)+'</b>'+
+      '<span>Období kontrol:</span><b>'+obdobi+'</b><span>Rozsah:</span><b>kontrola dle ČSN 73 0873</b>'+
+      '<span>Počet obcí:</span><b>'+D.rows.length+'</b><span>Počet hydrantů:</span><b>'+D.n+' (požární)</b>'+
+    '</div>'+
+    '<table><thead><tr><th>#</th><th style="text-align:left">Obec</th><th>Počet<br>hydrantů</th><th>Nadzemní</th><th>Podzemní</th><th style="text-align:left">Revize provedeny ve dnech</th></tr></thead>'+
+    '<tbody>'+rows+'</tbody>'+
+    '<tfoot><tr><td></td><td class="l">CELKEM</td><td>'+D.n+'</td><td>'+D.nad+'</td><td>'+(D.n-D.nad)+'</td><td class="l">'+D.dnu+' výjezdových dnů · '+obdobi+'</td></tr></tfoot></table>'+
+    '<div class="sum">Provozní středisko <b>'+esc(nm)+'</b> provedlo v období <b>'+obdobi+'</b> kontrolu celkem <b>'+D.n+' požárních hydrantů</b> '+
+      '('+D.nad+' nadzemních, '+(D.n-D.nad)+' podzemních) v '+D.rows.length+' obcích.'+(D.bez?' <span class="w">U '+D.bez+' hydrantů chybí datum revize.</span>':'')+'</div>'+
+    '<div class="sig"><div>Vyhotovil'+(kdo?': '+esc(kdo):'')+'<br>datum, podpis</div><div>Za provozní středisko '+esc(nm)+'<br>vedoucí střediska, podpis</div><div>Razítko</div></div>'+
+    '<div class="fine">Tento doklad je souhrnným přehledem provedených kontrol a slouží jako podklad pro fakturaci; neobsahuje výsledky jednotlivých měření. '+
+      'Podrobné údaje o kontrole každého hydrantu (datum revize, naměřený průtok, hydrostatický a hydrodynamický tlak, posouzení souladu s ČSN 73 0873, případné závady a fotodokumentace) '+
+      'jsou vedeny vždy u konkrétního hydrantu v aplikaci Florián – zobrazí se v kartě hydrantu při jeho náhledu na mapě a pro jednotlivé obce je lze vytisknout jako protokol o revizi. '+
+      'Do přehledu jsou zahrnuty pouze hydranty vedené jako požární; hydranty vyřazené z požárního užití a body vybrané k doměření nejsou započteny. '+
+      'Stav dat ke dni vystavení dokladu.</div>'+
+    '<div class="foot"><span><img src="'+FL_LOGO_FLORIAN+'" alt="Florián">Vygenerováno aplikací Florián 2.0</span><span>VHOS, a.s. · provozovatel vodovodu pro veřejnou potřebu</span></div>';
+  return '<!doctype html><html><head><meta charset="utf-8"><title>Souhrnný doklad o kontrolách – '+esc(nm)+'</title><style>'+css+'</style></head><body>'+body+'</body></html>';
+}
+function generateSouhrnStrediska(st){
+  var doc=souhrnStrediskaHtml(st).replace('</body>','<scr'+'ipt>window.onload=function(){setTimeout(function(){try{window.print();}catch(e){}},350);};</scr'+'ipt></body>');
+  var w=window.open('','_blank');
+  if(!w){ flToast('Povol vyskakovací okna a zkus to znovu.'); return; }
+  w.document.open(); w.document.write(doc); w.document.close();
+}
 // ===== Klad listů: mapové A4 listy pro JEDNU obec (statické OSM dlaždice, tisk v novém okně) =====
 // Web-mercator „world pixel" na daném zoomu (256px dlaždice)
 function _kladWorldPx(lat,lon,z){ var n=Math.pow(2,z)*256; var x=(lon+180)/360*n;
@@ -3562,7 +3659,15 @@ function buildSeznamPanel(){
       '<button class="btn-toggle btn-share" id="szGen" style="flex:1">📋 Seznam H</button>'+
       '<button class="btn-toggle btn-share" id="szMap" style="flex:1">🗺️ Mapa</button>'+
     '</div>'+
-    '<div style="font-size:10.5px;color:#7a8590;margin-top:4px;line-height:1.35">📋 Seznam H = tabulka k tisku · 🗺️ Mapa = klad listů A4 s ulicemi a čísly</div>';
+    '<div style="font-size:10.5px;color:#7a8590;margin-top:4px;line-height:1.35">📋 Seznam H = tabulka k tisku · 🗺️ Mapa = klad listů A4 s ulicemi a čísly</div>'+
+    '<div class="souhrn-only" style="border-top:1px solid #e3e9f0;margin-top:8px;padding-top:7px">'+
+      '<div style="font-size:12px;font-weight:700;color:#0b3a63;margin-bottom:4px">🧾 Souhrn kontrol za pracoviště</div>'+
+      '<div style="display:flex;gap:6px"><select id="szSt" style="flex:1;padding:5px;border:1px solid #cdd6e0;border-radius:6px;font-family:inherit;font-size:13px">'+
+        PRAC_ORDER.map(function(st){ var n=HYDRANTY.filter(function(h){return h.provozniStredisko===st&&!isNeniPozarni(h);}).length;
+          return '<option value="'+esc(st)+'"'+((selectedStrediska.size===1&&selectedStrediska.has(st))?' selected':'')+'>'+esc(PRAC_NAME[st]||st)+' ('+n+')</option>'; }).join('')+
+      '</select><button class="btn-toggle btn-share" id="szSouhrn">🧾 Doklad</button></div>'+
+      '<div style="font-size:10.5px;color:#7a8590;margin-top:4px;line-height:1.35">Po obcích: počet H, nadzemní/podzemní, dny revizí – podklad pro fakturaci</div>'+
+    '</div>';
   wrap.onclick=function(e){ e.stopPropagation(); };
   document.getElementById('szClose').onclick=function(){ wrap.classList.remove('open'); };
   var _ss=document.getElementById('szSearch');
@@ -3586,6 +3691,7 @@ function buildSeznamPanel(){
     if(!t){ flToast('Vyber obec.'); return; }
     generateSeznam([t]);
   };
+  var _szs=document.getElementById('szSouhrn'); if(_szs) _szs.onclick=function(){ generateSouhrnStrediska(document.getElementById('szSt').value); };
   document.getElementById('szMap').onclick=function(){
     var t=_szTown();
     if(!t){ flToast('Vyber obec.'); return; }
