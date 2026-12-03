@@ -8,6 +8,13 @@ https://pkobelka.github.io/florian/ · repo `pkobelka/florian`, větev `main`.
 - `APP_VERSION` v `index.html` a `CACHE` v `sw.js` — **při každém nasazení obojí zvýšit**.
 - Nyní: **v1.152**, cache `florian-v159`. (Nasazuje se přes merge dev větve do `main`.)
 
+## Hotovo v1.266 — Vzhled podle design manuálu skupiny (VHOS / Energie AG Bohemia)
+- Barvy: hlavní modrá `#1565c0` → petrolejová `#005472`, tmavá `#0d47a1`/`#0b3a63`/`#1f4e78` → tmavě modrá `#003e55`,
+  světlé modré podklady → firemní odstíny, Vodovod = světle modrá `#4ca9c1`. Červená (hasiči, nadzemní hydranty),
+  zelená (režim M, OK) a oranžová (varování) zůstávají jako funkční barvy.
+- Písmo: `"Frutiger LT Pro","Frutiger","Hind",Verdana,…` (Hind z Google Fonts), i v tiskových protokolech.
+- Manifest a theme-color dle palety. Výtah manuálu: `konference/navrh/design-manual-skupiny.md`. Cache `florian-v269`.
+
 ## Hotovo v1.257 — Enter = Uložit kdekoli ve formuláři „Upravit“
 - Dřív Enter ukládal jen v textových polích sekcí. Nově globální `keydown` (u `closeCard`): Enter v kterémkoli
   poli, výběru (DN, vlastník, druh vody), v datu i bez fokusu klikne na `edSave`. Výjimky: textarea,

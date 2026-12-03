@@ -3,8 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#1565c0">
+<meta name="theme-color" content="#005472">
 <title>Florián 2.0 – hydranty</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hind:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon-16.png?v=2" sizes="16x16">
 <link rel="icon" href="icon-32.png?v=2" sizes="32x32">
@@ -751,13 +753,13 @@ svg.leaflet-image-layer.leaflet-interactive path {
 	}
 /* ==== Florián ==== */
 :root{
-  --blue:#1565c0; --blue-dark:#0d47a1; --red:#c62828; --slate:#37474f;
-  --ink:#1f2430; --muted:#6b7280; --line:#e6e8ec; --bg:#eef1f4; --card:#fff;
+  --blue:#005472; --blue-dark:#003e55; --red:#c62828; --slate:#37474f;
+  --ink:#1a171b; --muted:#6b7280; --line:#e6e8ec; --bg:#f2f3f4; --card:#fff;
   --ok:#2e7d32; --shadow:0 2px 8px rgba(16,24,40,.14);
 }
 *{box-sizing:border-box}
 html,body{margin:0;height:100%}
-body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg)}
+body{font-family:"Frutiger LT Pro","Frutiger","Hind",Verdana,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:var(--bg)}
 #map{position:absolute;inset:0;background:#dfe6ea}
 /* zoom (+/-) pod hlavičku, ať nekoliduje s logem */
 .leaflet-top.leaflet-left{margin-top:calc(env(safe-area-inset-top) + 118px)}
@@ -768,7 +770,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Ar
   padding:calc(env(safe-area-inset-top) + 9px) 14px 9px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;
   box-shadow:var(--shadow)}
 .topbar .logo{width:34px;height:34px;border-radius:9px;flex:0 0 auto}
-.statusbar{flex:0 0 100%;order:9;display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:7px -14px -9px;padding:5px 14px;background:#0f4a9c;color:#dbe7f5;font-size:12px;border-top:1px solid rgba(255,255,255,.16)}
+.statusbar{flex:0 0 100%;order:9;display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:7px -14px -9px;padding:5px 14px;background:#00435c;color:#d4e6ee;font-size:12px;border-top:1px solid rgba(255,255,255,.16)}
 .statusbar .clk{font-weight:700;color:#fff;white-space:nowrap}
 .statusbar .onl{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
 .statusbar .onl-n{background:rgba(255,255,255,.16);border-radius:6px;padding:1px 7px;color:#fff}
@@ -800,7 +802,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Ar
 .ctrl-row>button{flex:1;min-width:0;justify-content:center}
 .gis-stav{font-size:13px;color:var(--ink);margin:2px 0 8px}
 .gis-acts{display:flex;flex-direction:column;gap:6px}
-.gis-act{border:1px solid var(--line);background:#f4f7fb;color:var(--ink);border-radius:9px;padding:9px 10px;font-weight:700;font-size:13.5px;font-family:inherit;cursor:pointer;text-align:center}
+.gis-act{border:1px solid var(--line);background:#f2f5f6;color:var(--ink);border-radius:9px;padding:9px 10px;font-weight:700;font-size:13.5px;font-family:inherit;cursor:pointer;text-align:center}
 .gis-act.gis-act-p{background:var(--blue);color:#fff;border-color:var(--blue)}
 .gis-hlist2{max-height:180px;overflow:auto;margin-top:4px}
 .gis-hr{padding:3px 0;font-size:12px;line-height:1.35;border-bottom:1px solid #f0f3f7}
@@ -810,7 +812,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Ar
 .btn-toggle .sw::after{content:"";position:absolute;top:2px;left:2px;width:14px;height:14px;border-radius:50%;background:#fff;transition:.15s}
 .btn-toggle.on .sw{background:var(--blue)}
 .btn-toggle.on .sw::after{left:14px}
-.cov-r{font-family:inherit;font-size:13px;font-weight:700;color:var(--ink);border:1px solid var(--line);border-radius:7px;padding:2px 4px;background:#f4f7fb;cursor:pointer}
+.cov-r{font-family:inherit;font-size:13px;font-weight:700;color:var(--ink);border:1px solid var(--line);border-radius:7px;padding:2px 4px;background:#f2f5f6;cursor:pointer}
 /* panel Pokrytí (poloměr + kategorie) */
 .cov-rad{font-size:12.5px;font-weight:600;color:var(--ink);padding:2px 4px 8px;display:flex;align-items:center;gap:6px}
 .cov-rchips{display:inline-flex;gap:4px}
@@ -818,7 +820,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Ar
 .cov-rchips button.on{background:var(--blue);color:#fff;border-color:var(--blue)}
 .cov-cats{display:flex;flex-direction:column;gap:2px}
 .cov-row{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 6px;border-radius:8px;font-size:13.5px;font-weight:600;cursor:pointer}
-.cov-row:hover{background:#f2f6fb}
+.cov-row:hover{background:#eef4f6}
 .cov-row .sw{width:34px;height:20px;border-radius:999px;background:#cfd4da;position:relative;transition:.15s;flex:0 0 auto}
 .cov-row .sw::after{content:"";position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:#fff;transition:.15s}
 .cov-row.on .sw{background:var(--blue)}
@@ -833,7 +835,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Ar
 .cm-h{font-size:11px;color:var(--muted);text-align:center;font-weight:700;white-space:nowrap}
 .cm-lbl{font-size:13.5px;font-weight:700;white-space:nowrap}
 .cm-c{min-width:54px;height:30px;border:1px solid var(--line);border-radius:8px;background:#f4f5f7;cursor:pointer;font-size:15px;display:flex;align-items:center;justify-content:center;color:#c2c7cd;font-family:inherit}
-.cm-c.on.r-fire{background:#e8f0fe;border-color:#1565c0;color:#1565c0}
+.cm-c.on.r-fire{background:#e2eef2;border-color:#005472;color:#005472}
 .cm-c.on.r-marked{background:#e7f6ec;border-color:#16a34a;color:#16a34a}
 .cm-c.on.r-oth{background:#f3e8fa;border-color:#8e24aa;color:#8e24aa}
 .cm-hint{font-size:11.5px;color:var(--muted);padding-top:6px;font-weight:600;line-height:1.4}
@@ -888,7 +890,7 @@ html.navbig #map > .leaflet-control-container{position:absolute;left:var(--nav-p
 .near-hd{display:flex;align-items:center;justify-content:space-between;font-weight:800;margin-bottom:3px;font-size:16px}
 .near-x{border:0;background:#eceff1;border-radius:50%;width:28px;height:28px;font-size:14px;cursor:pointer}
 .near-row{display:flex;align-items:center;gap:7px;padding:5px 6px;border-radius:9px;cursor:pointer}
-.near-row.sel,.near-row.near-tg{background:#e3f2fd}
+.near-row.sel,.near-row.near-tg{background:#e1f0f5}
 .near-row .near-arr{color:var(--blue);width:18px;justify-content:center}
 .near-row b{min-width:62px;font-size:17px}
 .near-n{flex:1;min-width:0;color:#263238;font-weight:700;font-size:14.5px}
@@ -941,7 +943,7 @@ body.rez-H .statusbar{background:#8e0000}
 .rez-opt{display:block;width:100%;text-align:left;border:2px solid var(--line);background:#fff;border-radius:12px;padding:10px 12px;margin-top:8px;font-family:inherit;cursor:pointer}
 .rez-opt b{display:block;font-size:16px}
 .rez-opt span{display:block;font-size:12.5px;color:#607d8b;margin-top:2px}
-.rez-oP b{color:#0d47a1} .rez-oM b{color:#1b5e20} .rez-oH b{color:#b71c1c}
+.rez-oP b{color:#003e55} .rez-oM b{color:#1b5e20} .rez-oH b{color:#b71c1c}
 .rez-opt.cur{border-color:#90a4ae;background:#f5f7f9}
 .rez-owns{display:none;margin:4px 0 0 10px;padding-left:8px;border-left:3px solid #a5d6a7}
 .rez-owns.open{display:block}
@@ -978,7 +980,7 @@ body.rez-H .ctrl .btn-toggle{margin-bottom:6px}
 body.rez-H .ctrl .btn-toggle{font-size:16px!important;padding:11px 16px!important;border-radius:11px!important;min-width:180px;gap:7px!important}
 /* typ hydrantu v nabídce nejbližších */
 .ntyp{display:inline-block;font-size:10.5px;font-weight:800;border-radius:5px;padding:0 4px;margin-right:5px;background:#eceff1;color:#455a64;vertical-align:1px}
-.ntyp{background:#e3f2fd;color:#0d47a1}  /* podzemní = modrá jako značka */
+.ntyp{background:#e1f0f5;color:#003e55}  /* podzemní = modrá jako značka */
 .ntyp.nad{background:#ffebee;color:#b71c1c}  /* nadzemní = červená jako značka */
 .near-dc{display:flex;flex-direction:column;align-items:center;gap:3px;flex:0 0 auto}
 .near-sym{display:grid}
@@ -1023,12 +1025,12 @@ body.zasah .ni-acts button{min-height:52px;font-size:16px}
 .legend .credit b{display:inline;color:#111;font-weight:800;margin:0;gap:0}
 .legend .revwarn{display:block;margin-top:7px;padding-top:6px;border-top:1px solid var(--line);font-size:11px;color:var(--muted);font-weight:700}
 .legend .revwarn select{font-size:12px;padding:2px 5px;border:1px solid var(--line);border-radius:6px;background:#fff;font-family:inherit;font-weight:700;color:var(--ink)}
-.legend .revfilt{display:inline-flex;align-items:center;gap:6px;font-weight:600;font-size:inherit;font-family:inherit;color:var(--ink);background:#f4f7fb;border:1.5px solid transparent;border-radius:999px;padding:3px 9px;margin:0 6px 5px 0;cursor:pointer;line-height:1.2}
+.legend .revfilt{display:inline-flex;align-items:center;gap:6px;font-weight:600;font-size:inherit;font-family:inherit;color:var(--ink);background:#f2f5f6;border:1.5px solid transparent;border-radius:999px;padding:3px 9px;margin:0 6px 5px 0;cursor:pointer;line-height:1.2}
 .legend .revfilt:hover{background:#e9f0f8}
-.legend .revfilt.on{border-color:#1565c0;background:#e3f0ff}
+.legend .revfilt.on{border-color:#005472;background:#e3f0ff}
 .legend .revfilt .revcnt{font-weight:800;color:#111}
 /* klikací filtr typu (nadzemní/podzemní) – stejná pilulka jako revfilt, vyplý = bledší */
-.legend .symfilt{display:inline-flex;align-items:center;gap:4px;font-weight:700;font-size:inherit;font-family:inherit;color:#0d3c73;background:#dbeafe;border:1.5px solid #1565c0;border-radius:999px;padding:2px 7px 2px 4px;margin:0 4px 3px 0;cursor:pointer;line-height:1.2;transition:background .12s,opacity .12s,border-color .12s}
+.legend .symfilt{display:inline-flex;align-items:center;gap:4px;font-weight:700;font-size:inherit;font-family:inherit;color:#0d3c73;background:#dbeafe;border:1.5px solid #005472;border-radius:999px;padding:2px 7px 2px 4px;margin:0 4px 3px 0;cursor:pointer;line-height:1.2;transition:background .12s,opacity .12s,border-color .12s}
 .legend .symfilt:hover{background:#c6ddff}
 .legend .symfilt.off{opacity:.55;color:var(--muted);background:#e7eaee;border-color:transparent;text-decoration:line-through;text-decoration-color:rgba(0,0,0,.45)}
 .legend .symfilt.off .sym{filter:grayscale(1)}
@@ -1053,7 +1055,7 @@ body.zasah .ni-acts button{min-height:52px;font-size:16px}
 .dom-tab.on{background:var(--blue);color:#fff;border-color:var(--blue)}
 .tp-list{display:flex;flex-direction:column;gap:1px}
 .tp-item{display:flex;align-items:center;gap:9px;padding:6px 6px;border-radius:8px;font-size:13.5px;cursor:pointer}
-.tp-item:hover{background:#f2f6fb}
+.tp-item:hover{background:#eef4f6}
 .tp-item input{width:16px;height:16px;flex:0 0 auto}
 .tp-item span:first-of-type{flex:1;overflow-wrap:anywhere}
 .tp-c{color:var(--muted);font-size:12px;white-space:nowrap}
@@ -1075,16 +1077,16 @@ body.zasah .ni-acts button{min-height:52px;font-size:16px}
 .ld-add input{flex:1;min-width:0;border:1px solid var(--line);border-radius:8px;padding:7px 8px;font-size:13px;background:#f7f9fb;font-family:inherit}
 .ld-add button{border:0;background:var(--blue);color:#fff;border-radius:8px;padding:7px 10px;font-weight:700;font-size:12.5px;cursor:pointer;white-space:nowrap}
 .ld-badge{display:inline-block;font-size:10.5px;font-weight:800;border-radius:6px;padding:1px 6px;margin-left:6px;vertical-align:middle;background:#eceff1;color:#455a64}
-.ld-badge.r-adm{background:#ede7f6;color:#5e35b1}.ld-badge.r-tr{background:#e3f2fd;color:#1565c0}
+.ld-badge.r-adm{background:#ede7f6;color:#5e35b1}.ld-badge.r-tr{background:#e1f0f5;color:#005472}
 .ld-badge.r-pr{background:#e8f5e9;color:#2e7d32}.ld-badge.r-vs{background:#fff3e0;color:#e65100}
 .ld-badge.r-vp{background:#e0f2f1;color:#00695c}.ld-badge.r-tech{background:#eceff1;color:#455a64}
 .ld-badge.r-mistr{background:#fce4ec;color:#ad1457}
 .ld-badge.r-gis{background:#e0f7fa;color:#00838f}
 .ld-name-in{flex:1;min-width:0;font-weight:700;font-size:13.5px;font-family:inherit;color:var(--ink);border:1px solid transparent;border-radius:7px;padding:3px 6px;background:transparent}
-.ld-name-in:hover{background:#f2f6fb}
+.ld-name-in:hover{background:#eef4f6}
 .ld-name-in:focus{outline:none;background:#fff;border-color:var(--blue)}
-.ld-dev{border:1px solid #cfe0f0;background:#f5faff;border-radius:9px;padding:8px;margin-bottom:8px}
-.ld-dev-t{font-size:12.5px;font-weight:800;color:#1565c0;margin-bottom:6px}
+.ld-dev{border:1px solid #c9e1ea;background:#f2f7f9;border-radius:9px;padding:8px;margin-bottom:8px}
+.ld-dev-t{font-size:12.5px;font-weight:800;color:#005472;margin-bottom:6px}
 .ld-dev select{width:100%;border:1px solid var(--line);border-radius:8px;padding:7px 8px;font-size:13px;background:#fff;font-family:inherit;margin-bottom:6px}
 .ld-dev #ldPushBtn{width:100%;border:0;background:var(--blue);color:#fff;border-radius:8px;padding:8px 10px;font-weight:800;font-size:13px;cursor:pointer}
 .ld-dev .ld-test{width:100%;border:1px solid var(--blue);background:#fff;color:var(--blue);border-radius:8px;padding:7px 10px;font-weight:700;font-size:12.5px;cursor:pointer;margin-top:6px}
@@ -1109,8 +1111,8 @@ body.zasah .ni-acts button{min-height:52px;font-size:16px}
 .card .head .head-gps:active{background:#e8eef7}
 .chips{display:flex;flex-wrap:wrap;gap:6px;padding:6px 16px 2px}
 .chip{font-size:11.5px;font-weight:700;padding:3px 9px;border-radius:999px}
-.chip.type-nad{background:#e8f0fe;color:#0d47a1}
-.chip.type-pod{background:#e8f0fe;color:#1565c0}
+.chip.type-nad{background:#e2eef2;color:#003e55}
+.chip.type-pod{background:#e2eef2;color:#005472}
 .chip.ok{background:#e7f4e8;color:var(--ok)}
 
 /* highlighted metrics */
@@ -1142,7 +1144,7 @@ body.zasah .ni-acts button{min-height:52px;font-size:16px}
 .actions{display:flex;gap:10px;padding:14px 16px calc(env(safe-area-inset-bottom) + 18px)}
 .btn{flex:1;border:0;border-radius:12px;padding:12px;font-size:14px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:7px}
 .btn.primary{background:var(--blue);color:#fff}
-.btn.ghost{background:#eef1f4;color:var(--ink)}
+.btn.ghost{background:#f2f3f4;color:var(--ink)}
 .btn.line{background:#fff;color:var(--blue);border:1px solid var(--blue)}
 .note{font-size:11.5px;color:var(--muted);text-align:center;padding:0 16px 10px}
 
@@ -1229,23 +1231,23 @@ body.rez-H .card .navacts .btn{font-size:16px;padding:14px 10px}
   body.mapprint .legend, body.mapprint .legend *{visibility:visible}
   body.mapprint .mapprint-hdr{display:block;visibility:visible;position:fixed;top:0;left:0;right:0;
     text-align:center;font-weight:800;font-size:13pt;color:#000;background:#fff;padding:3mm;
-    border-bottom:2px solid #1565c0;z-index:99999}
+    border-bottom:2px solid #005472;z-index:99999}
   body.mapprint{ }
 }
 /* protokol o revizi (tisk) */
 .protokol{font-size:9.5pt;color:#000;line-height:1.35}
 .protokol h1{font-size:15pt;margin:0 0 1mm;text-align:center}
 .protokol .psub{text-align:center;font-size:9pt;color:#444;margin-bottom:3mm}
-.protokol .phead{display:flex;align-items:center;border-bottom:2px solid #1565c0;padding-bottom:2mm;margin-bottom:2mm}
-.protokol .phead .brand{font-weight:800;color:#1565c0;font-size:12pt;margin-left:auto}
+.protokol .phead{display:flex;align-items:center;border-bottom:2px solid #005472;padding-bottom:2mm;margin-bottom:2mm}
+.protokol .phead .brand{font-weight:800;color:#005472;font-size:12pt;margin-left:auto}
 .protokol .meta{display:flex;flex-wrap:wrap;gap:1mm 8mm;margin:2mm 0}
 .protokol .meta div{min-width:45%}
 .protokol .meta b{color:#000}
 .protokol .req{font-size:8.7pt;color:#333;margin:1mm 0 2mm}
-.protokol h2{font-size:10.5pt;margin:3mm 0 1mm;color:#1565c0}
+.protokol h2{font-size:10.5pt;margin:3mm 0 1mm;color:#005472}
 .protokol table{border-collapse:collapse;width:100%;font-size:8.3pt;margin-bottom:1mm}
 .protokol th,.protokol td{border:1px solid #999;padding:0.8mm 1.2mm;text-align:center}
-.protokol th{background:#1f4e78;color:#fff}
+.protokol th{background:#003e55;color:#fff}
 .protokol td.l{text-align:left}
 .protokol .ok{color:#1b5e20;font-weight:700}
 .protokol .bad{color:#b71c1c;font-weight:700}
@@ -1264,8 +1266,8 @@ body.rez-H .card .navacts .btn{font-size:16px;padding:14px 10px}
 .pcard table{border-collapse:collapse;font-size:9pt}
 .pcard td{border-bottom:1px solid #bbb;padding:1mm 1mm;vertical-align:top}
 .pcard td.k{color:#555;width:46%}
-.pcard .phead{display:flex;align-items:center;gap:4mm;border-bottom:2px solid #1565c0;padding-bottom:2mm;margin-bottom:2.5mm}
-.pcard .phead .brand{font-weight:800;color:#1565c0;font-size:13pt;margin-left:auto}
+.pcard .phead{display:flex;align-items:center;gap:4mm;border-bottom:2px solid #005472;padding-bottom:2mm;margin-bottom:2.5mm}
+.pcard .phead .brand{font-weight:800;color:#005472;font-size:13pt;margin-left:auto}
 .pcard .pmedia{display:flex;gap:4mm;margin-top:3mm;align-items:stretch}
 .pcard .pmap{flex:1;height:105mm;border:1px solid #999;border-radius:2mm;overflow:hidden}
 .pcard .pphoto{max-width:45%;max-height:105mm;object-fit:contain;border:1px solid #999;border-radius:2mm}
@@ -1291,7 +1293,7 @@ body.rez-H .card .navacts .btn{font-size:16px;padding:14px 10px}
 #fotoToggle.on{background:var(--blue);color:#fff;border-color:var(--blue)}
 #cisloToggle.on{background:var(--blue);color:#fff;border-color:var(--blue)}
 #satToggle.on{background:#37474f;color:#fff;border-color:#37474f}
-#vodToggle.on{background:#0288d1;color:#fff;border-color:#0288d1}
+#vodToggle.on{background:#4ca9c1;color:#00222f;border-color:#4ca9c1}
 .vodleg{position:absolute;z-index:901;left:10px;bottom:14px;background:#fff;border-radius:10px;box-shadow:0 2px 10px rgba(0,0,0,.18);padding:8px 11px;font-size:12px;color:var(--ink);display:none;max-width:200px;line-height:1.5}
 .vodleg.show{display:block}
 .vodleg .vl-t{font-weight:800;margin-bottom:5px;font-size:12.5px}
@@ -1301,10 +1303,10 @@ body.rez-H .card .navacts .btn{font-size:16px;padding:14px 10px}
 .vodleg .vl-vdj{margin-top:6px;padding-top:5px;border-top:1px solid var(--line)}
 .vodleg .vl-vt{font-weight:800;font-size:12px}
 .vodleg .vl-sub{color:var(--muted);font-size:11px}
-.vdjmk{width:30px;height:22px;border-radius:6px;background:#0288d1;border:2px solid #fff;box-shadow:0 1px 5px rgba(0,0,0,.4);color:#fff;font-size:10.5px;font-weight:800;letter-spacing:.3px;display:flex;align-items:center;justify-content:center;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+.vdjmk{width:30px;height:22px;border-radius:6px;background:#005472;border:2px solid #fff;box-shadow:0 1px 5px rgba(0,0,0,.4);color:#fff;font-size:10.5px;font-weight:800;letter-spacing:.3px;display:flex;align-items:center;justify-content:center;print-color-adjust:exact;-webkit-print-color-adjust:exact}
 #infoBtn.on{background:#2e7d32;color:#fff;border-color:#2e7d32}
 .cand-actions{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap;position:sticky;bottom:0;background:var(--card);padding:10px 16px calc(8px + env(safe-area-inset-bottom));border-top:1px solid var(--line);z-index:3}
-.cand-mark{background:#1565c0;color:#fff;border:none;border-radius:10px;padding:11px 15px;font-weight:800;cursor:pointer;font-size:15px}
+.cand-mark{background:#005472;color:#fff;border:none;border-radius:10px;padding:11px 15px;font-weight:800;cursor:pointer;font-size:15px}
 .cand-unmark{background:#e8f5e9;color:#1b5e20;border:1px solid #a5d6a7;border-radius:10px;padding:11px 15px;font-weight:800;cursor:pointer;font-size:15px}
 .cand-edit{background:#eef2f7;color:#334;border:1px solid var(--line);border-radius:10px;padding:11px 15px;font-weight:800;cursor:pointer;font-size:15px}
 .cand-pov{background:#c62828;color:#fff;border:none;border-radius:10px;padding:11px 15px;font-weight:800;cursor:pointer;font-size:15px}
@@ -1335,7 +1337,7 @@ body.rez-H .card .navacts .btn{font-size:16px;padding:14px 10px}
 }
 
 /* ==== úkoly ==== */
-.uk-add{margin-left:auto;border:1px solid #cfe0f0;background:#f5faff;color:#1565c0;border-radius:8px;padding:4px 9px;font-size:12.5px;font-weight:800;cursor:pointer}
+.uk-add{margin-left:auto;border:1px solid #c9e1ea;background:#f2f7f9;color:#005472;border-radius:8px;padding:4px 9px;font-size:12.5px;font-weight:800;cursor:pointer}
 .sect h3{display:flex;align-items:center}
 .uk-item{border:1px solid var(--line);border-radius:10px;padding:9px 11px;margin:6px 0;cursor:pointer;background:#fff}
 .uk-item:hover{background:#f7fafc}
@@ -1370,7 +1372,7 @@ body.rez-H .card .navacts .btn{font-size:16px;padding:14px 10px}
 .uk-media button,.uk-media label{border:1px solid var(--line);background:#fff;border-radius:9px;padding:9px 12px;font-weight:700;cursor:pointer;font-size:14px}
 .uk-rec.on{background:#c62828;color:#fff;border-color:#c62828}
 .uk-koment{border-top:1px solid #eef2f6;margin-top:4px;padding-top:6px}
-.uk-k{background:#f4f7fb;border-radius:10px;padding:8px 11px;margin:6px 0;font-size:14px}
+.uk-k{background:#f2f5f6;border-radius:10px;padding:8px 11px;margin:6px 0;font-size:14px}
 .uk-k .kmeta{font-size:11px;color:#8a97a6;margin-top:3px}
 .uk-play{margin-top:6px}
 /* Režim „Náhled pro obec" (starosta) – read-only, skryté provozní nástroje */
@@ -1548,15 +1550,15 @@ let COVERAGE_RADIUS = 200; // metrů, dle ČSN 73 0873 (přepínatelné selektor
 const PRUTOK_MIN = 4;        // l/s – min. odběr dle ČSN 73 0873 (rodinné domy / objekty do 120 m²)
 const PRUTOK_MIN_LMIN = PRUTOK_MIN*60; // totéž v l/min (240) – zobrazení na obrazovce
 const TLAK_STAT_MIN = 0.2;   // MPa – min. hydrostatický přetlak pro splnění ČSN (dohodnuto 0,2 MPa)
-const APP_VERSION = '1.265';
+const APP_VERSION = '1.266';
 const APP_YEAR = 2026;
 const APP_UPDATED = '3. 12. 2026';
 
 // ---- ikony ----
 // oficiální značky požárních hydrantů (tenké čáry) v kolečku: nadzemní červeně, podzemní modře.
-// Kotouč nese fill barvy (#c62828 / #1565c0) – režim průtoku ho přebarví (viz iconForItem).
+// Kotouč nese fill barvy (#c62828 / #005472) – režim průtoku ho přebarví (viz iconForItem).
 const SVG_NAD = '<svg viewBox="0 0 32 32" width="26" height="26"><circle cx="16" cy="16" r="15" fill="#c62828" stroke="#fff" stroke-width="1.6"/><g fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round"><circle cx="16" cy="19" r="5.6"/><path d="M16 13.4V7.6M11.6 7.6h8.8"/></g></svg>';
-const SVG_POD = '<svg viewBox="0 0 32 32" width="26" height="26"><circle cx="16" cy="16" r="15" fill="#1565c0" stroke="#fff" stroke-width="1.6"/><g fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round"><circle cx="16" cy="19" r="5.6"/><path d="M16 13.4V7.6M11.6 7.6h8.8M12 23l8-8"/></g></svg>';
+const SVG_POD = '<svg viewBox="0 0 32 32" width="26" height="26"><circle cx="16" cy="16" r="15" fill="#005472" stroke="#fff" stroke-width="1.6"/><g fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round"><circle cx="16" cy="19" r="5.6"/><path d="M16 13.4V7.6M11.6 7.6h8.8M12 23l8-8"/></g></svg>';
 
 function iconFor(typ,h){
   const nad = typ === 'nadzemní';
@@ -1717,7 +1719,7 @@ const allItems = HYDRANTY.map(h=>{
   m._h = h;
   m.on('click', ()=> openCard(h));
   const c = L.circle([h.lat,h.lon],{radius:COVERAGE_RADIUS,
-    color:'#1565c0',weight:1,opacity:.5,fillColor:'#1565c0',fillOpacity:.10});
+    color:'#005472',weight:1,opacity:.5,fillColor:'#005472',fillOpacity:.10});
   return {h,m,c};
 });
 map.addLayer(cluster);
@@ -2882,7 +2884,7 @@ function nearestHChip(h){ var n=nearestFireH(h); if(!n) return '';
   var lim=2*COVERAGE_RADIUS; var ok=n.d<=lim; var col=ok?'#e8f5e9;color:#1b5e20':'#fff3e0;color:#b45309';
   return '<span class="chip" style="background:'+col+'" title="Vzdušná vzdálenost k nejbližšímu požárnímu hydrantu (zeleně ≤ 2× poloměr pokrytí = '+lim+' m)">📏 nejbližší H · '+fmtDist(n.d)+'</span>'; }
 // chip s oficiálním číslem H v obci (ze seznamu starostů / VHOS); prázdné = nic
-function cisloHChip(h){ var c=cisloLabel(h); return c?('<span class="chip" style="background:#e3f2fd;color:#0d47a1;font-weight:800" title="Oficiální číslo hydrantu v obci">🏷️ '+esc(c)+'</span>'):''; }
+function cisloHChip(h){ var c=cisloLabel(h); return c?('<span class="chip" style="background:#e1f0f5;color:#003e55;font-weight:800" title="Oficiální číslo hydrantu v obci">🏷️ '+esc(c)+'</span>'):''; }
 function provoz(v){ return txt(v).replace(/vhos/ig,'VHOS'); }
 function csn(v){ return (v||'').trim()==='Ano' ? 'Ano ✓' : 'neuvedeno'; }
 function label(h){ return (typeof candVal==='function'?candVal(h,'upresneni'):'') || h.upresneni || h.umisteni || ('Hydrant '+h.id); }
@@ -3058,7 +3060,7 @@ function buildMini(h){
     miniMap = L.map(el,{zoomControl:false,attributionControl:false,dragging:true})
                 .setView([h.lat,h.lon], 16);
     L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19}).addTo(miniMap);
-    const circle = L.circle([h.lat,h.lon],{radius:COVERAGE_RADIUS,color:'#1565c0',weight:1.5,fillColor:'#1565c0',fillOpacity:.12}).addTo(miniMap);
+    const circle = L.circle([h.lat,h.lon],{radius:COVERAGE_RADIUS,color:'#005472',weight:1.5,fillColor:'#005472',fillOpacity:.12}).addTo(miniMap);
     HYDRANTY.forEach(o=>{
       const near = Math.abs(o.lat-h.lat)<0.006 && Math.abs(o.lon-h.lon)<0.009;
       if(near && o.id!==h.id){
@@ -3184,7 +3186,7 @@ function doPrint(h){
   try{
     printCardMap=L.map(el,{zoomControl:false,attributionControl:false,dragging:false,keyboard:false,scrollWheelZoom:false}).setView([h.lat,h.lon],16);
     L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19}).addTo(printCardMap);
-    const circle=L.circle([h.lat,h.lon],{radius:COVERAGE_RADIUS,color:'#1565c0',weight:1.5,fillColor:'#1565c0',fillOpacity:.12}).addTo(printCardMap);
+    const circle=L.circle([h.lat,h.lon],{radius:COVERAGE_RADIUS,color:'#005472',weight:1.5,fillColor:'#005472',fillOpacity:.12}).addTo(printCardMap);
     HYDRANTY.forEach(o=>{ const near=Math.abs(o.lat-h.lat)<0.006 && Math.abs(o.lon-h.lon)<0.009; if(near && o.id!==h.id) L.marker([o.lat,o.lon],{icon:iconFor(o.typ),opacity:.7,interactive:false}).addTo(printCardMap); });
     L.marker([h.lat,h.lon],{icon:iconFor(h.typ),zIndexOffset:1000,interactive:false}).addTo(printCardMap);
     printCardMap.invalidateSize();
@@ -3276,17 +3278,17 @@ function generateProtokolWord(towns){
   if(!sections.length){ alert('Ve vybraných obcích nejsou žádné hydranty.'); return; }
   var css='@page{size:21cm 29.7cm;margin:1.4cm}'+
     '*{-webkit-print-color-adjust:exact;print-color-adjust:exact}'+   /* jinak prohlížeč při tisku zahodí barvy pozadí (výplně značek, zvýrazněné řádky) */
-    'body{font-family:Arial,sans-serif;font-size:10pt;color:#000}'+
-    '.phead{border-bottom:2px solid #1565c0;padding-bottom:4pt;margin-bottom:6pt}'+
-    '.phead .brand{float:right;font-weight:bold;color:#1565c0;font-size:12pt}'+
+    'body{font-family:"Frutiger LT Pro","Frutiger","Hind",Arial,sans-serif;font-size:10pt;color:#000}'+
+    '.phead{border-bottom:2px solid #005472;padding-bottom:4pt;margin-bottom:6pt}'+
+    '.phead .brand{float:right;font-weight:bold;color:#005472;font-size:12pt}'+
     'h1{font-size:15pt;text-align:center;margin:0 0 3pt}'+
     '.psub{text-align:center;font-size:9pt;color:#444;margin-bottom:8pt}'+
     '.meta div{margin-bottom:2pt;font-size:9.5pt}'+
     '.req{font-size:8.5pt;color:#333;margin:6pt 0}'+
-    'h2{font-size:11pt;color:#1565c0;margin:8pt 0 3pt}'+
+    'h2{font-size:11pt;color:#005472;margin:8pt 0 3pt}'+
     'table{border-collapse:collapse;width:100%;font-size:8.5pt;margin-bottom:3pt}'+
     'th,td{border:1px solid #999;padding:2pt 3pt;text-align:center}'+
-    'th{background:#1f4e78;color:#fff}'+
+    'th{background:#003e55;color:#fff}'+
     'td.l{text-align:left}'+
     '.ok{color:#1b5e20;font-weight:bold}.bad{color:#b71c1c;font-weight:bold}.na{color:#8a6d00;font-weight:bold}'+
     '.sum{font-weight:bold;margin:4pt 0}.zav{margin:4pt 0}'+
@@ -3378,21 +3380,21 @@ function generateSeznam(towns){
   if(!pages.length){ flToast('Ve vybraných obcích nejsou žádné hydranty.'); return; }
   var css='@page{size:A4 portrait;margin:12mm}*{box-sizing:border-box}'+
     '*{-webkit-print-color-adjust:exact;print-color-adjust:exact}'+   /* jinak prohlížeč při tisku zahodí barvy pozadí (výplně značek, zvýrazněné řádky) */
-    'body{font-family:"Segoe UI",Arial,sans-serif;color:#16202b;margin:0;font-size:10pt}'+
+    'body{font-family:"Frutiger LT Pro","Frutiger","Hind","Segoe UI",Arial,sans-serif;color:#16202b;margin:0;font-size:10pt}'+
     '.pg{page-break-after:always}.pg:last-child{page-break-after:auto}'+
-    '.hdr{display:flex;justify-content:space-between;align-items:center;border-bottom:3px solid #0b3a63;padding-bottom:10px}'+
+    '.hdr{display:flex;justify-content:space-between;align-items:center;border-bottom:3px solid #003e55;padding-bottom:10px}'+
     '.hdr img{height:38px}.hdr .r{text-align:right;font-size:8.5pt;color:#5a6672;line-height:1.4}'+
-    'h1{font-size:17pt;text-align:center;margin:18px 0 3px;color:#0b3a63;letter-spacing:.4px}'+
+    'h1{font-size:17pt;text-align:center;margin:18px 0 3px;color:#003e55;letter-spacing:.4px}'+
     '.doc-sub{text-align:center;font-size:11pt;color:#c0392b;font-weight:700;margin-bottom:4px}'+
     '.pref{text-align:center;font-size:9pt;color:#667;margin-bottom:16px}'+
-    '.meta{display:flex;justify-content:center;gap:26px;font-size:9.5pt;color:#334;margin-bottom:14px}.meta b{color:#0b3a63}'+
+    '.meta{display:flex;justify-content:center;gap:26px;font-size:9.5pt;color:#334;margin-bottom:14px}.meta b{color:#003e55}'+
     'table{border-collapse:separate;border-spacing:0;width:100%;font-size:11pt;box-shadow:0 1px 4px rgba(0,0,0,.08);border-radius:6px;overflow:hidden}'+
     'th,td{padding:7px 12px;text-align:center;border-bottom:1px solid #e3e9f0}'+
-    'th{background:#0b3a63;color:#fff;font-weight:600;font-size:10pt;letter-spacing:.3px}'+
-    'td.l{text-align:left}td.c{font-weight:800;color:#0b3a63;white-space:nowrap;font-size:11.5pt}'+
+    'th{background:#003e55;color:#fff;font-weight:600;font-size:10pt;letter-spacing:.3px}'+
+    'td.l{text-align:left}td.c{font-weight:800;color:#003e55;white-space:nowrap;font-size:11.5pt}'+
     'tbody tr:nth-child(even){background:#f2f7fc}'+
     '.tg{display:inline-block;padding:1px 10px;border-radius:999px;font-size:8.5pt;font-weight:700}'+
-    '.tg.nad{background:#e3f2fd;color:#0d47a1}.tg.pod{background:#eceff1;color:#455a64}'+
+    '.tg.nad{background:#e1f0f5;color:#003e55}.tg.pod{background:#eceff1;color:#455a64}'+
     '.foot{margin-top:22px;font-size:8.5pt;color:#7a8590;border-top:1px solid #e3e9f0;padding-top:8px;display:flex;align-items:center;justify-content:space-between}'+
     '.foot img{height:22px;vertical-align:middle;margin-right:7px}';
   var doc='<!doctype html><html><head><meta charset="utf-8"><title>Seznam požárních hydrantů</title><style>'+css+'</style></head><body>'+pages.join('')+'<scr'+'ipt>window.onload=function(){setTimeout(function(){try{window.print();}catch(e){}},350);};</scr'+'ipt></body></html>';
@@ -3456,20 +3458,20 @@ function souhrnStrediskaHtml(st, vyst){
       '<td class="l d">'+esc(_souhrnDny(r.dates))+(r.bez?' <span class="w">('+r.bez+'× bez záznamu)</span>':'')+'</td></tr>';
   }).join('');
   var css='@page{size:A4 portrait;margin:12mm 14mm 10mm}*{box-sizing:border-box;-webkit-print-color-adjust:exact;print-color-adjust:exact}'+
-    'body{font-family:"Segoe UI",Arial,sans-serif;color:#16202b;margin:0;font-size:9.5pt}'+
-    '.hdr{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:3px solid #0b3a63;padding-bottom:8px}'+
-    '.hdr img{height:34px}.hdr .r{text-align:right;font-size:8.5pt;color:#44505c;line-height:1.45}.hdr .r b{color:#0b3a63;font-size:9.5pt}'+
+    'body{font-family:"Frutiger LT Pro","Frutiger","Hind","Segoe UI",Arial,sans-serif;color:#16202b;margin:0;font-size:9.5pt}'+
+    '.hdr{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:3px solid #003e55;padding-bottom:8px}'+
+    '.hdr img{height:34px}.hdr .r{text-align:right;font-size:8.5pt;color:#44505c;line-height:1.45}.hdr .r b{color:#003e55;font-size:9.5pt}'+
     '.cis{display:flex;justify-content:space-between;font-size:8.5pt;color:#5a6672;margin:6px 0 0}'+
-    'h1{font-size:15pt;text-align:center;margin:10px 0 2px;color:#0b3a63;letter-spacing:.5px}'+
+    'h1{font-size:15pt;text-align:center;margin:10px 0 2px;color:#003e55;letter-spacing:.5px}'+
     '.sub{text-align:center;font-size:10.5pt;font-weight:700;color:#c0392b;margin-bottom:12px;letter-spacing:.3px}'+
     '.meta{display:grid;grid-template-columns:auto 1fr auto 1fr;gap:4px 12px;border:1px solid #cfd9e3;border-radius:6px;padding:9px 12px;margin-bottom:10px;font-size:9.5pt}'+
     '.meta span{color:#5a6672}.meta b{color:#16202b}'+
     'table{border-collapse:collapse;width:100%;font-size:9pt}'+
     'th,td{padding:2px 7px;border:1px solid #cfd9e3;text-align:center;vertical-align:middle}'+
-    'th{background:#0b3a63;color:#fff;font-weight:600;font-size:8.8pt}'+
-    'td.l{text-align:left}td.n{color:#7a8590;width:28px}td.b{font-weight:700;color:#0b3a63}td.d{font-size:9pt}'+
+    'th{background:#003e55;color:#fff;font-weight:600;font-size:8.8pt}'+
+    'td.l{text-align:left}td.n{color:#7a8590;width:28px}td.b{font-weight:700;color:#003e55}td.d{font-size:9pt}'+
     'tbody tr:nth-child(even){background:#f2f7fc}'+
-    'tfoot td{background:#e3edf7;font-weight:800;color:#0b3a63;border-top:2px solid #0b3a63}'+
+    'tfoot td{background:#e3edf7;font-weight:800;color:#003e55;border-top:2px solid #003e55}'+
     '.w{color:#b71c1c;font-size:8pt}'+
     '.sum{margin:8px 0 0;font-size:9.5pt;line-height:1.45}'+
     '.sig{display:grid;grid-template-columns:1fr 1fr 1fr;gap:18px;margin-top:16px;font-size:8.8pt;color:#44505c}'+
@@ -3602,27 +3604,27 @@ function generateKladMapa(town){
   });
   var css='@page{size:A4 landscape;margin:7mm}*{box-sizing:border-box}'+
     '*{-webkit-print-color-adjust:exact;print-color-adjust:exact}'+   /* jinak prohlížeč při tisku zahodí barvy pozadí (výplně značek, zvýrazněné řádky) */
-    'body{margin:0;font-family:"Segoe UI",Arial,sans-serif;color:#12202e}'+
+    'body{margin:0;font-family:"Frutiger LT Pro","Frutiger","Hind","Segoe UI",Arial,sans-serif;color:#12202e}'+
     '.page{page-break-after:always;height:196mm;display:flex;flex-direction:column}.page:last-child{page-break-after:auto}'+
-    '.khdr{display:flex;justify-content:space-between;align-items:baseline;border-bottom:2px solid #0b3a63;padding-bottom:4px;margin-bottom:4px}'+
-    '.khdr b{font-size:13pt;color:#0b3a63}.khdr .r{font-size:9pt;color:#5a6672}'+
-    '.d{display:inline-block;width:8px;height:11px;border-radius:50%;background:#1565c0;vertical-align:middle}.d.pod{width:11px;height:8px;background:#00897b}'+
+    '.khdr{display:flex;justify-content:space-between;align-items:baseline;border-bottom:2px solid #003e55;padding-bottom:4px;margin-bottom:4px}'+
+    '.khdr b{font-size:13pt;color:#003e55}.khdr .r{font-size:9pt;color:#5a6672}'+
+    '.d{display:inline-block;width:8px;height:11px;border-radius:50%;background:#005472;vertical-align:middle}.d.pod{width:11px;height:8px;background:#00897b}'+
     '.kmap{position:relative;flex:1;overflow:hidden;border:1px solid #7a8aa0;background:#e9eef2}'+
     '.kt{position:absolute}'+
     // Tvar rozlišuje typ, ne barva – na černobílé tiskárně byly modrá a zelenomodrá k nerozeznání.
     // Nadzemní = ovál na stojato (hydrant stojí), podzemní = ovál na ležato (poklop leží).
-    '.kpin{position:absolute;transform:translate(-50%,-50%);border-radius:50%;background:#1565c0;color:#fff;font-size:9px;font-weight:800;text-align:center;border:1.5px solid #fff;box-shadow:0 0 2px rgba(0,0,0,.6);white-space:nowrap}'+
+    '.kpin{position:absolute;transform:translate(-50%,-50%);border-radius:50%;background:#005472;color:#fff;font-size:9px;font-weight:800;text-align:center;border:1.5px solid #fff;box-shadow:0 0 2px rgba(0,0,0,.6);white-space:nowrap}'+
     '.kpin{min-width:15px;height:20px;line-height:20px;padding:0 3px}'+
     '.kpin.pod{min-width:21px;height:14px;line-height:14px;padding:0 5px;background:#00897b}'+
     '.kpin.big{min-width:21px;height:27px;line-height:27px;font-size:11px;border-width:2px;padding:0 4px}'+
     '.kpin.pod.big{min-width:29px;height:19px;line-height:19px;padding:0 7px}'+
-    '.krect{position:absolute;border:2px solid #1565c0;background:rgba(21,101,192,.05)}'+
-    '.klabel{position:absolute;background:#1565c0;color:#fff;font-size:10px;font-weight:800;padding:1px 5px;border-radius:0 0 4px 0}'+
+    '.krect{position:absolute;border:2px solid #005472;background:rgba(21,101,192,.05)}'+
+    '.klabel{position:absolute;background:#005472;color:#fff;font-size:10px;font-weight:800;padding:1px 5px;border-radius:0 0 4px 0}'+
     '.kscale{position:absolute;left:8px;bottom:8px;height:7px;border:2px solid #12202e;border-top:none;background:rgba(255,255,255,.7);font-size:8px;font-weight:700;color:#12202e;text-align:center;line-height:9px;padding-top:1px}'+
     '.kfoot{font-size:7.5pt;color:#8a94a0;margin-top:2px;text-align:right}'+
     '@media screen{body{background:#5a6672;padding:10px}.page{background:#fff;box-shadow:0 2px 10px rgba(0,0,0,.4);margin:0 auto 12px;width:277mm;padding:6mm}}'+
     // ukazatel průběhu stahování dlaždic (velká obec = i 200 dlaždic z OSM)
-    '#kprog{position:fixed;left:50%;top:12px;transform:translateX(-50%);z-index:9999;background:rgba(11,58,99,.95);color:#fff;border-radius:999px;padding:8px 16px;font:600 12.5px "Segoe UI",Arial,sans-serif;box-shadow:0 3px 14px rgba(0,0,0,.4);display:flex;align-items:center;gap:10px;white-space:nowrap}'+
+    '#kprog{position:fixed;left:50%;top:12px;transform:translateX(-50%);z-index:9999;background:rgba(11,58,99,.95);color:#fff;border-radius:999px;padding:8px 16px;font:600 12.5px "Frutiger LT Pro","Frutiger","Hind","Segoe UI",Arial,sans-serif;box-shadow:0 3px 14px rgba(0,0,0,.4);display:flex;align-items:center;gap:10px;white-space:nowrap}'+
     '.kp-bar{width:120px;height:6px;background:rgba(255,255,255,.28);border-radius:4px;overflow:hidden;flex:none}'+
     '.kp-bar i{display:block;height:100%;width:0;background:#7fd1ff;transition:width .15s}'+
     '#kprogGo{display:none;padding:3px 10px;border:1px solid rgba(255,255,255,.7);background:transparent;color:#fff;border-radius:999px;font:inherit;font-size:11.5px;cursor:pointer}'+
@@ -3673,7 +3675,7 @@ function buildSeznamPanel(){
     '</div>'+
     '<div style="font-size:10.5px;color:#7a8590;margin-top:4px;line-height:1.35">📋 Seznam H = tabulka k tisku · 🗺️ Mapa = klad listů A4 s ulicemi a čísly</div>'+
     '<div class="souhrn-only" style="border-top:1px solid #e3e9f0;margin-top:8px;padding-top:7px">'+
-      '<div style="font-size:12px;font-weight:700;color:#0b3a63;margin-bottom:4px">🧾 Souhrn kontrol za pracoviště / svazek</div>'+
+      '<div style="font-size:12px;font-weight:700;color:#003e55;margin-bottom:4px">🧾 Souhrn kontrol za pracoviště / svazek</div>'+
       '<div style="display:flex;gap:6px"><select id="szSt" style="flex:1;padding:5px;border:1px solid #cdd6e0;border-radius:6px;font-family:inherit;font-size:13px">'+
         PRAC_ORDER.map(function(st){ var n=HYDRANTY.filter(function(h){return h.provozniStredisko===st&&!isNeniPozarni(h);}).length;
           return '<option value="'+esc(st)+'"'+((selectedStrediska.size===1&&selectedStrediska.has(st))?' selected':'')+'>'+esc(PRAC_NAME[st]||st)+' ('+n+')</option>'; }).join('')+
@@ -3807,15 +3809,15 @@ function generateAktualWord(towns){
   if(!sections.length){ alert('Ve vybraných obcích nejsou žádné hydranty.'); return; }
   var css='@page{size:29.7cm 21cm;margin:1.2cm}'+ /* na šířku (A4 landscape) kvůli široké tabulce */
     '*{-webkit-print-color-adjust:exact;print-color-adjust:exact}'+   /* jinak prohlížeč při tisku zahodí barvy pozadí (výplně značek, zvýrazněné řádky) */
-    'body{font-family:Arial,sans-serif;font-size:10pt;color:#000}'+
-    '.phead{border-bottom:2px solid #1565c0;padding-bottom:4pt;margin-bottom:6pt}'+
-    '.phead .brand{float:right;font-weight:bold;color:#1565c0;font-size:12pt}'+
+    'body{font-family:"Frutiger LT Pro","Frutiger","Hind",Arial,sans-serif;font-size:10pt;color:#000}'+
+    '.phead{border-bottom:2px solid #005472;padding-bottom:4pt;margin-bottom:6pt}'+
+    '.phead .brand{float:right;font-weight:bold;color:#005472;font-size:12pt}'+
     'h1{font-size:15pt;text-align:center;margin:0 0 3pt}'+
     '.psub{text-align:center;font-size:9pt;color:#444;margin-bottom:8pt}'+
     '.meta div{margin-bottom:2pt;font-size:9.5pt;display:inline-block;margin-right:18pt}'+
     'table{border-collapse:collapse;width:100%;font-size:8.5pt;margin-bottom:3pt}'+
     'th,td{border:1px solid #999;padding:2pt 3pt;text-align:center}'+
-    'th{background:#1f4e78;color:#fff}'+
+    'th{background:#003e55;color:#fff}'+
     'td.l{text-align:left}'+
     'tr.upd td{background:#fff8e1}'+
     '.sum{font-weight:bold;margin:4pt 0}'+
@@ -4205,7 +4207,7 @@ function renderMarked(){
       var fm=L.marker([m.lat,m.lon],{icon:iconFor(h.typ||m.typ||'podzemní',h)}); fm._h=h;
       fm.on('click',function(){ ensureKand(function(){ var hh=(KAND||[]).find(function(x){return x.id===id;}); openCandCard(hh||h); }); });
       markedLayer.addLayer(fm);
-      if(coverageOn) L.circle([m.lat,m.lon],{radius:COVERAGE_RADIUS,color:'#1565c0',weight:1,fillColor:'#1565c0',fillOpacity:.10}).addTo(markedCovLayer); // kruh jen když je zapnuté „Pokrytí" (jako u požárních)
+      if(coverageOn) L.circle([m.lat,m.lon],{radius:COVERAGE_RADIUS,color:'#005472',weight:1,fillColor:'#005472',fillOpacity:.10}).addTo(markedCovLayer); // kruh jen když je zapnuté „Pokrytí" (jako u požárních)
       return;
     }
     var mk=L.marker([m.lat,m.lon],{icon:candIcon(h,'marked')}); mk._h=h;
@@ -4224,7 +4226,7 @@ function renderMarked(){
         var mk=L.marker([h.lat,h.lon],{icon: d.povyseno ? iconFor(h.typ,h) : candIcon(h,'base')}); mk._h=h;
         mk.on('click',(function(hh){return function(){ openCandCard(hh); };})(h));
         markedLayer.addLayer(mk);
-        if(d.povyseno && coverageOn) L.circle([h.lat,h.lon],{radius:COVERAGE_RADIUS,color:'#1565c0',weight:1,fillColor:'#1565c0',fillOpacity:.10}).addTo(markedCovLayer); });
+        if(d.povyseno && coverageOn) L.circle([h.lat,h.lon],{radius:COVERAGE_RADIUS,color:'#005472',weight:1,fillColor:'#005472',fillOpacity:.10}).addTo(markedCovLayer); });
     }
   }
 }
@@ -4239,7 +4241,7 @@ function renderCand(){ candCluster.clearLayers(); candCovLayer.clearLayers(); if
     if(obecSet && !obecSet.has(h.obec)) return;
     if(domereni[h.id] && domereni[h.id].povyseno){
       var fm=L.marker([h.lat,h.lon],{icon:iconFor(h.typ,h)}); fm._h=h; fm.on('click',function(){ openCandCard(h); }); candCluster.addLayer(fm);
-      if(coverageOn) L.circle([h.lat,h.lon],{radius:COVERAGE_RADIUS,color:'#1565c0',weight:1,fillColor:'#1565c0',fillOpacity:.10}).addTo(candCovLayer); // kruh jen když je zapnuté „Pokrytí" (jako u požárních)
+      if(coverageOn) L.circle([h.lat,h.lon],{radius:COVERAGE_RADIUS,color:'#005472',weight:1,fillColor:'#005472',fillOpacity:.10}).addTo(candCovLayer); // kruh jen když je zapnuté „Pokrytí" (jako u požárních)
       return;
     }
     var st='base';
@@ -4299,7 +4301,7 @@ function openCandCard(h){
       '<button class="x" id="cardX">✕</button></div>'+
     '<div class="chips">'+
       '<span class="chip '+(nad?'type-nad':'type-pod')+'">'+(nad?'Nadzemní':'Podzemní')+'</span>'+
-      '<span class="chip" style="background:'+(covered?'#eef1f4':'#fff3e0')+';color:'+(covered?'#37474f':'#b45309')+'">'+(covered?'V dosahu pokrytí':'Mimo pokrytí (díra)')+'</span>'+
+      '<span class="chip" style="background:'+(covered?'#f2f3f4':'#fff3e0')+';color:'+(covered?'#37474f':'#b45309')+'">'+(covered?'V dosahu pokrytí':'Mimo pokrytí (díra)')+'</span>'+
       nearestHChip(h)+
       (mk?'<span class="chip ok">✓ Vybráno k doměření</span>':'')+
       (isPovyseno(h)?'<span class="chip" style="background:#fdecec;color:#c62828;font-weight:800">🚒 Povýšeno na požární</span>':'')+
@@ -4365,7 +4367,7 @@ function buildCandMini(h){
     L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19}).addTo(miniMap);
     var circle=L.circle([h.lat,h.lon],{radius:COVERAGE_RADIUS,color:'#f59e0b',weight:1.5,dashArray:'5 4',fillColor:'#f59e0b',fillOpacity:.10}).addTo(miniMap);
     HYDRANTY.forEach(function(o){ var near=Math.abs(o.lat-h.lat)<0.006&&Math.abs(o.lon-h.lon)<0.009;
-      if(near){ L.circle([o.lat,o.lon],{radius:COVERAGE_RADIUS,color:'#1565c0',weight:1,fillColor:'#1565c0',fillOpacity:.08}).addTo(miniMap);
+      if(near){ L.circle([o.lat,o.lon],{radius:COVERAGE_RADIUS,color:'#005472',weight:1,fillColor:'#005472',fillOpacity:.08}).addTo(miniMap);
         L.marker([o.lat,o.lon],{icon:iconFor(o.typ),opacity:.85,interactive:false}).addTo(miniMap); } });
     L.marker([h.lat,h.lon],{icon:candIcon(h,kandMarked[h.id]?'marked':'base'),zIndexOffset:1000,interactive:false}).addTo(miniMap);
     setTimeout(function(){ if(!miniMap)return; miniMap.invalidateSize(); try{ miniMap.fitBounds(circle.getBounds(),{padding:[14,14]}); }catch(e){} },150);
@@ -4576,7 +4578,7 @@ function openUkolDetail(h, tid){
     '<div class="head"><div class="sym">'+(h.typ==='nadzemní'?SVG_NAD:SVG_POD)+'</div>'+
       '<div><h2>Úkol</h2><div class="sub">'+esc(resolveTown(h))+' · '+esc(PRAC_NAME[t.pracoviste]||t.pracoviste||'—')+'</div></div>'+
       '<button class="x" id="cardX">✕</button></div>'+
-    '<div class="chips">'+(t.termin?'<span class="chip" style="background:'+(ukolOver(t)?'#fdecec':'#eef1f4')+';color:'+(ukolOver(t)?'#c62828':'#37474f')+'">📅 '+esc(t.termin)+(ukolOver(t)?' · po termínu':'')+'</span>':'')+
+    '<div class="chips">'+(t.termin?'<span class="chip" style="background:'+(ukolOver(t)?'#fdecec':'#f2f3f4')+';color:'+(ukolOver(t)?'#c62828':'#37474f')+'">📅 '+esc(t.termin)+(ukolOver(t)?' · po termínu':'')+'</span>':'')+
       (t.hotovo?'<span class="chip ok">✓ splněno</span>':'<span class="chip" style="background:#fff3e0;color:#b45309">otevřený</span>')+'</div>'+
     '<div class="sect"><div style="font-size:15px;white-space:pre-wrap">'+esc(t.text||'(bez popisu)')+'</div>'+
       (t.foto?'<div><img src="'+esc(t.foto)+'" style="max-width:100%;border-radius:10px;margin-top:10px"></div>':'')+
@@ -4809,11 +4811,11 @@ function flQrPairOverlay(){
   var ov=document.createElement('div'); ov.id='qpOv';
   ov.style.cssText='position:fixed;inset:0;background:rgba(11,40,70,.6);z-index:100001;display:flex;align-items:center;justify-content:center;padding:20px';
   ov.innerHTML='<div style="background:#fff;border-radius:16px;max-width:410px;width:100%;padding:22px;box-shadow:0 12px 44px rgba(0,0,0,.35);max-height:90vh;overflow:auto;font-family:inherit">'
-    +'<h3 style="margin:0 0 8px;color:#1565c0;font-size:20px">🔳 Přihlásit tablet přes QR</h3>'
+    +'<h3 style="margin:0 0 8px;color:#005472;font-size:20px">🔳 Přihlásit tablet přes QR</h3>'
     +'<p style="margin:0 0 12px;font-size:14px;color:#555;line-height:1.45">Vyber e-mail uživatele a klikni <b>Ukázat QR</b>. QR se ukáže tady na obrazovce, uživatel ho <b>sejme tabletem</b> (fotoaparátem) a přihlásí se. E-mail musí být v <b>Přístupu</b> (allowlist).</p>'
     +'<input id="qpEmail" list="qpEmails" type="email" placeholder="uzivatel@firma.cz" autocomplete="off" style="width:100%;padding:11px;font-size:16px;border:1px solid #ccc;border-radius:9px;box-sizing:border-box">'
     +'<datalist id="qpEmails"></datalist>'
-    +'<button id="qpMake" style="margin-top:10px;width:100%;padding:12px;border:0;background:#1565c0;color:#fff;border-radius:9px;font-weight:700;font-size:16px;cursor:pointer">Ukázat QR</button>'
+    +'<button id="qpMake" style="margin-top:10px;width:100%;padding:12px;border:0;background:#005472;color:#fff;border-radius:9px;font-weight:700;font-size:16px;cursor:pointer">Ukázat QR</button>'
     +'<div id="qpOut" style="margin-top:12px;text-align:center;font-size:14px;color:#6b7a8d;line-height:1.4"></div>'
     +'<button id="qpClose" style="margin-top:14px;width:100%;padding:10px;border:1px solid #ccc;background:#fff;color:#555;border-radius:9px;font-weight:700;cursor:pointer">Zavřít</button>'
     +'</div>';
@@ -5256,26 +5258,26 @@ function flImport(files){ if(!files||!files.length) return;
     var ov=document.createElement('div'); ov.id='flLoginOv';
     ov.style.cssText='position:fixed;inset:0;background:rgba(11,40,70,.6);z-index:100000;display:flex;align-items:center;justify-content:center;padding:20px';
     ov.innerHTML='<div style="background:#fff;border-radius:16px;max-width:390px;width:100%;padding:22px;box-shadow:0 12px 44px rgba(0,0,0,.35);font-family:inherit">'
-      +'<h3 style="margin:0 0 8px;color:#1565c0;font-size:20px">🚒 Přihlášení do Floriána</h3>'
+      +'<h3 style="margin:0 0 8px;color:#005472;font-size:20px">🚒 Přihlášení do Floriána</h3>'
       +'<p style="margin:0 0 14px;font-size:15px;color:#555;line-height:1.45">'+(msg||'Zadej svůj e-mail, pošleme ti přihlašovací odkaz. Funguje s jakoukoli schránkou.')+'</p>'
       +'<input id="flLoginEmail" type="email" placeholder="tvuj@email.cz" autocomplete="email" style="width:100%;padding:11px;font-size:17px;border:1px solid #ccc;border-radius:9px;box-sizing:border-box">'
-      +'<button id="flLoginSend" style="margin-top:12px;width:100%;padding:12px;border:0;background:#1565c0;color:#fff;border-radius:9px;font-weight:700;font-size:16px;cursor:pointer">Poslat přihlašovací odkaz</button>'
+      +'<button id="flLoginSend" style="margin-top:12px;width:100%;padding:12px;border:0;background:#005472;color:#fff;border-radius:9px;font-weight:700;font-size:16px;cursor:pointer">Poslat přihlašovací odkaz</button>'
       +'<div id="flLoginMsg" style="margin-top:10px;font-size:14.5px;color:#6b7a8d;line-height:1.4"></div>'
       +'<div style="margin-top:14px;border-top:1px solid #eef2f6;padding-top:12px">'
-      +'<a id="flIosTog" style="font-size:13px;color:#1565c0;font-weight:700;cursor:pointer;text-decoration:underline">📱 Tablet / iPhone bez e-mailu? Přihlaš se vloženým odkazem →</a>'
+      +'<a id="flIosTog" style="font-size:13px;color:#005472;font-weight:700;cursor:pointer;text-decoration:underline">📱 Tablet / iPhone bez e-mailu? Přihlaš se vloženým odkazem →</a>'
       +'<div id="flIosBox" style="display:none;margin-top:8px">'
       +'<div style="font-size:13px;color:#6b7a8d;margin-bottom:6px">Nemáš na tabletu poštovní appku? Otevři si schránku <b>jako web přímo v prohlížeči tohoto tabletu</b> (Gmail / Seznam / Outlook mají webovou verzi – to není poštovní klient, jen stránka). Přihlašovací odkaz tam buď <b>rovnou ťukni</b> (přihlásí se sám), nebo ho <b>zkopíruj a vlož sem</b>. Nahoře musí být stejný e-mail. Přihlášení pak zůstane uložené – děláš to jen jednou.<br><span style="color:#b26a00">Pozor: zkopírovat na PC/mobilu a vložit na tabletu <b>nefunguje</b> – schránka se mezi zařízeními nepřenáší. Proto vše dělej na tabletu.</span></div>'
       +'<input id="flLoginLink" type="text" placeholder="Vlož zkopírovaný odkaz z e-mailu" style="width:100%;padding:9px;font-size:14px;border:1px solid #ccc;border-radius:8px;box-sizing:border-box">'
-      +'<button id="flLoginClip" style="margin-top:8px;width:100%;padding:10px;border:1px solid #90caf9;background:#e3f2fd;color:#1565c0;border-radius:8px;font-weight:700;cursor:pointer">📋 Vložit ze schránky</button>'
-      +'<button id="flLoginPaste" style="margin-top:8px;width:100%;padding:10px;border:1px solid #1565c0;background:#fff;color:#1565c0;border-radius:8px;font-weight:700;cursor:pointer">Přihlásit vloženým odkazem</button>'
+      +'<button id="flLoginClip" style="margin-top:8px;width:100%;padding:10px;border:1px solid #90caf9;background:#e1f0f5;color:#005472;border-radius:8px;font-weight:700;cursor:pointer">📋 Vložit ze schránky</button>'
+      +'<button id="flLoginPaste" style="margin-top:8px;width:100%;padding:10px;border:1px solid #005472;background:#fff;color:#005472;border-radius:8px;font-weight:700;cursor:pointer">Přihlásit vloženým odkazem</button>'
       +'</div>'
       +'<div style="height:10px"></div>'
-      +'<a id="flQrTog" style="font-size:13px;color:#1565c0;font-weight:700;cursor:pointer;text-decoration:underline">🔳 Přihlásit tablet přes QR (e-mail mám na tomhle zařízení) →</a>'
+      +'<a id="flQrTog" style="font-size:13px;color:#005472;font-weight:700;cursor:pointer;text-decoration:underline">🔳 Přihlásit tablet přes QR (e-mail mám na tomhle zařízení) →</a>'
       +'<div id="flQrBox" style="display:none;margin-top:8px">'
       +'<div style="font-size:13px;color:#6b7a8d;margin-bottom:6px">Na <b>tomhle</b> zařízení (kde e-mail máš) otevři přihlašovací e-mail, odkaz <b>zkopíruj</b> a vlož sem – ukážu <b>QR</b>. Ten na tabletu <b>naskenuj fotoaparátem</b>: otevře se Florián, potvrdíš svůj e-mail a jsi přihlášený. Odkaz je jednorázový a chvíli platí – QR použij hned.</div>'
       +'<input id="flQrLink" type="text" placeholder="Vlož přihlašovací odkaz z e-mailu" style="width:100%;padding:9px;font-size:14px;border:1px solid #ccc;border-radius:8px;box-sizing:border-box">'
-      +'<button id="flQrClip" style="margin-top:8px;width:100%;padding:10px;border:1px solid #90caf9;background:#e3f2fd;color:#1565c0;border-radius:8px;font-weight:700;cursor:pointer">📋 Vložit ze schránky</button>'
-      +'<button id="flQrMake" style="margin-top:8px;width:100%;padding:10px;border:0;background:#1565c0;color:#fff;border-radius:8px;font-weight:700;cursor:pointer">Ukázat QR</button>'
+      +'<button id="flQrClip" style="margin-top:8px;width:100%;padding:10px;border:1px solid #90caf9;background:#e1f0f5;color:#005472;border-radius:8px;font-weight:700;cursor:pointer">📋 Vložit ze schránky</button>'
+      +'<button id="flQrMake" style="margin-top:8px;width:100%;padding:10px;border:0;background:#005472;color:#fff;border-radius:8px;font-weight:700;cursor:pointer">Ukázat QR</button>'
       +'<div id="flQrOut" style="margin-top:12px;text-align:center"></div>'
       +'</div>'
       +'</div></div>';
@@ -5459,6 +5461,6 @@ if('serviceWorker' in navigator){
   });
 }
 </script>
-<script src="instalace.js" data-nazev="Florián" data-barva="#1565c0" data-lista="0" defer></script>
+<script src="instalace.js" data-nazev="Florián" data-barva="#005472" data-lista="0" defer></script>
 </body>
 </html>
