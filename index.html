@@ -3420,6 +3420,8 @@ function _souhrnDny(dates){ // [Date] → „2., 3. a 4. 9. 2026" / „30. 9. a 
 function _souhrnFmt(d){ return d.getDate()+'. '+(d.getMonth()+1)+'. '+d.getFullYear(); }
 // Klíč dokladu: název pracoviště, nebo 'vl:<vlastník>' = souhrn za svazek (vlastníka) – v1.264
 var SOUHRN_ZKR={'SO TEPLICE':'TE','Svazek obcí skupinového vodovodu Malá Haná':'MH','Skupinový vodovod Moravskotřebovska':'SVMT','Svazek obcí Vodovody Poličsko':'VP','Svazek majitelů skupinového vodovodu Janov - Strakov - Mikuleč':'JSM'};
+// Kdo kontroly za svazek skutečně provedl, když se liší od střediska v datech hydrantů
+var SOUHRN_PRAC={'Svazek majitelů skupinového vodovodu Janov - Strakov - Mikuleč':['Polička, pracoviště Litomyšl']};
 function _souhrnVl(st){ return String(st).indexOf('vl:')===0?String(st).slice(3):''; }
 function _souhrnItems(st){ var vl=_souhrnVl(st);
   return HYDRANTY.filter(function(h){ return (vl?h.vlastnik===vl:h.provozniStredisko===st) && !isNeniPozarni(h); }); }
@@ -3441,7 +3443,7 @@ function souhrnStrediskaData(st){
 function souhrnStrediskaHtml(st, vyst){
   var D=souhrnStrediskaData(st), vl=_souhrnVl(st);
   // u svazku: pracoviště, která v něm kontroly provedla (podle dat hydrantů)
-  var prs=vl?PRAC_ORDER.filter(function(p){ return _souhrnItems(st).some(function(h){return h.provozniStredisko===p;}); }):[st];
+  var prs=vl?(SOUHRN_PRAC[vl]||PRAC_ORDER.filter(function(p){ return _souhrnItems(st).some(function(h){return h.provozniStredisko===p;}); })):[st];
   var _nms=prs.map(function(p){return PRAC_NAME[p]||p;}); var nm=_nms.length>1?_nms.slice(0,-1).join(', ')+' a '+_nms[_nms.length-1]:_nms[0];
   var now=(vyst instanceof Date && !isNaN(vyst))?vyst:new Date(), dnes=_souhrnFmt(now);
   var zkr=vl?(SOUHRN_ZKR[vl]||vl.split(/\s+/).map(function(w){return w[0];}).join('').toUpperCase()):nm.split(/\s+/).map(function(w){return w[0];}).join('').toUpperCase();
