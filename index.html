@@ -3442,7 +3442,7 @@ function souhrnStrediskaHtml(st, vyst){
   var D=souhrnStrediskaData(st), vl=_souhrnVl(st);
   // u svazku: pracoviště, která v něm kontroly provedla (podle dat hydrantů)
   var prs=vl?PRAC_ORDER.filter(function(p){ return _souhrnItems(st).some(function(h){return h.provozniStredisko===p;}); }):[st];
-  var nm=prs.map(function(p){return PRAC_NAME[p]||p;}).join(', ');
+  var _nms=prs.map(function(p){return PRAC_NAME[p]||p;}); var nm=_nms.length>1?_nms.slice(0,-1).join(', ')+' a '+_nms[_nms.length-1]:_nms[0];
   var now=(vyst instanceof Date && !isNaN(vyst))?vyst:new Date(), dnes=_souhrnFmt(now);
   var zkr=vl?(SOUHRN_ZKR[vl]||vl.split(/\s+/).map(function(w){return w[0];}).join('').toUpperCase()):nm.split(/\s+/).map(function(w){return w[0];}).join('').toUpperCase();
   var stTxt=(prs.length>1?'Provozní střediska ':'Provozní středisko ')+nm;
@@ -3490,8 +3490,8 @@ function souhrnStrediskaHtml(st, vyst){
     '<tbody>'+rows+'</tbody>'+
     '<tfoot><tr><td></td><td class="l">CELKEM</td><td>'+D.n+'</td><td>'+D.nad+'</td><td>'+(D.n-D.nad)+'</td><td class="l">'+D.dnu+' výjezdových dnů · '+obdobi+'</td></tr></tfoot></table>'+
     '<div class="sum">'+(prs.length>1?'Provozní střediska':'Provozní středisko')+' <b>'+esc(nm)+'</b> '+(prs.length>1?'provedla':'provedlo')+(vl?' pro vlastníka <b>'+esc(vl)+'</b>':'')+' v období <b>'+obdobi+'</b> kontrolu celkem <b>'+D.n+' požárních hydrantů</b> '+
-      '('+D.nad+' nadzemních, '+(D.n-D.nad)+' podzemních) v '+D.rows.length+' obcích.'+(D.bez?' <span class="w">U '+D.bez+' hydrantů chybí datum revize.</span>':'')+'</div>'+
-    '<div class="sig"><div>Vyhotovil'+(kdo?': '+esc(kdo):'')+'<br>datum, podpis</div><div>Za '+(prs.length>1?'provozní střediska':'provozní středisko')+' '+esc(nm)+'<br>vedoucí střediska, podpis</div><div>Razítko</div></div>'+
+      '('+D.nad+' nadzemních, '+(D.n-D.nad)+' podzemních) '+((D.rows.length===3||D.rows.length===4)?'ve ':'v ')+D.rows.length+' obcích.'+(D.bez?' <span class="w">U '+D.bez+' hydrantů chybí datum revize.</span>':'')+'</div>'+
+    '<div class="sig"><div>Vyhotovil'+(kdo?': '+esc(kdo):'')+'<br>datum, podpis</div><div>Za '+(prs.length>1?'provozní střediska':'provozní středisko')+' '+esc(nm)+'<br>'+(prs.length>1?'vedoucí středisek':'vedoucí střediska')+', podpis</div><div>Razítko</div></div>'+
     '<div class="fine">Tento doklad je souhrnným přehledem provedených kontrol a slouží jako podklad pro fakturaci; neobsahuje výsledky jednotlivých měření. '+
       'Podrobné údaje o kontrole každého hydrantu (datum revize, naměřený průtok, hydrostatický a hydrodynamický tlak, posouzení souladu s ČSN 73 0873, případné závady a fotodokumentace) '+
       'jsou vedeny vždy u konkrétního hydrantu v aplikaci Florián – zobrazí se v kartě hydrantu při jeho náhledu na mapě a pro jednotlivé obce je lze vytisknout jako protokol o revizi. '+
