@@ -1548,9 +1548,9 @@ let COVERAGE_RADIUS = 200; // metrů, dle ČSN 73 0873 (přepínatelné selektor
 const PRUTOK_MIN = 4;        // l/s – min. odběr dle ČSN 73 0873 (rodinné domy / objekty do 120 m²)
 const PRUTOK_MIN_LMIN = PRUTOK_MIN*60; // totéž v l/min (240) – zobrazení na obrazovce
 const TLAK_STAT_MIN = 0.2;   // MPa – min. hydrostatický přetlak pro splnění ČSN (dohodnuto 0,2 MPa)
-const APP_VERSION = '1.263';
+const APP_VERSION = '1.264';
 const APP_YEAR = 2026;
-const APP_UPDATED = '2. 12. 2026';
+const APP_UPDATED = '3. 12. 2026';
 
 // ---- ikony ----
 // oficiální značky požárních hydrantů (tenké čáry) v kolečku: nadzemní červeně, podzemní modře.
@@ -3418,8 +3418,13 @@ function _souhrnDny(dates){ // [Date] → „2., 3. a 4. 9. 2026" / „30. 9. a 
   return s;
 }
 function _souhrnFmt(d){ return d.getDate()+'. '+(d.getMonth()+1)+'. '+d.getFullYear(); }
+// Klíč dokladu: název pracoviště, nebo 'vl:<vlastník>' = souhrn za svazek (vlastníka) – v1.264
+var SOUHRN_ZKR={'SO TEPLICE':'TE','Svazek obcí skupinového vodovodu Malá Haná':'MH','Skupinový vodovod Moravskotřebovska':'SVMT','Svazek obcí Vodovody Poličsko':'VP','Svazek majitelů skupinového vodovodu Janov - Strakov - Mikuleč':'JSM'};
+function _souhrnVl(st){ return String(st).indexOf('vl:')===0?String(st).slice(3):''; }
+function _souhrnItems(st){ var vl=_souhrnVl(st);
+  return HYDRANTY.filter(function(h){ return (vl?h.vlastnik===vl:h.provozniStredisko===st) && !isNeniPozarni(h); }); }
 function souhrnStrediskaData(st){
-  var items=HYDRANTY.filter(function(h){ return h.provozniStredisko===st && !isNeniPozarni(h); });
+  var items=_souhrnItems(st);
   var m={};
   items.forEach(function(h){ var t=filterTown(h)||'—'; var o=m[t]||(m[t]={t:t,n:0,nad:0,pod:0,dates:[],bez:0});
     o.n++; if(h.typ==='nadzemní') o.nad++; else o.pod++;
@@ -3434,9 +3439,13 @@ function souhrnStrediskaData(st){
     bez:rows.reduce(function(s,r){return s+r.bez;},0) };
 }
 function souhrnStrediskaHtml(st, vyst){
-  var D=souhrnStrediskaData(st), nm=(PRAC_NAME[st]||st);
+  var D=souhrnStrediskaData(st), vl=_souhrnVl(st);
+  // u svazku: pracoviště, která v něm kontroly provedla (podle dat hydrantů)
+  var prs=vl?PRAC_ORDER.filter(function(p){ return _souhrnItems(st).some(function(h){return h.provozniStredisko===p;}); }):[st];
+  var nm=prs.map(function(p){return PRAC_NAME[p]||p;}).join(', ');
   var now=(vyst instanceof Date && !isNaN(vyst))?vyst:new Date(), dnes=_souhrnFmt(now);
-  var zkr=nm.split(/\s+/).map(function(w){return w[0];}).join('').toUpperCase();
+  var zkr=vl?(SOUHRN_ZKR[vl]||vl.split(/\s+/).map(function(w){return w[0];}).join('').toUpperCase()):nm.split(/\s+/).map(function(w){return w[0];}).join('').toUpperCase();
+  var stTxt=(prs.length>1?'Provozní střediska ':'Provozní středisko ')+nm;
   var cislo='REV-'+zkr+'-'+(D.do_?D.do_.getFullYear():now.getFullYear())+'/'+String(now.getMonth()+1).padStart(2,'0')+String(now.getDate()).padStart(2,'0');
   var obdobi=D.od?(_souhrnFmt(D.od)+' – '+_souhrnFmt(D.do_)):'—';
   var kdo=(typeof flMeName==='function'&&flMeName())||'';
@@ -3467,28 +3476,29 @@ function souhrnStrediskaHtml(st, vyst){
     '.foot{margin-top:5px;font-size:7.8pt;color:#7a8590;display:flex;align-items:center;justify-content:space-between}'+
     '.foot img{height:18px;vertical-align:middle;margin-right:6px}';
   var body=
-    '<div class="hdr"><img src="'+FL_LOGO_VHOS+'" alt="VHOS a.s."><div class="r"><b>VHOS, a.s.</b><br>Provozní středisko '+esc(nm)+'<br>Vnější odběrní místa požární vody dle ČSN 73 0873</div></div>'+
+    '<div class="hdr"><img src="'+FL_LOGO_VHOS+'" alt="VHOS a.s."><div class="r"><b>VHOS, a.s.</b><br>'+esc(stTxt)+(vl?'<br>Vlastník: '+esc(vl):'')+'<br>Vnější odběrní místa požární vody dle ČSN 73 0873</div></div>'+
     '<div class="cis"><span>Č. dokladu: <b>'+esc(cislo)+'</b></span><span>Vystaveno: <b>'+dnes+'</b></span></div>'+
     '<h1>SOUHRNNÝ DOKLAD O PROVEDENÍ KONTROL POŽÁRNÍCH HYDRANTŮ</h1>'+
     '<div class="sub">PODKLAD PRO FAKTURACI</div>'+
     '<div class="meta">'+
-      '<span>Provozovatel:</span><b>VHOS, a.s.</b><span>Kontroly provedlo:</span><b>Provozní středisko '+esc(nm)+'</b>'+
+      (vl?'<span>Vlastník (objednatel):</span><b style="grid-column:2 / 5">'+esc(vl)+'</b>':'')+
+      '<span>Provozovatel:</span><b>VHOS, a.s.</b><span>Kontroly provedlo:</span><b>'+esc(stTxt)+'</b>'+
       '<span>Období kontrol:</span><b>'+obdobi+'</b><span>Rozsah:</span><b>kontrola dle ČSN 73 0873</b>'+
       '<span>Počet obcí:</span><b>'+D.rows.length+'</b><span>Počet hydrantů:</span><b>'+D.n+' (požární)</b>'+
     '</div>'+
     '<table><thead><tr><th>#</th><th style="text-align:left">Obec</th><th>Počet<br>hydrantů</th><th>Nadzemní</th><th>Podzemní</th><th style="text-align:left">Revize provedeny ve dnech</th></tr></thead>'+
     '<tbody>'+rows+'</tbody>'+
     '<tfoot><tr><td></td><td class="l">CELKEM</td><td>'+D.n+'</td><td>'+D.nad+'</td><td>'+(D.n-D.nad)+'</td><td class="l">'+D.dnu+' výjezdových dnů · '+obdobi+'</td></tr></tfoot></table>'+
-    '<div class="sum">Provozní středisko <b>'+esc(nm)+'</b> provedlo v období <b>'+obdobi+'</b> kontrolu celkem <b>'+D.n+' požárních hydrantů</b> '+
+    '<div class="sum">'+(prs.length>1?'Provozní střediska':'Provozní středisko')+' <b>'+esc(nm)+'</b> '+(prs.length>1?'provedla':'provedlo')+(vl?' pro vlastníka <b>'+esc(vl)+'</b>':'')+' v období <b>'+obdobi+'</b> kontrolu celkem <b>'+D.n+' požárních hydrantů</b> '+
       '('+D.nad+' nadzemních, '+(D.n-D.nad)+' podzemních) v '+D.rows.length+' obcích.'+(D.bez?' <span class="w">U '+D.bez+' hydrantů chybí datum revize.</span>':'')+'</div>'+
-    '<div class="sig"><div>Vyhotovil'+(kdo?': '+esc(kdo):'')+'<br>datum, podpis</div><div>Za provozní středisko '+esc(nm)+'<br>vedoucí střediska, podpis</div><div>Razítko</div></div>'+
+    '<div class="sig"><div>Vyhotovil'+(kdo?': '+esc(kdo):'')+'<br>datum, podpis</div><div>Za '+(prs.length>1?'provozní střediska':'provozní středisko')+' '+esc(nm)+'<br>vedoucí střediska, podpis</div><div>Razítko</div></div>'+
     '<div class="fine">Tento doklad je souhrnným přehledem provedených kontrol a slouží jako podklad pro fakturaci; neobsahuje výsledky jednotlivých měření. '+
       'Podrobné údaje o kontrole každého hydrantu (datum revize, naměřený průtok, hydrostatický a hydrodynamický tlak, posouzení souladu s ČSN 73 0873, případné závady a fotodokumentace) '+
       'jsou vedeny vždy u konkrétního hydrantu v aplikaci Florián – zobrazí se v kartě hydrantu při jeho náhledu na mapě a pro jednotlivé obce je lze vytisknout jako protokol o revizi. '+
       'Do přehledu jsou zahrnuty pouze hydranty vedené jako požární; hydranty vyřazené z požárního užití a body vybrané k doměření nejsou započteny. '+
       'Stav dat ke dni vystavení dokladu.</div>'+
     '<div class="foot"><span><img src="'+FL_LOGO_FLORIAN+'" alt="Florián">Vygenerováno aplikací Florián 2.0</span><span>VHOS, a.s. · provozovatel vodovodu pro veřejnou potřebu</span></div>';
-  return '<!doctype html><html><head><meta charset="utf-8"><title>Souhrnný doklad o kontrolách – '+esc(nm)+'</title><style>'+css+'</style></head><body>'+body+'</body></html>';
+  return '<!doctype html><html><head><meta charset="utf-8"><title>Souhrnný doklad o kontrolách – '+esc(vl||nm)+'</title><style>'+css+'</style></head><body>'+body+'</body></html>';
 }
 function generateSouhrnStrediska(st, vyst){
   var doc=souhrnStrediskaHtml(st, vyst).replace('</body>','<scr'+'ipt>window.onload=function(){setTimeout(function(){try{window.print();}catch(e){}},350);};</scr'+'ipt></body>');
@@ -3661,10 +3671,12 @@ function buildSeznamPanel(){
     '</div>'+
     '<div style="font-size:10.5px;color:#7a8590;margin-top:4px;line-height:1.35">📋 Seznam H = tabulka k tisku · 🗺️ Mapa = klad listů A4 s ulicemi a čísly</div>'+
     '<div class="souhrn-only" style="border-top:1px solid #e3e9f0;margin-top:8px;padding-top:7px">'+
-      '<div style="font-size:12px;font-weight:700;color:#0b3a63;margin-bottom:4px">🧾 Souhrn kontrol za pracoviště</div>'+
+      '<div style="font-size:12px;font-weight:700;color:#0b3a63;margin-bottom:4px">🧾 Souhrn kontrol za pracoviště / svazek</div>'+
       '<div style="display:flex;gap:6px"><select id="szSt" style="flex:1;padding:5px;border:1px solid #cdd6e0;border-radius:6px;font-family:inherit;font-size:13px">'+
         PRAC_ORDER.map(function(st){ var n=HYDRANTY.filter(function(h){return h.provozniStredisko===st&&!isNeniPozarni(h);}).length;
           return '<option value="'+esc(st)+'"'+((selectedStrediska.size===1&&selectedStrediska.has(st))?' selected':'')+'>'+esc(PRAC_NAME[st]||st)+' ('+n+')</option>'; }).join('')+
+        '<optgroup label="Za svazek (vlastníka)">'+NAHLED_SVAZKY.map(function(vl){ var n=_souhrnItems('vl:'+vl).length;
+          return n?'<option value="'+esc('vl:'+vl)+'">'+esc(vl)+' ('+n+')</option>':''; }).join('')+'</optgroup>'+
       '</select><button class="btn-toggle btn-share" id="szSouhrn">🧾 Doklad</button></div>'+
       '<label style="display:flex;align-items:center;gap:6px;margin-top:5px;font-size:12px;color:#44505c">Vystaveno dne <input type="date" id="szVyst" value="'+(function(d){ return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); })(new Date())+'" style="flex:1;padding:4px;border:1px solid #cdd6e0;border-radius:6px;font-family:inherit;font-size:13px"></label>'+
       '<div style="font-size:10.5px;color:#7a8590;margin-top:4px;line-height:1.35">Po obcích: počet H, nadzemní/podzemní, dny revizí – podklad pro fakturaci</div>'+
