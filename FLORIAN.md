@@ -8,6 +8,13 @@ https://pkobelka.github.io/florian/ · repo `pkobelka/florian`, větev `main`.
 - `APP_VERSION` v `index.html` a `CACHE` v `sw.js` — **při každém nasazení obojí zvýšit**.
 - Nyní: **v1.152**, cache `florian-v159`. (Nasazuje se přes merge dev větve do `main`.)
 
+## Hotovo v1.268 — SO Teplice: čísla H a DN podle Excelu
+- `nazev` (číslo H) u všech 52 H svazku převzato z přehledu PH (list 2026): řada po místních částech, např. Pacov HN1 + HP1, Chornice 1–8 a 10.
+- `_obecKey()` má pro vlastníka `SO TEPLICE` klíč „místní část + typ" (jinde beze změny = kód obce), aby stejná čísla v různých částech
+  téže obce ani HN1/HP1 nehlásila duplicitu. Ruční čísla z appky (`domereni[id].cislo`) mají dál přednost.
+- Unerázka je samostatná „obec" (`upresneni` „Unerázka 11/5/25" místo „Bezděčí u Trnávky - Unerázka …") → souhrn má 15 řádků jako Excel.
+- DN z Excelu; oprava chyby z v1.267, kdy 15 nových H dostalo DN „8" místo „80". Cache `florian-v271`.
+
 ## Hotovo v1.267 — SO Teplice podle přehledu PH (Excel, stav k 5. 10. 2026)
 - Základem pro svazek Teplice je excelový „Seznam a stav požárních hydrantů – SOSV Teplice" (list 2026, 55 H), ne GIS.
 - **15 nových požárních H** převedeno z `kandidati.json` do `HYDRANTY` (`index.html`) i `hydranty.json` (784 → 799; kandidáti 3006 → 2991):
