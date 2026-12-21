@@ -6,7 +6,12 @@ https://pkobelka.github.io/florian/ · repo `pkobelka/florian`, větev `main`.
 
 ## Aktuální verze
 - `APP_VERSION` v `index.html` a `CACHE` v `sw.js` — **při každém nasazení obojí zvýšit**.
-- Nyní: **v1.271** (21. 12. 2026), cache `florian-v274`. (Nasazuje se přes merge dev větve do `main`.)
+- Nyní: **v1.272** (21. 12. 2026), cache `florian-v275`. (Nasazuje se přes merge dev větve do `main`.)
+
+## Hotovo v1.272 — Kdo je přihlášený + odhlášení, jasnější volby rozsahu
+- Ve stavovém řádku vpravo tlačítko **👤 účet** (`#flUser`, `flUserShow`): jméno společného účtu nebo e-mail; klepnutí = dotaz a odhlášení (+ reload).
+- V „🔒 Přístup“ jsou volby rozsahu přejmenované, ať se nepletou: **PROVOZ – plný přístup**, **PROVOZ – pracoviště X (plná verze: úkoly, poznámky)**,
+  **VLASTNÍK – svazek (jen náhled, celý)**. Pro svazek/obec (ředitel, starostové) se volí VLASTNÍK. Cache `florian-v275`.
 
 ## Hotovo v1.271 — Poznámky zvlášť + zámek pro vlastníky v pravidlech
 - **Poznámky** se do cloudu ukládají do nového uzlu `florian_poznamky/<id>` (holý text), ne do `florian_domereni/<id>/poznamka`.
