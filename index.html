@@ -1080,7 +1080,7 @@ body.zasah .ni-acts button{min-height:52px;font-size:16px}
 .ld-badge.r-adm{background:#ede7f6;color:#5e35b1}.ld-badge.r-tr{background:#e1f0f5;color:#005472}
 .ld-badge.r-pr{background:#e8f5e9;color:#2e7d32}.ld-badge.r-vs{background:#fff3e0;color:#e65100}
 .ld-badge.r-vp{background:#e0f2f1;color:#00695c}.ld-badge.r-tech{background:#eceff1;color:#455a64}
-.ld-badge.r-mistr{background:#fce4ec;color:#ad1457}
+.ld-badge.r-mistr{background:#fce4ec;color:#ad1457}.ld-badge.r-vl{background:#e8f5e9;color:#2e7d32}
 .ld-badge.r-gis{background:#e0f7fa;color:#00838f}
 .ld-name-in{flex:1;min-width:0;font-weight:700;font-size:13.5px;font-family:inherit;color:var(--ink);border:1px solid transparent;border-radius:7px;padding:3px 6px;background:transparent}
 .ld-name-in:hover{background:#eef4f6}
@@ -1550,9 +1550,9 @@ let COVERAGE_RADIUS = 200; // metrů, dle ČSN 73 0873 (přepínatelné selektor
 const PRUTOK_MIN = 4;        // l/s – min. odběr dle ČSN 73 0873 (rodinné domy / objekty do 120 m²)
 const PRUTOK_MIN_LMIN = PRUTOK_MIN*60; // totéž v l/min (240) – zobrazení na obrazovce
 const TLAK_STAT_MIN = 0.2;   // MPa – min. hydrostatický přetlak pro splnění ČSN (dohodnuto 0,2 MPa)
-const APP_VERSION = '1.268';
+const APP_VERSION = '1.269';
 const APP_YEAR = 2026;
-const APP_UPDATED = '17. 12. 2026';
+const APP_UPDATED = '21. 12. 2026';
 
 // ---- ikony ----
 // oficiální značky požárních hydrantů (tenké čáry) v kolečku: nadzemní červeně, podzemní modře.
@@ -4649,8 +4649,8 @@ function openUkolTarget(hid){
 
 /* ===== Tým / lidé (základ pro role a cílení push) ===== */
 var lide={}; // {pid:{jmeno,role,pracoviste,ts}}
-const ROLE_LIST=['Admin','TŘ','PŘ','GIS','Vedoucí střediska','Vedoucí pracoviště','Mistr','Technik'];
-function roleCls(r){ return ({'Admin':'r-adm','TŘ':'r-tr','PŘ':'r-pr','GIS':'r-gis','Vedoucí střediska':'r-vs','Vedoucí pracoviště':'r-vp','Mistr':'r-mistr','Technik':'r-tech'})[r]||'r-tech'; }
+const ROLE_LIST=['Admin','TŘ','PŘ','GIS','Vedoucí střediska','Vedoucí pracoviště','Mistr','Technik','Vlastník'];
+function roleCls(r){ return ({'Admin':'r-adm','TŘ':'r-tr','PŘ':'r-pr','GIS':'r-gis','Vedoucí střediska':'r-vs','Vedoucí pracoviště':'r-vp','Mistr':'r-mistr','Technik':'r-tech','Vlastník':'r-vl'})[r]||'r-tech'; }
 function lideArr(){ return Object.keys(lide||{}).map(function(pid){ var p=Object.assign({},lide[pid]); p._id=pid; return p; }).sort(function(a,b){ return (a.jmeno||'').localeCompare(b.jmeno||'','cs'); }); }
 function _roleOpts(sel){ return ROLE_LIST.map(function(r){ return '<option'+(r===sel?' selected':'')+'>'+esc(r)+'</option>'; }).join(''); }
 function _pracOpts(sel){ return '<option value="">— všechna pracoviště —</option>'+PRAC_ORDER.map(function(st){ return '<option value="'+esc(st)+'"'+(st===sel?' selected':'')+'>'+esc(PRAC_NAME[st]||st)+'</option>'; }).join(''); }
@@ -5161,7 +5161,8 @@ function flTestPush(){ try{
 /* středisko z názvu pracoviště: 'Polička, pracoviště Litomyšl' → 'Polička' */
 function strediskoOf(prac){ return String(prac||'').split(', pracoviště ')[0]; }
 function ukolTargets(prac){ var out=[]; var tStred=strediskoOf(prac); Object.keys(lide||{}).forEach(function(pid){ var p=lide[pid]||{}; var r=p.role; var send;
-  if(r==='Admin'||r==='TŘ'||r==='PŘ') send=true;                                        // vedení = všechny úkoly
+  if(r==='Vlastník') send=false;                                                        // zástupce vlastníka (svazek/obec) = externí, úkoly provozu mu nechodí
+  else if(r==='Admin'||r==='TŘ'||r==='PŘ') send=true;                                        // vedení = všechny úkoly
   else if(r==='Vedoucí střediska') send = prac ? (strediskoOf(p.pracoviste)===tStred) : true; // celé středisko vč. pracovišť pod ním
   else if(r==='Vedoucí pracoviště'||r==='Mistr') send = prac ? (p.pracoviste===prac) : true;  // Mistr = jako Vedoucí pracoviště (své pracoviště)
   else send = prac ? (p.pracoviste===prac) : true;                                      // Technik = jen své pracoviště

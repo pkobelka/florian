@@ -6,7 +6,12 @@ https://pkobelka.github.io/florian/ · repo `pkobelka/florian`, větev `main`.
 
 ## Aktuální verze
 - `APP_VERSION` v `index.html` a `CACHE` v `sw.js` — **při každém nasazení obojí zvýšit**.
-- Nyní: **v1.268** (17. 12. 2026), cache `florian-v271`. (Nasazuje se přes merge dev větve do `main`.)
+- Nyní: **v1.269** (21. 12. 2026), cache `florian-v272`. (Nasazuje se přes merge dev větve do `main`.)
+
+## Hotovo v1.269 — Role „Vlastník“ v Týmu
+- Do `ROLE_LIST` přibyla role **Vlastník** (zástupce vlastníka – svazek / obec, např. ředitel Skupinového vodovodu Moravskotřebovska),
+  zelený štítek `.ld-badge.r-vl`. `ukolTargets` ji přeskakuje → push o úkolech provozu mu nechodí.
+- Role je jen označení v Týmu; co vlastník uvidí, řídí dál rozsah u jeho e-mailu v „🔒 Přístup“ (svazek / obec = zelená verze M). Cache `florian-v272`.
 
 ## Hotovo v1.268 — SO Teplice: čísla H a DN podle Excelu
 - `nazev` (číslo H) u všech 52 H svazku převzato z přehledu PH (list 2026): řada po místních částech, např. Pacov HN1 + HP1, Chornice 1–8 a 10.

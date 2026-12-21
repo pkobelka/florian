@@ -1,6 +1,6 @@
 # Florián – stav práce a co dál
 
-_Aktuální verze aplikace: **1.268** (17. 12. 2026), cache `florian-v271`._
+_Aktuální verze aplikace: **1.269** (21. 12. 2026), cache `florian-v272`._
 _Podrobný popis změn po verzi 1.240 je ve `FLORIAN.md`; text níže zachycuje stav k verzi 1.240 (24. 9. 2026)._
 
 Tenhle soubor slouží jako paměť mezi sezeními – kde jsme skončili a čím pokračovat.

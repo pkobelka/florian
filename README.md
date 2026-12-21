@@ -2,7 +2,7 @@
 
 PWA pro **mapu požárních hydrantů**. Sesterská appka k [AquaCtrl](https://github.com/pkobelka/aquactrl) – vše v jednom souboru `index.html` (inline CSS + JS + data + knihovna mapy), běží zdarma na GitHub Pages, bez serveru a bez buildu.
 
-## Stav: verze 1.268 (17. 12. 2026)
+## Stav: verze 1.269 (21. 12. 2026)
 
 - **799 požárních hydrantů** všech vlastníků v provozování VHOS, a.s. (svazky i jednotlivé obce), plus ostatní hydranty z GISu jako kandidáti.
 - Přihlášení **e-mailovým odkazem** (bez hesla); kdo se smí přihlásit a co uvidí, nastavuje správce v appce (Tým → Přístup).
