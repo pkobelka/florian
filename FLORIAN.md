@@ -6,7 +6,21 @@ https://pkobelka.github.io/florian/ · repo `pkobelka/florian`, větev `main`.
 
 ## Aktuální verze
 - `APP_VERSION` v `index.html` a `CACHE` v `sw.js` — **při každém nasazení obojí zvýšit**.
-- Nyní: **v1.270** (21. 12. 2026), cache `florian-v273`. (Nasazuje se přes merge dev větve do `main`.)
+- Nyní: **v1.271** (21. 12. 2026), cache `florian-v274`. (Nasazuje se přes merge dev větve do `main`.)
+
+## Hotovo v1.271 — Poznámky zvlášť + zámek pro vlastníky v pravidlech
+- **Poznámky** se do cloudu ukládají do nového uzlu `florian_poznamky/<id>` (holý text), ne do `florian_domereni/<id>/poznamka`.
+  V paměti zůstávají v `domereni[id].poznamka`, takže zbytek appky (poznText, karta, tisk, export) je beze změny.
+  `fbSaveDomereni` zapisuje oba uzly jedním atomickým `update`; když ho server odmítne, uloží postaru (poznámka se neztratí).
+  `flPoznApply` (posluchač `florian_poznamky`) a `flPoznMigrate` – první provozní účet po nasazení pravidel staré poznámky sám přesune.
+- **Pravidla** (`pkobelka/mojebudky`, větev `claude/florian-zamek-vlastnik`, `database.rules.json`): „provoz“ = admin, nebo e-mail bez rozsahu
+  `vlastnik` v `florian_config/obce_pristup`; společný účet `@florian.invalid` jen s rozsahem `stredisko`.
+  Vlastník / společný účet svazku: **nečte** `florian_ukoly`, `florian_poznamky`, `florian_lide`, `florian_gis_requests`, `florian_presence`,
+  `florian_zarizeni`, `florian_seq`, seznam `florian_login_email` ani `florian_config/obce_pristup` (jen svůj klíč) a **nic nezapisuje**.
+  Čte dál `florian_domereni`, `florian_foto`, `florian_kandidati`, `florian_revize`, `florian_config/rev_warn`.
+  Ověřeno v emulátoru RTDB (admin, technik, montér s pracovištěm, společný účet pracoviště × svazku × bez rozsahu, starosta e-mailem, bez e-mailu, nepřihlášený).
+- ⚠️ Účet bez e-mailu v tokenu už provozní uzly Floriána nepřečte (dřív stačilo `auth != null`). Statická `poznamka` z GISu zůstává v `index.html`
+  (appka ji nezobrazuje, bere se jako balast). Cache `florian-v274`.
 
 ## Hotovo v1.270 — Společný účet (jméno + heslo) pro svazek / obec
 - Vedle e-mailového odkazu jde přihlásit **jménem a heslem** (`signInWithEmailAndPassword`). Jméno `svmt` = ve Firebase účet

@@ -1550,7 +1550,7 @@ let COVERAGE_RADIUS = 200; // metrů, dle ČSN 73 0873 (přepínatelné selektor
 const PRUTOK_MIN = 4;        // l/s – min. odběr dle ČSN 73 0873 (rodinné domy / objekty do 120 m²)
 const PRUTOK_MIN_LMIN = PRUTOK_MIN*60; // totéž v l/min (240) – zobrazení na obrazovce
 const TLAK_STAT_MIN = 0.2;   // MPa – min. hydrostatický přetlak pro splnění ČSN (dohodnuto 0,2 MPa)
-const APP_VERSION = '1.270';
+const APP_VERSION = '1.271';
 const APP_YEAR = 2026;
 const APP_UPDATED = '21. 12. 2026';
 
@@ -5212,7 +5212,27 @@ function flSendUkolPush(h, text){ try{
 
 /* ===== Sdílení přes Firebase (moje-budky) ===== */
 var cloudPhotos={};
-function fbSaveDomereni(id){ try{ if(window._FDB) _FDB.ref('florian_domereni/'+id).set(domereni[id]||null); }catch(e){} }
+/* Poznámky se do cloudu ukládají ZVLÁŠŤ (florian_poznamky/<id> = text), aby je pravidla mohla zamknout vlastníkům a společným účtům;
+   v paměti zůstávají v domereni[id].poznamka. Zápis je atomický; když ho server odmítne (pravidla pro nový uzel ještě nejsou
+   nasazená), uloží se postaru vše do florian_domereni, ať se poznámka neztratí. */
+var flPoznamky={}, _flPoznLoaded=false, _flDomCloud=null, _flPoznMigFail=false;
+function fbSaveDomereni(id){ try{ if(!window._FDB) return; var d=domereni[id]||null;
+  if(!d){ _FDB.ref('florian_domereni/'+id).set(null); return; }
+  var c=Object.assign({},d), t=String(c.poznamka||'').trim(); delete c.poznamka; var u={};
+  u['florian_domereni/'+id]=c; u['florian_poznamky/'+id]=t||null;
+  _FDB.ref().update(u).catch(function(){ try{ _FDB.ref('florian_domereni/'+id).set(d); }catch(_){} });
+}catch(e){} }
+/* cloudové poznámky → do paměti (domereni[id].poznamka) */
+function flPoznApply(v){ v=v||{}; var old=flPoznamky; flPoznamky=v; _flPoznLoaded=true;
+  Object.keys(old).forEach(function(id){ if(v[id]===undefined && domereni[id] && !(_flDomCloud&&_flDomCloud[id]&&_flDomCloud[id].poznamka)) delete domereni[id].poznamka; });
+  Object.keys(v).forEach(function(id){ (domereni[id]||(domereni[id]={})).poznamka=String(v[id]||''); });
+  flPoznMigrate(); }
+/* jednorázový přesun starých poznámek z florian_domereni do florian_poznamky (dělá kterýkoli provozní účet; vlastníkovi to server nedovolí) */
+function flPoznMigrate(){ try{ if(!window._FDB||!_flPoznLoaded||!_flDomCloud||_flPoznMigFail) return; if(document.body.classList.contains('starosta')) return;
+  var u={}, n=0; Object.keys(_flDomCloud).forEach(function(id){ var d=_flDomCloud[id]; if(!d||d.poznamka===undefined||d.poznamka===null) return;
+    var t=String(d.poznamka).trim(); u['florian_domereni/'+id+'/poznamka']=null; if(t) u['florian_poznamky/'+id]=t; n++; });
+  if(n) _FDB.ref().update(u).catch(function(){ _flPoznMigFail=true; }); // odmítnuto (pravidla ještě nejsou nasazená / účet nesmí) → v téhle relaci už nezkoušet
+}catch(e){} }
 function fbSaveKand(id){ try{ if(window._FDB) _FDB.ref('florian_kandidati/'+id).set(kandMarked[id]||null); }catch(e){} }
 function fbDelKand(id){ try{ if(window._FDB) _FDB.ref('florian_kandidati/'+id).remove(); }catch(e){} }
 function fbUploadFoto(h, cv){ if(!(window._FST&&window._FDB))return; try{ cv.toBlob(function(blob){ if(!blob)return; var path='florian/foto/'+h.id+'.jpg'; var ref=_FST.ref(path);
@@ -5272,7 +5292,8 @@ function flImport(files){ if(!files||!files.length) return;
     if(_dataStarted) return; _dataStarted=true;
     try{ flPresenceStart(); }catch(_){}
     _FDB.ref('florian_seq').on('value',function(sn){ var v=parseInt(sn.val())||0; if(v>flSeq){ flSeq=v; try{localStorage.setItem('florian_seq',String(flSeq));}catch(e){} } }, function(){});
-    _FDB.ref('florian_domereni').on('value',function(sn){ var v=sn.val()||{}; Object.keys(v).forEach(function(id){ domereni[id]=v[id]; }); saveDomereni(); if(typeof updDomCount==='function')updDomCount(); if(typeof renderMarked==='function')renderMarked(); if(typeof rebuildMarkersBadges==='function')rebuildMarkersBadges(); if(typeof applyFilter==='function')applyFilter(true); /* projeví i reklasifikaci „nepožární" od kolegů */ if(typeof candOn!=='undefined'&&candOn)renderCand(); if(typeof flUpdChangeCount==='function')flUpdChangeCount(); }, function(){});
+    _FDB.ref('florian_domereni').on('value',function(sn){ var v=sn.val()||{}; _flDomCloud=v; Object.keys(v).forEach(function(id){ domereni[id]=Object.assign({},v[id]); if(flPoznamky[id]!==undefined && !v[id].poznamka) domereni[id].poznamka=String(flPoznamky[id]||''); }); flPoznMigrate(); saveDomereni(); if(typeof updDomCount==='function')updDomCount(); if(typeof renderMarked==='function')renderMarked(); if(typeof rebuildMarkersBadges==='function')rebuildMarkersBadges(); if(typeof applyFilter==='function')applyFilter(true); /* projeví i reklasifikaci „nepožární" od kolegů */ if(typeof candOn!=='undefined'&&candOn)renderCand(); if(typeof flUpdChangeCount==='function')flUpdChangeCount(); }, function(){});
+    _FDB.ref('florian_poznamky').on('value',function(sn){ flPoznApply(sn.val()); saveDomereni(); if(typeof rebuildMarkersBadges==='function')rebuildMarkersBadges(); if(typeof buildDomereniList==='function')buildDomereniList(); }, function(){});
     var _kandFirst=true;
     _FDB.ref('florian_kandidati').on('value',function(sn){ var v=sn.val()||{};
       // jednorázově (po prvním úspěšném čtení = přihlášen): nahraj lokální body, které v cloudu chybí
