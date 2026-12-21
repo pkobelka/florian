@@ -1,11 +1,11 @@
 # Florián – stav práce a co dál
 
-_Poslední aktualizace: 24. 9. 2026 · verze aplikace **1.240**._
-_Pracovní větev: `claude/vodojem-vodovod-assignment-ir9o9s`._
+_Aktuální verze aplikace: **1.268** (17. 12. 2026), cache `florian-v271`._
+_Podrobný popis změn po verzi 1.240 je ve `FLORIAN.md`; text níže zachycuje stav k verzi 1.240 (24. 9. 2026)._
 
 Tenhle soubor slouží jako paměť mezi sezeními – kde jsme skončili a čím pokračovat.
 
-## 🆕 Hotovo v této větvi (čeká na merge do `main`)
+## 🆕 Hotovo do verze 1.240 (nasazeno v `main`)
 
 **Rychlý přehled hydrantu s fotkou** (v1.230)
    - Nahoře **fotka** (klepnutí = zvětšit, respektuje otočení), pod ní hodnoty **v jednom řádku**
@@ -275,4 +275,4 @@ Tenhle soubor slouží jako paměť mezi sezeními – kde jsme skončili a čí
 - Verze: `APP_VERSION` (nahoře, ~ř. 1338). Nasazení: GitHub Pages z `main`.
 
 ## Postup vydání
-Vyvíjí se na `claude/floriana-reseni-gln63p`, po odsouhlasení merge do `main` (appka se nasadí). Při každé změně zvednout `APP_VERSION` a datum.
+Vyvíjí se na pracovní větvi `claude/…` daného sezení, po odsouhlasení merge do `main` (appka se nasadí). Při každé změně zvednout `APP_VERSION` a datum.
