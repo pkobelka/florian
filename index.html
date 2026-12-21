@@ -1427,7 +1427,7 @@ document.body.classList.add('rez-'+FL_REZIM);
     <div class="s">Požární hydranty · VHOS (všechny skupiny)</div>
   </div>
   <div class="count" id="count">–</div>
-  <div class="statusbar" id="flStatus"><span class="clk" id="flClock"></span><span class="onl" id="flOnlWrap" title="Klikni pro zobrazení jmen">🟢 Online: <b id="flOnlCount">…</b> <span class="onl-caret" id="flOnlCaret">▾</span><span class="onl-names" id="flOnlineNames"></span></span></div>
+  <div class="statusbar" id="flStatus"><span class="clk" id="flClock"></span><span class="onl" id="flOnlWrap" title="Klikni pro zobrazení jmen">🟢 Online: <b id="flOnlCount">…</b> <span class="onl-caret" id="flOnlCaret">▾</span><span class="onl-names" id="flOnlineNames"></span></span><button type="button" id="flUser" title="Přihlášený účet – klepnutím se odhlásíš" style="display:none;margin-left:auto;border:0;background:rgba(255,255,255,.16);color:inherit;font:inherit;font-weight:700;border-radius:999px;padding:2px 10px;cursor:pointer;max-width:55%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap"></button></div>
 </div>
 
 <button class="ctrl-burger" id="ctrlBurger" aria-label="Nabídka">☰</button>
@@ -1550,7 +1550,7 @@ let COVERAGE_RADIUS = 200; // metrů, dle ČSN 73 0873 (přepínatelné selektor
 const PRUTOK_MIN = 4;        // l/s – min. odběr dle ČSN 73 0873 (rodinné domy / objekty do 120 m²)
 const PRUTOK_MIN_LMIN = PRUTOK_MIN*60; // totéž v l/min (240) – zobrazení na obrazovce
 const TLAK_STAT_MIN = 0.2;   // MPa – min. hydrostatický přetlak pro splnění ČSN (dohodnuto 0,2 MPa)
-const APP_VERSION = '1.271';
+const APP_VERSION = '1.272';
 const APP_YEAR = 2026;
 const APP_UPDATED = '21. 12. 2026';
 
@@ -4758,11 +4758,11 @@ function flAccessDel(key){ if(!window._FDB) return; _FDB.ref('florian_config/obc
 /* rozsah přístupu obce: '' = plný (VHOS), 'vlastník|' = celý svazek, 'vlastník|obec' = jedna obec */
 function _flScopeOpts(cur){
   var vl={}; HYDRANTY.forEach(function(h){ if(!h.vlastnik) return; var t=filterTown(h); (vl[h.vlastnik]||(vl[h.vlastnik]={}))[t||'']=1; });
-  var o='<option value="">Plný přístup (VHOS)</option>';
+  var o='<option value="">PROVOZ – plný přístup (VHOS)</option>';
   PRAC_ORDER.forEach(function(st){ if(!HYDRANTY.some(function(h){return h.provozniStredisko===st;})) return; var val='prac:'+st;
-    o+='<option value="'+esc(val)+'"'+(cur===val?' selected':'')+'>🏭 Pracoviště '+esc(PRAC_NAME[st]||st)+' (jen jeho obce)</option>'; });
+    o+='<option value="'+esc(val)+'"'+(cur===val?' selected':'')+'>🏭 PROVOZ – pracoviště '+esc(PRAC_NAME[st]||st)+' (plná verze: úkoly, poznámky)</option>'; });
   Object.keys(vl).sort(function(a,b){return a.localeCompare(b,'cs');}).forEach(function(v){
-    var val=v+'|'; o+='<option value="'+esc(val)+'"'+(cur===val?' selected':'')+'>🏘️ '+esc(v)+' – celý</option>';
+    var val=v+'|'; o+='<option value="'+esc(val)+'"'+(cur===val?' selected':'')+'>🏘️ VLASTNÍK – '+esc(v)+' (jen náhled, celý)</option>';
     var ts=Object.keys(vl[v]).filter(Boolean).sort(function(a,b){return a.localeCompare(b,'cs');});
     if(ts.length>1) ts.forEach(function(t){ var tv=v+'|'+t; o+='<option value="'+esc(tv)+'"'+(cur===tv?' selected':'')+'>\u00a0\u00a0\u00a0↳ jen '+esc(t)+'</option>'; });
   });
@@ -5408,6 +5408,12 @@ function flImport(files){ if(!files||!files.length) return;
       }catch(e){ o.innerHTML='<div style="color:#b26a00;font-size:13px">QR se nepodařilo vytvořit: '+esc(String(e&&e.message||e))+'</div>'; }
     };
   }
+  /* kdo je přihlášený (stavový řádek) + odhlášení */
+  function flUserShow(email){ var b=document.getElementById('flUser'); if(!b) return;
+    if(!email){ b.style.display='none'; return; }
+    var n=flUcetName(email)||email; b.textContent='👤 '+n; b.style.display='';
+    b.onclick=function(){ if(!confirm('Přihlášený účet: '+n+'\n\nOdhlásit se?')) return;
+      firebase.auth().signOut().then(function(){ location.reload(); }).catch(function(){ location.reload(); }); }; }
   function flAuthGate(){
     if(!(window.firebase&&firebase.auth)){ flStartData(); return; } // offline/stará cache: nezablokuj appku (data chrání serverová pravidla)
     var auth=firebase.auth();
@@ -5423,8 +5429,8 @@ function flImport(files){ if(!files||!files.length) return;
       }
     }
     auth.onAuthStateChanged(function(user){
-      if(!user){ window._FL_ADMIN=false; window._FL_EMAIL=''; try{flApplyAdminUI();}catch(_){} flLoginOverlay(); return; }
-      window._FL_EMAIL=user.email||'';
+      if(!user){ flUserShow(''); window._FL_ADMIN=false; window._FL_EMAIL=''; try{flApplyAdminUI();}catch(_){} flLoginOverlay(); return; }
+      window._FL_EMAIL=user.email||''; flUserShow(window._FL_EMAIL);
       // Admina čti z ověřeného Custom Claimu (podepsaný Googlem, nejde podvrhnout v prohlížeči).
       user.getIdTokenResult(true).then(function(tr){
         window._FL_ADMIN = !!(tr && tr.claims && tr.claims.admin===true);
