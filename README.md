@@ -2,11 +2,13 @@
 
 PWA pro **mapu požárních hydrantů**. Sesterská appka k [AquaCtrl](https://github.com/pkobelka/aquactrl) – vše v jednom souboru `index.html` (inline CSS + JS + data + knihovna mapy), běží zdarma na GitHub Pages, bez serveru a bez buildu.
 
-## Stav: Fáze 1 (zkušební, jen pro čtení)
+## Stav: verze 1.268 (17. 12. 2026)
 
-- Mapa hydrantů jednoho vlastníka: **Skupinový vodovod Moravskotřebovska** (199 hydrantů).
-- Data převzata z CSV VHOS, souřadnice přepočteny ze **S‑JTSK (EPSG:5514) na GPS (WGS84)**.
-- **Data jsou napevno v `index.html`** (read‑only). Bez přihlášení, fotky se zatím neukládají do cloudu.
+- **799 požárních hydrantů** všech vlastníků v provozování VHOS, a.s. (svazky i jednotlivé obce), plus ostatní hydranty z GISu jako kandidáti.
+- Přihlášení **e-mailovým odkazem** (bez hesla); kdo se smí přihlásit a co uvidí, nastavuje správce v appce (Tým → Přístup).
+- Tři režimy: **P** provoz (plná verze), **M** vlastník (jen svůj svazek / obec), **H** hasiči.
+- Úkoly, poznámky, fotky a revize se ukládají do Firebase; základní data hydrantů jsou v `index.html`.
+- Podrobnosti a historie změn: `FLORIAN.md`.
 
 ### Co umí
 - Hydranty na mapě jako **symboly** (🔴 nadzemní / ⚫ podzemní) nad podkladem OpenStreetMap.
@@ -17,20 +19,16 @@ PWA pro **mapu požárních hydrantů**. Sesterská appka k [AquaCtrl](https://g
   naměřená hodnota má vždy přednost, dopočet je jen doplněk a kontrola.
 - **Karta hydrantu** (klik na bod): všechny údaje z tabulky, zvýrazněné hodnoty (průtok, tlaky), soulad s ČSN, **výřez mapy s kružnicí a okolními hydranty**, přidání fotografie (vyfotit / z galerie), **stažení (PDF přes tisk)** a **tisk (A4)**.
 
-## Kam dál (Fáze 2)
-- Přihlášení podle vlastníka (každý vidí jen svoje hydranty) – všech 19 vlastníků.
-- Ukládání fotek do cloudu (Firebase Storage) a úpravy údajů.
-- Skutečné ikony/symboly dle předloh (nadzemní hydrant, poklop, favicon).
-
 ## Soubory
 | soubor | účel |
 |---|---|
 | `index.html` | celá appka (mapa Leaflet + shlukování + data + karty + tisk) |
-| `hydranty.json` | zdrojová data (199 hydrantů) – jinak už jsou vložená v `index.html` |
+| `hydranty.json` | zdrojová data (799 požárních hydrantů) – jinak už jsou vložená v `index.html` |
+| `kandidati.json` | ostatní hydranty z GISu (kandidáti na požární) |
 | `vodojemy.json` | zdrojová data vodojemů (VDJ Staré Město) – vložená i v `index.html` jako `VODOJEMY` |
 | `manifest.json` | PWA manifest |
 | `sw.js` | service worker (scope `/florian/`) |
 | `icon-*.png` | ikony (modrý hydrant – prozatímní, dle faviconu) |
 
 ## Vývoj
-Data se generují z CSV skriptem (přepočet S‑JTSK→GPS, filtr vlastníka) a vkládají do `index.html`. Po každé změně bumpni `CACHE` v `sw.js`.
+Data se generují z CSV skriptem (přepočet S‑JTSK→GPS, filtr vlastníka) a vkládají do `index.html`. Po každé změně zvedni `APP_VERSION` a `APP_UPDATED` v `index.html` a `CACHE` v `sw.js`.
