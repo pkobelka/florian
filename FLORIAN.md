@@ -6,7 +6,23 @@ https://pkobelka.github.io/florian/ · repo `pkobelka/florian`, větev `main`.
 
 ## Aktuální verze
 - `APP_VERSION` v `index.html` a `CACHE` v `sw.js` — **při každém nasazení obojí zvýšit**.
-- Nyní: **v1.268** (17. 12. 2026), cache `florian-v271`. (Nasazuje se přes merge dev větve do `main`.)
+- Nyní: **v1.270** (21. 12. 2026), cache `florian-v273`. (Nasazuje se přes merge dev větve do `main`.)
+
+## Hotovo v1.270 — Společný účet (jméno + heslo) pro svazek / obec
+- Vedle e-mailového odkazu jde přihlásit **jménem a heslem** (`signInWithEmailAndPassword`). Jméno `svmt` = ve Firebase účet
+  `svmt@florian.invalid` (`FL_UCET_DOM`, `flUcetEmail`, `flUcetName`); doména `.invalid` nepřijímá poštu, takže heslo nejde resetovat e-mailem.
+- Správce: Tým → „🔒 Přístup“ → **👥 Společný účet** (jméno + heslo → ➕ Založit; `flUcetAdd`). Účet se zakládá přes vedlejší instanci
+  Firebase (`flUcetTmp`), aby správce zůstal přihlášený, a zapíše se do `florian_login_email`. Pak se pod ním vybere rozsah jako u e-mailu
+  (svazek / obec → zelená verze M). Stejné jméno s novým heslem = změna hesla (zeptá se na dosavadní). ✕ zruší přístup; účet ve Firebase Auth zůstane.
+- Společný účet **bez nastaveného rozsahu se nepřihlásí** (nikdy nedostane plný přístup) – brána v `flAuthGate`.
+- Jeden účet je pro ředitele i starosty celého svazku (např. `svmt` = Skupinový vodovod Moravskotřebovska).
+- ⚠️ Sdílené heslo: přístup nejde vzít jednomu člověku, jen změnou hesla. Úkoly/poznámky se z Firebase dál načítají každému přihlášenému
+  (appka je v režimu M jen neukazuje) → před širším rozdáním omezit v pravidlech (`mojebudky/database.rules.json`). Cache `florian-v273`.
+
+## Hotovo v1.269 — Role „Vlastník“ v Týmu
+- Do `ROLE_LIST` přibyla role **Vlastník** (zástupce vlastníka – svazek / obec, např. ředitel Skupinového vodovodu Moravskotřebovska),
+  zelený štítek `.ld-badge.r-vl`. `ukolTargets` ji přeskakuje → push o úkolech provozu mu nechodí.
+- Role je jen označení v Týmu; co vlastník uvidí, řídí dál rozsah u jeho e-mailu v „🔒 Přístup“ (svazek / obec = zelená verze M). Cache `florian-v272`.
 
 ## Hotovo v1.268 — SO Teplice: čísla H a DN podle Excelu
 - `nazev` (číslo H) u všech 52 H svazku převzato z přehledu PH (list 2026): řada po místních částech, např. Pacov HN1 + HP1, Chornice 1–8 a 10.

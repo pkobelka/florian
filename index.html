@@ -1080,7 +1080,7 @@ body.zasah .ni-acts button{min-height:52px;font-size:16px}
 .ld-badge.r-adm{background:#ede7f6;color:#5e35b1}.ld-badge.r-tr{background:#e1f0f5;color:#005472}
 .ld-badge.r-pr{background:#e8f5e9;color:#2e7d32}.ld-badge.r-vs{background:#fff3e0;color:#e65100}
 .ld-badge.r-vp{background:#e0f2f1;color:#00695c}.ld-badge.r-tech{background:#eceff1;color:#455a64}
-.ld-badge.r-mistr{background:#fce4ec;color:#ad1457}
+.ld-badge.r-mistr{background:#fce4ec;color:#ad1457}.ld-badge.r-vl{background:#e8f5e9;color:#2e7d32}
 .ld-badge.r-gis{background:#e0f7fa;color:#00838f}
 .ld-name-in{flex:1;min-width:0;font-weight:700;font-size:13.5px;font-family:inherit;color:var(--ink);border:1px solid transparent;border-radius:7px;padding:3px 6px;background:transparent}
 .ld-name-in:hover{background:#eef4f6}
@@ -1550,9 +1550,9 @@ let COVERAGE_RADIUS = 200; // metrů, dle ČSN 73 0873 (přepínatelné selektor
 const PRUTOK_MIN = 4;        // l/s – min. odběr dle ČSN 73 0873 (rodinné domy / objekty do 120 m²)
 const PRUTOK_MIN_LMIN = PRUTOK_MIN*60; // totéž v l/min (240) – zobrazení na obrazovce
 const TLAK_STAT_MIN = 0.2;   // MPa – min. hydrostatický přetlak pro splnění ČSN (dohodnuto 0,2 MPa)
-const APP_VERSION = '1.268';
+const APP_VERSION = '1.270';
 const APP_YEAR = 2026;
-const APP_UPDATED = '17. 12. 2026';
+const APP_UPDATED = '21. 12. 2026';
 
 // ---- ikony ----
 // oficiální značky požárních hydrantů (tenké čáry) v kolečku: nadzemní červeně, podzemní modře.
@@ -4649,8 +4649,8 @@ function openUkolTarget(hid){
 
 /* ===== Tým / lidé (základ pro role a cílení push) ===== */
 var lide={}; // {pid:{jmeno,role,pracoviste,ts}}
-const ROLE_LIST=['Admin','TŘ','PŘ','GIS','Vedoucí střediska','Vedoucí pracoviště','Mistr','Technik'];
-function roleCls(r){ return ({'Admin':'r-adm','TŘ':'r-tr','PŘ':'r-pr','GIS':'r-gis','Vedoucí střediska':'r-vs','Vedoucí pracoviště':'r-vp','Mistr':'r-mistr','Technik':'r-tech'})[r]||'r-tech'; }
+const ROLE_LIST=['Admin','TŘ','PŘ','GIS','Vedoucí střediska','Vedoucí pracoviště','Mistr','Technik','Vlastník'];
+function roleCls(r){ return ({'Admin':'r-adm','TŘ':'r-tr','PŘ':'r-pr','GIS':'r-gis','Vedoucí střediska':'r-vs','Vedoucí pracoviště':'r-vp','Mistr':'r-mistr','Technik':'r-tech','Vlastník':'r-vl'})[r]||'r-tech'; }
 function lideArr(){ return Object.keys(lide||{}).map(function(pid){ var p=Object.assign({},lide[pid]); p._id=pid; return p; }).sort(function(a,b){ return (a.jmeno||'').localeCompare(b.jmeno||'','cs'); }); }
 function _roleOpts(sel){ return ROLE_LIST.map(function(r){ return '<option'+(r===sel?' selected':'')+'>'+esc(r)+'</option>'; }).join(''); }
 function _pracOpts(sel){ return '<option value="">— všechna pracoviště —</option>'+PRAC_ORDER.map(function(st){ return '<option value="'+esc(st)+'"'+(st===sel?' selected':'')+'>'+esc(PRAC_NAME[st]||st)+'</option>'; }).join(''); }
@@ -4718,6 +4718,36 @@ function buildPushPanel(){
 }
 /* ===== Admin: správa povolených přihlašovacích e-mailů (florian_login_email) ===== */
 function _flAccKey(email){ return String(email||'').trim().toLowerCase().replace(/\./g,','); }
+/* Společný účet (jméno + heslo) – např. „svmt“ pro všechny starosty svazku. Ve Firebase je to běžný účet
+   e-mail + heslo s neexistující adresou jméno@florian.invalid (doména .invalid nemůže přijímat poštu). */
+var FL_UCET_DOM='@florian.invalid';
+function flUcetEmail(n){ n=String(n||'').trim().toLowerCase(); return (!n||n.indexOf('@')>=0)?n:n+FL_UCET_DOM; }
+function flUcetName(email){ email=String(email||'').toLowerCase(); var i=email.length-FL_UCET_DOM.length; return (i>0&&email.indexOf(FL_UCET_DOM,i)===i)?email.slice(0,i):''; }
+function flUcetAdd(name,pass){
+  name=String(name||'').trim().toLowerCase(); pass=String(pass||'');
+  if(!/^[a-z0-9][a-z0-9._-]{1,30}$/.test(name)){ alert('Jméno účtu: 2–31 znaků, jen malá písmena bez diakritiky, číslice, tečka, pomlčka (např. svmt).'); return; }
+  if(pass.length<8){ alert('Heslo musí mít aspoň 8 znaků.'); return; }
+  if(!window._FDB||!(window.firebase&&firebase.auth)){ alert('Offline – nelze založit.'); return; }
+  var email=flUcetEmail(name), app, zprava='👥 Společný účet „'+name+'“ založen – teď pod ním vyber, co uvidí';
+  try{ app=firebase.app('flUcetTmp'); }catch(e){ app=firebase.initializeApp(firebase.app().options,'flUcetTmp'); } // vedlejší instance → správce zůstane přihlášený
+  app.auth().createUserWithEmailAndPassword(email,pass).catch(function(err){
+    if(!err||err.code!=='auth/email-already-in-use') throw err;
+    var stare=window.prompt('Účet „'+name+'“ už existuje. Pro změnu hesla na to nově zadané napiš jeho dosavadní heslo:');
+    if(!stare) throw {message:'Účet už existuje, heslo se nezměnilo.'};
+    zprava='🔑 Heslo účtu „'+name+'“ změněno';
+    return app.auth().signInWithEmailAndPassword(email,stare).then(function(c){ return c.user.updatePassword(pass); });
+  }).then(function(){ return app.auth().signOut().catch(function(){}); })
+    .then(function(){ return _FDB.ref('florian_login_email/'+_flAccKey(email)).set(email); })
+    .then(function(){ flToast(zprava); flRenderAccess(); })
+    .catch(function(e){ alert('Nepovedlo se: '+flUcetErr(e)); });
+}
+function flUcetErr(e){ var c=e&&e.code||''; 
+  if(c==='auth/invalid-credential'||c==='auth/wrong-password'||c==='auth/user-not-found'||c==='auth/invalid-login-credentials'||c==='auth/invalid-email') return 'Nesprávné jméno nebo heslo.';
+  if(c==='auth/too-many-requests') return 'Moc pokusů za sebou – zkus to za chvíli.';
+  if(c==='auth/network-request-failed') return 'Nejde to bez připojení k internetu.';
+  if(c==='auth/operation-not-allowed') return 'Přihlašování heslem není ve Firebase zapnuté (Authentication → Sign-in method → Email/Password).';
+  if(c==='auth/weak-password') return 'Heslo je moc slabé.';
+  return (e&&e.message)||String(e); }
 function flAccessAdd(email){
   email=(email||'').trim().toLowerCase();
   if(!email||email.indexOf('@')<1){ alert('Zadej platný e-mail.'); return; }
@@ -4750,13 +4780,18 @@ function flRenderAccess(){
       var cur=sc[k]&&sc[k].stredisko?('prac:'+sc[k].stredisko):sc[k]&&sc[k].vlastnik?(sc[k].vlastnik+'|'+(sc[k].obec||'')):'';
       return '<div style="padding:6px 0;border-bottom:1px solid #f0f3f7">'+
         '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px">'+
-        '<span style="font-size:14px;color:#26333f;word-break:break-all">'+esc(em)+'</span>'+
+        '<span style="font-size:14px;color:#26333f;word-break:break-all">'+(flUcetName(em)?'👥 <b>'+esc(flUcetName(em))+'</b> <span style="font-size:11.5px;color:#607d8b">· společný účet (jméno + heslo)</span>':esc(em))+'</span>'+
         '<button class="acc-del" data-k="'+esc(k)+'" data-em="'+esc(em)+'" title="Zrušit přístup" style="border:0;background:#fde8e8;color:#c0392b;border-radius:7px;padding:4px 9px;cursor:pointer;font-weight:700">✕</button></div>'+
         '<select class="acc-scope" data-k="'+esc(k)+'" title="Co uvidí: plný přístup, nebo jen svazek / obec" style="margin-top:4px;width:100%;font:inherit;font-size:12.5px;padding:3px 5px;border:1px solid #cdd6e0;border-radius:6px;background:'+(cur?'#e8f5e9':'#fff')+'">'+_flScopeOpts(cur)+'</select></div>';
     }).join('') : '<div class="tp-empty">Zatím žádné povolené e-maily.</div>';
     box.innerHTML='<div class="tp-sub" style="display:flex;align-items:center;gap:6px">🔒 Přístup (povolené e-maily) · jen správce</div>'+
       '<div style="font-size:11.5px;color:#607d8b;margin:2px 0 4px">Pod e-mailem vyber, co uvidí: plný přístup, jen pracoviště (např. montéři Jevíčko – jen obce toho pracoviště), nebo jen svazek / jednu obec (zelená verze pro obec).</div>'+rows+
-      '<div class="ld-add"><input id="accNew" type="email" placeholder="email@firma.cz" autocomplete="off"><button id="accAddBtn">➕ Povolit</button></div>';
+      '<div class="ld-add"><input id="accNew" type="email" placeholder="email@firma.cz" autocomplete="off"><button id="accAddBtn">➕ Povolit</button></div>'+
+      '<div style="font-size:11.5px;color:#607d8b;margin:10px 0 4px">👥 <b>Společný účet</b> (jméno + heslo) – jeden pro celý svazek / obec, např. <b>svmt</b> pro ředitele i starosty. Stejné jméno s novým heslem = změna hesla.</div>'+
+      '<div style="display:flex;gap:6px;flex-wrap:wrap"><input id="accUcN" type="text" placeholder="jméno (svmt)" autocomplete="off" autocapitalize="none" style="flex:1 1 90px;min-width:0;font:inherit;font-size:14px;padding:7px 8px;border:1px solid #cdd6e0;border-radius:7px">'+
+      '<input id="accUcP" type="text" placeholder="heslo (min. 8 znaků)" autocomplete="off" autocapitalize="none" style="flex:1 1 120px;min-width:0;font:inherit;font-size:14px;padding:7px 8px;border:1px solid #cdd6e0;border-radius:7px">'+
+      '<button id="accUcBtn" style="border:0;background:#2e7d32;color:#fff;border-radius:7px;padding:7px 11px;font-weight:700;cursor:pointer">➕ Založit</button></div>';
+    box.querySelector('#accUcBtn').onclick=function(){ flUcetAdd(document.getElementById('accUcN').value,document.getElementById('accUcP').value); };
     box.querySelector('#accAddBtn').onclick=function(){ var inp=document.getElementById('accNew'); flAccessAdd(inp.value); };
     box.querySelector('#accNew').addEventListener('keydown',function(e){ if(e.key==='Enter'){ e.preventDefault(); flAccessAdd(this.value); } });
     Array.prototype.forEach.call(box.querySelectorAll('.acc-del'),function(b){ b.onclick=function(){ var em=b.getAttribute('data-em')||''; if(confirm('Zrušit přístup pro '+em+'?')) flAccessDel(b.getAttribute('data-k')); }; });
@@ -5161,7 +5196,8 @@ function flTestPush(){ try{
 /* středisko z názvu pracoviště: 'Polička, pracoviště Litomyšl' → 'Polička' */
 function strediskoOf(prac){ return String(prac||'').split(', pracoviště ')[0]; }
 function ukolTargets(prac){ var out=[]; var tStred=strediskoOf(prac); Object.keys(lide||{}).forEach(function(pid){ var p=lide[pid]||{}; var r=p.role; var send;
-  if(r==='Admin'||r==='TŘ'||r==='PŘ') send=true;                                        // vedení = všechny úkoly
+  if(r==='Vlastník') send=false;                                                        // zástupce vlastníka (svazek/obec) = externí, úkoly provozu mu nechodí
+  else if(r==='Admin'||r==='TŘ'||r==='PŘ') send=true;                                        // vedení = všechny úkoly
   else if(r==='Vedoucí střediska') send = prac ? (strediskoOf(p.pracoviste)===tStred) : true; // celé středisko vč. pracovišť pod ním
   else if(r==='Vedoucí pracoviště'||r==='Mistr') send = prac ? (p.pracoviste===prac) : true;  // Mistr = jako Vedoucí pracoviště (své pracoviště)
   else send = prac ? (p.pracoviste===prac) : true;                                      // Technik = jen své pracoviště
@@ -5268,6 +5304,13 @@ function flImport(files){ if(!files||!files.length) return;
       +'<button id="flLoginSend" style="margin-top:12px;width:100%;padding:12px;border:0;background:#005472;color:#fff;border-radius:9px;font-weight:700;font-size:16px;cursor:pointer">Poslat přihlašovací odkaz</button>'
       +'<div id="flLoginMsg" style="margin-top:10px;font-size:14.5px;color:#6b7a8d;line-height:1.4"></div>'
       +'<div style="margin-top:14px;border-top:1px solid #eef2f6;padding-top:12px">'
+      +'<div style="font-size:14.5px;color:#26333f;font-weight:700;margin-bottom:6px">🔑 Máte jméno a heslo (obec / svazek)?</div>'
+      +'<input id="flPwName" type="text" placeholder="Jméno" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" style="width:100%;padding:10px;font-size:16px;border:1px solid #ccc;border-radius:9px;box-sizing:border-box">'
+      +'<input id="flPwPass" type="password" placeholder="Heslo" autocomplete="current-password" style="margin-top:8px;width:100%;padding:10px;font-size:16px;border:1px solid #ccc;border-radius:9px;box-sizing:border-box">'
+      +'<button id="flPwGo" style="margin-top:8px;width:100%;padding:11px;border:0;background:#2e7d32;color:#fff;border-radius:9px;font-weight:700;font-size:16px;cursor:pointer">Přihlásit jménem a heslem</button>'
+      +'<div id="flPwMsg" style="margin-top:8px;font-size:14px;color:#6b7a8d;line-height:1.4"></div>'
+      +'</div>'
+      +'<div style="margin-top:12px;border-top:1px solid #eef2f6;padding-top:12px">'
       +'<a id="flIosTog" style="font-size:13px;color:#005472;font-weight:700;cursor:pointer;text-decoration:underline">📱 Tablet / iPhone bez e-mailu? Přihlaš se vloženým odkazem →</a>'
       +'<div id="flIosBox" style="display:none;margin-top:8px">'
       +'<div style="font-size:13px;color:#6b7a8d;margin-bottom:6px">Nemáš na tabletu poštovní appku? Otevři si schránku <b>jako web přímo v prohlížeči tohoto tabletu</b> (Gmail / Seznam / Outlook mají webovou verzi – to není poštovní klient, jen stránka). Přihlašovací odkaz tam buď <b>rovnou ťukni</b> (přihlásí se sám), nebo ho <b>zkopíruj a vlož sem</b>. Nahoře musí být stejný e-mail. Přihlášení pak zůstane uložené – děláš to jen jednou.<br><span style="color:#b26a00">Pozor: zkopírovat na PC/mobilu a vložit na tabletu <b>nefunguje</b> – schránka se mezi zařízeními nepřenáší. Proto vše dělej na tabletu.</span></div>'
@@ -5296,6 +5339,14 @@ function flImport(files){ if(!files||!files.length) return;
         out.textContent='✅ Odkaz poslán na '+email+'. Zkontroluj schránku (i spam) a otevři odkaz na tomhle zařízení. (Nemáš tu poštovní appku? Otevři schránku jako web v prohlížeči tabletu a na odkaz ťukni – viz „📱" níže.)';
       }).catch(function(err){ out.textContent='⚠️ Chyba: '+(err&&err.message?err.message:err); });
     };
+    var flPwGo=function(){
+      var n=(ov.querySelector('#flPwName').value||'').trim(), pw=ov.querySelector('#flPwPass').value||'', out=ov.querySelector('#flPwMsg');
+      if(!n||!pw){ out.textContent='Vyplň jméno i heslo.'; return; }
+      out.textContent='Přihlašuji…';
+      firebase.auth().signInWithEmailAndPassword(flUcetEmail(n),pw).catch(function(err){ out.textContent='⚠️ '+flUcetErr(err); });
+    };
+    ov.querySelector('#flPwGo').onclick=flPwGo;
+    ov.querySelector('#flPwPass').addEventListener('keydown',function(e){ if(e.key==='Enter'){ e.preventDefault(); flPwGo(); } });
     ov.querySelector('#flIosTog').onclick=function(){ var b=ov.querySelector('#flIosBox'); b.style.display=(b.style.display==='none')?'block':'none'; };
     ov.querySelector('#flLoginClip').onclick=function(){
       var out=ov.querySelector('#flLoginMsg'); var inp=ov.querySelector('#flLoginLink');
@@ -5361,6 +5412,12 @@ function flImport(files){ if(!files||!files.length) return;
         if(window._FL_ADMIN) return true; // admin má přístup vždy
         return _FDB.ref('florian_login_email/'+_flLeKey(user.email)).get().then(function(s){ return s.exists(); });
       }).then(function(ok){
+        if(ok && !window._FL_ADMIN && flUcetName(user.email)){ // společný účet smí dovnitř jen s nastaveným rozsahem (svazek / obec / pracoviště) – nikdy plný přístup
+          return _FDB.ref('florian_config/obce_pristup/'+_flLeKey(user.email)).get().then(function(s){ var v=s.exists()&&s.val();
+            if(v&&(v.vlastnik||v.stredisko)){ flLoginClose(); flApplyObecScope(v); flStartData(); return; }
+            return auth.signOut().then(function(){ flLoginOverlay('Účet <b>'+esc(flUcetName(user.email))+'</b> ještě nemá nastaveno, co smí vidět. Ozvi se správci (Petr Kobelka).'); });
+          });
+        }
         if(ok){
           flLoginClose();
           // obec / svazek: rozsah přístupu (nastavuje správce u e-mailu); admin vidí vše
@@ -5371,7 +5428,7 @@ function flImport(files){ if(!files||!files.length) return;
           flStartData();
           try{ var lp=document.getElementById('lidePanel'); if(lp&&lp.classList.contains('open')&&typeof buildLidePanel==='function') buildLidePanel(); }catch(_){}
         } else {
-          flLoginOverlay('Tenhle e-mail (<b>'+esc(user.email||'')+'</b>) zatím nemá přístup do Floriána. Ozvi se správci (Petr Kobelka), ať tě přidá do „Přístup (e-maily)".');
+          flLoginOverlay((flUcetName(user.email)?'Účet <b>'+esc(flUcetName(user.email))+'</b>':'Tenhle e-mail (<b>'+esc(user.email||'')+'</b>)')+' zatím nemá přístup do Floriána. Ozvi se správci (Petr Kobelka), ať tě přidá do „Přístup (e-maily)".');
           auth.signOut();
         }
       }).catch(function(){ flLoginOverlay('Nepodařilo se ověřit přístup, zkus to prosím znovu.'); });
