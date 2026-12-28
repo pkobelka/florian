@@ -786,6 +786,10 @@ body{font-family:"Frutiger LT Pro","Frutiger","Hind",Verdana,-apple-system,"Sego
 .topbar .count{margin-left:auto;font-size:12px;background:rgba(255,255,255,.18);
   border:1px solid rgba(255,255,255,.35);padding:5px 9px;border-radius:999px;white-space:nowrap}
 
+.cnt-d{display:inline-block;width:10px;height:10px;border-radius:50%;background:#005472;border:1.5px solid #fff;margin-right:4px;vertical-align:-1px;box-sizing:border-box}
+.cnt-d.nad{background:#c62828}
+@media (max-width:480px){ .cnt-s{display:none} .topbar .count{padding:4px 9px;border-radius:12px;display:flex;align-items:center;gap:4px} .cnt-f{display:grid;line-height:1.2} } /* mobil: pod sebou a bez součtu, ať hlavička nenaroste o řádek */
+
 /* markers */
 .mk{display:grid;place-items:center}
 .mk svg{filter:drop-shadow(0 1px 1px rgba(0,0,0,.35))}
@@ -1927,7 +1931,8 @@ function flHeaderSub(){
 // počet viditelných požárních H (dle filtrů + případného stavu revize)
 // pomůcka: je bod v aktuálním výřezu mapy? (počty nahoře se počítají podle plochy na obrazovce)
 function _inView(lat,lon){ try{ return map.getBounds().contains([lat,lon]); }catch(e){ return true; } }
-function flVisibleFireCount(){ var b=null; try{ b=map.getBounds(); }catch(e){} var n=0; allItems.forEach(function(it){ if(matches(it.h) && !isNeniPozarni(it.h) && (typeof revStatusFilter==='undefined'||!revStatusFilter||dimStatus(it.h)===revStatusFilter) && (!b||b.contains([it.h.lat,it.h.lon]))) n++; }); return n; }
+function flVisibleFireCount(){ var b=null; try{ b=map.getBounds(); }catch(e){} var n={nad:0,pod:0}; // prázdný typ = podzemní (jako u markeru)
+  allItems.forEach(function(it){ if(matches(it.h) && !isNeniPozarni(it.h) && (typeof revStatusFilter==='undefined'||!revStatusFilter||dimStatus(it.h)===revStatusFilter) && (!b||b.contains([it.h.lat,it.h.lon]))) n[it.h.typ==='nadzemní'?'nad':'pod']++; }); return n; }
 // počet zobrazených „ostatních" (kandidátů) – nezapočítává reklasifikované na požární; respektuje filtr obce/pracoviště
 function candShownCount(){ if(typeof KAND==='undefined'||!KAND) return 0; var os=(typeof visibleObecSet==='function')?visibleObecSet():null; var b=null; try{ b=map.getBounds(); }catch(e){} var n=0; KAND.forEach(function(h){ if(FIRE_IDS.has(h.id)) return; if(os && !os.has(h.obec)) return; if(b && !b.contains([h.lat,h.lon])) return; n++; }); return n; }
 // počet vybraných „k doměření" (🟢) v aktuálním výběru – bez povýšených a reklasifikovaných
@@ -1946,16 +1951,16 @@ function flMarkedCount(){ try{
     n++; });
   return n;
 }catch(e){ return 0; } }
-// horní počítadlo: zvlášť 🔵 Požární, 🟢 Vybrané a 🟣 Ostatní (barvy = legenda appky)
+// horní počítadlo: zvlášť požární (červená tečka nadzemní + modrá podzemní = celkem), 🟢 Vybrané a 🟣 Ostatní (barvy = legenda appky)
 function flRenderCount(){ var cel=document.getElementById('count'); if(!cel) return;
   var f=flVisibleFireCount();
   var vyb=flMarkedCount();
   var showOst=(typeof candOn!=='undefined' && candOn && typeof KAND!=='undefined' && KAND);
-  var html='<span class="cnt-f" title="Požární hydranty">🔵 '+f+'</span>';
+  var html='<span class="cnt-f">'+[f.nad?'<span><i class="cnt-d nad"></i>'+f.nad+'</span>':'',f.pod||!f.nad?'<span><i class="cnt-d"></i>'+f.pod+'</span>':''].filter(Boolean).join('<span class="cnt-s"> + </span>')+(f.nad&&f.pod?'<span class="cnt-s"> = <b>'+(f.nad+f.pod)+'</b></span>':'')+'</span>';
   if(vyb>0) html+='<span class="cnt-v" title="Vybrané k doměření"> · 🟢 '+vyb+'</span>';
   if(showOst) html+='<span class="cnt-o" title="Ostatní hydranty"> · 🟣 '+candShownCount()+'</span>';
   cel.innerHTML=html;
-  cel.title='Počty v zobrazené ploše mapy · 🔵 Požární · 🟢 Vybrané (k doměření) · 🟣 Ostatní';
+  cel.title='Počty v zobrazené ploše mapy · Požární: '+f.nad+' nadzemních (červená) + '+f.pod+' podzemních (modrá) · 🟢 Vybrané (k doměření) · 🟣 Ostatní';
 }
 // ---- filtry: Skupina (majitel) + Obce (provázané) ----
 function ownerLbl(){

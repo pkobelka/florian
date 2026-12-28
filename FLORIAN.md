@@ -10,6 +10,7 @@ https://pkobelka.github.io/florian/ · repo `pkobelka/florian`, větev `main`.
 
 ## Hotovo v1.274 — Údaje k odeslání u společného účtu
 - Okno Tým → společný účet: dole hotový text (odkaz na náhled svazku, jméno, heslo) a **📋 Zkopírovat vše** (`_tymPosta`). Text jde před kopírováním upravit.
+- Počítadlo v hlavičce rozlišuje požární H: červená tečka nadzemní + modrá podzemní = celkem (`flRenderCount`).
 - Heslo se do textu doplní jen hned po založení / změně (`tym.hesla`, v paměti do zavření okna). **Nikam se neukládá**, jinak ho správce dopíše. Cache `florian-v277`.
 
 ## Hotovo v1.273 — Okno „Tým a přístupy“ místo dlouhého sloupce
