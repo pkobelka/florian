@@ -6,7 +6,16 @@ https://pkobelka.github.io/florian/ · repo `pkobelka/florian`, větev `main`.
 
 ## Aktuální verze
 - `APP_VERSION` v `index.html` a `CACHE` v `sw.js` — **při každém nasazení obojí zvýšit**.
-- Nyní: **v1.272** (21. 12. 2026), cache `florian-v275`. (Nasazuje se přes merge dev větve do `main`.)
+- Nyní: **v1.273** (28. 12. 2026), cache `florian-v276`. (Nasazuje se přes merge dev větve do `main`.)
+
+## Hotovo v1.273 — Okno „Tým a přístupy“ místo dlouhého sloupce
+- Tlačítko **👥 Tým** (jen správce) otevře velké okno (`tymOpen`, `#tymOv`): vlevo skupiny s počty (VHOS: vedení a technici + pracoviště;
+  externí: svazky, případně jednotlivé obce), uprostřed tabulka lidí s hledáním, vpravo úprava vybraného. Na mobilu se části řadí pod sebe.
+- **Jeden řádek = jeden člověk.** Tým (`florian_lide`) a přístupy (`florian_login_email` + `florian_config/obce_pristup`) propojuje nové pole
+  `florian_lide/<pid>/email`. Stávající e-maily jsou zatím „bez jména“: po kliknutí okno navrhne člověka podle příjmení v adrese, propojí se až po **Uložit**.
+- Skupina se řídí rozsahem přístupu, a když žádný není, pracovištěm v týmu. „Co uvidí“ (jen své pracoviště / vše, celý svazek / jedna obec) se nastavuje zvlášť.
+- Ukládá se tlačítkem, jedním `update()` (všechno, nebo nic). Rozšíření na plný přístup a zrušení se ptá; vlastní přihlášení si správce nezruší.
+- Společný účet: „+ Přidat člověka“ → „Společný účet“. Pravidla Firebase se neměnila. Notifikace zařízení zůstaly v **🔔 Oznámení**. Cache `florian-v276`.
 
 ## Hotovo v1.272 — Kdo je přihlášený + odhlášení, jasnější volby rozsahu
 - Ve stavovém řádku vpravo tlačítko **👤 účet** (`#flUser`, `flUserShow`): jméno společného účtu nebo e-mail; klepnutí = dotaz a odhlášení (+ reload).

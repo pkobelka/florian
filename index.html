@@ -1067,24 +1067,56 @@ body.zasah .ni-acts button{min-height:52px;font-size:16px}
 #ownLbl,#townLbl,#stredLbl{display:inline-block;max-width:150px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;vertical-align:bottom}
 #stredLbl{max-width:240px}
 /* tým / lidé */
-.ld-item{border:1px solid var(--line);border-radius:9px;padding:7px 8px;margin-bottom:6px;background:#fff}
-.ld-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
-.ld-name{font-weight:700;font-size:13.5px;overflow-wrap:anywhere;display:flex;align-items:center;gap:6px;flex:1;min-width:0}
-.ld-del{border:0;background:#fdecec;color:#c62828;border-radius:7px;width:24px;height:24px;flex:0 0 auto;cursor:pointer;font-weight:800}
-.ld-row{display:flex;gap:6px;margin-top:6px}
-.ld-row select{flex:1;min-width:0;border:1px solid var(--line);border-radius:8px;padding:6px 7px;font-size:12.5px;background:#f7f9fb;font-family:inherit}
-.ld-add{display:flex;gap:6px;margin-top:8px;border-top:1px solid var(--line);padding-top:8px}
-.ld-add input{flex:1;min-width:0;border:1px solid var(--line);border-radius:8px;padding:7px 8px;font-size:13px;background:#f7f9fb;font-family:inherit}
-.ld-add button{border:0;background:var(--blue);color:#fff;border-radius:8px;padding:7px 10px;font-weight:700;font-size:12.5px;cursor:pointer;white-space:nowrap}
 .ld-badge{display:inline-block;font-size:10.5px;font-weight:800;border-radius:6px;padding:1px 6px;margin-left:6px;vertical-align:middle;background:#eceff1;color:#455a64}
 .ld-badge.r-adm{background:#ede7f6;color:#5e35b1}.ld-badge.r-tr{background:#e1f0f5;color:#005472}
 .ld-badge.r-pr{background:#e8f5e9;color:#2e7d32}.ld-badge.r-vs{background:#fff3e0;color:#e65100}
 .ld-badge.r-vp{background:#e0f2f1;color:#00695c}.ld-badge.r-tech{background:#eceff1;color:#455a64}
 .ld-badge.r-mistr{background:#fce4ec;color:#ad1457}.ld-badge.r-vl{background:#e8f5e9;color:#2e7d32}
 .ld-badge.r-gis{background:#e0f7fa;color:#00838f}
-.ld-name-in{flex:1;min-width:0;font-weight:700;font-size:13.5px;font-family:inherit;color:var(--ink);border:1px solid transparent;border-radius:7px;padding:3px 6px;background:transparent}
-.ld-name-in:hover{background:#eef4f6}
-.ld-name-in:focus{outline:none;background:#fff;border-color:var(--blue)}
+#tymOv{position:fixed;inset:0;z-index:1900;background:rgba(15,20,30,.5);display:flex;padding:20px;box-sizing:border-box}
+#tymOv button,#tymOv input,#tymOv select{font:inherit}
+#tymOv button{cursor:pointer}#tymOv button:disabled{opacity:.6;cursor:default}
+#tymOv h2,#tymOv h3{margin:0;font-size:18px}#tymOv i{color:#55626e}
+.tym-win{width:100%;max-width:1760px;margin:0 auto;background:#eef2f5;border-radius:12px;overflow:hidden;display:flex;flex-direction:column;font-size:14px;outline:none}
+.tym-head{background:var(--blue);color:#fff;padding:10px 16px 10px 20px;display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px}
+.tym-head h2{flex:1 1 160px}
+.tym-head label{display:flex;align-items:center;gap:8px;font-size:13px}
+.tym-head input{width:250px;max-width:60vw;height:42px;border:0;border-radius:8px;padding:0 12px;color:var(--ink);background:#fff}
+.tym-head button{border:0;background:#fff;color:var(--blue);font-weight:700!important;border-radius:8px;min-height:42px;padding:0 16px}
+.tym-head .tym-x{background:var(--blue-dark);color:#fff;width:42px;padding:0}
+.tym-msg{background:#fff3e0;color:#8a3600;padding:9px 20px;font-size:13px}
+.tym-body{flex:1;min-height:0;display:grid;grid-template-columns:230px minmax(0,1fr) 320px;gap:14px;padding:14px;align-items:start}
+.tym-body>*{background:#fff;border:1px solid #d5dde5;border-radius:10px;max-height:100%;overflow:auto;box-sizing:border-box}
+#tymNav{padding:8px}
+#tymNav button{display:flex;width:100%;align-items:center;justify-content:space-between;gap:8px;border:0;border-radius:8px;background:transparent;color:var(--ink);min-height:40px;padding:0 10px;text-align:left}
+#tymNav button:hover{background:#eef4f6}
+#tymNav button[aria-pressed=true]{background:var(--blue);color:#fff;font-weight:700}
+#tymNav button.ext[aria-pressed=true]{background:#256b29}
+.tym-nh{font-size:12px;font-weight:700;color:var(--blue);padding:9px 10px 3px}.tym-nh.ext{color:#256b29}
+.tym-main h3{padding:13px 14px 11px}.tym-main h3 span{font-weight:400;font-size:14px;color:#55626e}
+.tym-t{width:100%;border-collapse:collapse;font-size:13px}
+.tym-t th,.tym-t td{text-align:left;padding:5px 10px;border-top:1px solid #e3e9ef;font-weight:400;overflow-wrap:anywhere}
+.tym-t thead th{background:#f6f8fa;color:#55626e;font-size:12px;font-weight:700;padding:9px 10px}
+.tym-t tbody tr{cursor:pointer}.tym-t tbody tr:hover{background:#f4f8fa}.tym-t tbody tr.on{background:#e1f0f5}
+.tym-t tbody th button{border:0;background:transparent;padding:0;min-height:36px;width:100%;text-align:left;font-weight:700!important;font-size:14px;color:var(--ink)}
+.tym-t small{display:block;color:#55626e;font-size:11.5px}.tym-t .m-only{display:none}
+.tym-t .ld-badge{margin-left:0;font-size:11.5px;padding:2px 7px;white-space:nowrap}
+.tym-side{padding:14px 16px 16px;display:flex;flex-direction:column;gap:11px}
+.tym-side label{display:flex;flex-direction:column;gap:4px;font-size:13px;color:#55626e}
+.tym-side input,.tym-side select{width:100%;height:42px;border:1px solid #8a97a3;border-radius:8px;padding:0 10px;font-size:14px!important;color:var(--ink);background:#fff;box-sizing:border-box}
+.tym-side input:disabled{background:#eef2f5}
+.tym-typ{display:flex;gap:6px}
+.tym-typ button{flex:1;min-height:40px;border:1px solid var(--blue);border-radius:8px;background:#fff;color:var(--blue);font-size:13px!important}
+.tym-typ button[aria-pressed=true]{background:var(--blue);color:#fff}
+.tym-tip,.tym-pop{font-size:13px;line-height:1.4;background:#eef2f5;border-radius:8px;padding:9px 11px}
+.tym-save,.tym-del{border:0;border-radius:8px;min-height:44px;font-weight:700!important;background:var(--blue);color:#fff}
+.tym-del{background:#fdecec;color:#b71c1c}
+@media (max-width:899px){
+  #tymOv{padding:0}.tym-win{border-radius:0;padding-top:env(safe-area-inset-top)}
+  .tym-body{display:block;overflow:auto;padding:10px}.tym-body>*{max-height:none;margin-bottom:10px}
+  #tymNav{display:flex;gap:4px;overflow-x:auto}#tymNav button{width:auto;flex:0 0 auto}.tym-nh{display:none}
+  .tym-t .c-mail,.tym-t .c-log{display:none}.tym-t .m-only{display:block}
+}
 .ld-dev{border:1px solid #c9e1ea;background:#f2f7f9;border-radius:9px;padding:8px;margin-bottom:8px}
 .ld-dev-t{font-size:12.5px;font-weight:800;color:#005472;margin-bottom:6px}
 .ld-dev select{width:100%;border:1px solid var(--line);border-radius:8px;padding:7px 8px;font-size:13px;background:#fff;font-family:inherit;margin-bottom:6px}
@@ -1463,7 +1495,6 @@ document.body.classList.add('rez-'+FL_REZIM);
     <button class="btn-toggle op-only" id="lideBtn" style="display:none">👥 Tým</button>
     <button class="btn-toggle op-only" id="pushBtn">🔔 Oznámení</button>
   </div>
-  <div class="town-panel" id="lidePanel"></div>
   <div class="town-panel" id="pushPanel"></div>
   <button class="btn-toggle op-only" id="revToggle"><span class="sw"></span> 🚦 Revize <select id="revDimSel" class="cov-r"><option value="termin">Termíny</option><option value="csn">ČSN</option></select></button>
   <div class="town-panel" id="revListPanel"></div>
@@ -1550,9 +1581,9 @@ let COVERAGE_RADIUS = 200; // metrů, dle ČSN 73 0873 (přepínatelné selektor
 const PRUTOK_MIN = 4;        // l/s – min. odběr dle ČSN 73 0873 (rodinné domy / objekty do 120 m²)
 const PRUTOK_MIN_LMIN = PRUTOK_MIN*60; // totéž v l/min (240) – zobrazení na obrazovce
 const TLAK_STAT_MIN = 0.2;   // MPa – min. hydrostatický přetlak pro splnění ČSN (dohodnuto 0,2 MPa)
-const APP_VERSION = '1.272';
+const APP_VERSION = '1.273';
 const APP_YEAR = 2026;
-const APP_UPDATED = '21. 12. 2026';
+const APP_UPDATED = '28. 12. 2026';
 
 // ---- ikony ----
 // oficiální značky požárních hydrantů (tenké čáry) v kolečku: nadzemní červeně, podzemní modře.
@@ -2034,7 +2065,6 @@ document.addEventListener('click', ()=>{
   var mp=document.getElementById('menuPanel'); if(mp) mp.classList.remove('open');
   var sp=document.getElementById('stredPanel'); if(sp) sp.classList.remove('open');
   var up=document.getElementById('ukolPanel'); if(up) up.classList.remove('open');
-  var lp=document.getElementById('lidePanel'); if(lp) lp.classList.remove('open');
   var pp=document.getElementById('pushPanel'); if(pp) pp.classList.remove('open');
   var gp=document.getElementById('gisPanel'); if(gp) gp.classList.remove('open');
   var cvp=document.getElementById('covPanel'); if(cvp) cvp.classList.remove('open');
@@ -3336,7 +3366,7 @@ function buildProtokolPanel(){
 }
 var _pb=document.getElementById('protokolBtn');
 if(_pb) _pb.onclick=function(e){ e.stopPropagation();
-  ['ownPanel','townPanel','stredPanel','menuPanel','ukolPanel','lidePanel','pushPanel','revListPanel','gisPanel','aktualPanel'].forEach(function(id){ var p=document.getElementById(id); if(p)p.classList.remove('open'); });
+  ['ownPanel','townPanel','stredPanel','menuPanel','ukolPanel','pushPanel','revListPanel','gisPanel','aktualPanel'].forEach(function(id){ var p=document.getElementById(id); if(p)p.classList.remove('open'); });
   buildProtokolPanel();
   var pp=document.getElementById('protokolPanel'); pp.classList.toggle('open'); if(pp.classList.contains('open')){ pp.style.top=(_pb.offsetTop+_pb.offsetHeight+6)+'px'; }
 };
@@ -3738,7 +3768,7 @@ function szPreTown(obce){
 }
 var _szb=document.getElementById('seznamBtn');
 if(_szb) _szb.onclick=function(e){ e.stopPropagation();
-  ['ownPanel','townPanel','stredPanel','menuPanel','ukolPanel','lidePanel','pushPanel','revListPanel','gisPanel','aktualPanel','protokolPanel','nahledPanel'].forEach(function(id){ var p=document.getElementById(id); if(p)p.classList.remove('open'); });
+  ['ownPanel','townPanel','stredPanel','menuPanel','ukolPanel','pushPanel','revListPanel','gisPanel','aktualPanel','protokolPanel','nahledPanel'].forEach(function(id){ var p=document.getElementById(id); if(p)p.classList.remove('open'); });
   buildSeznamPanel();
   var pp=document.getElementById('seznamPanel'); pp.classList.toggle('open'); if(pp.classList.contains('open')){ pp.style.top=(_szb.offsetTop+_szb.offsetHeight+6)+'px'; }
 };
@@ -3862,7 +3892,7 @@ function buildAktualPanel(){
 }
 var _ab=document.getElementById('aktualBtn');
 if(_ab) _ab.onclick=function(e){ e.stopPropagation();
-  ['ownPanel','townPanel','stredPanel','menuPanel','ukolPanel','lidePanel','pushPanel','revListPanel','gisPanel','protokolPanel'].forEach(function(id){ var p=document.getElementById(id); if(p)p.classList.remove('open'); });
+  ['ownPanel','townPanel','stredPanel','menuPanel','ukolPanel','pushPanel','revListPanel','gisPanel','protokolPanel'].forEach(function(id){ var p=document.getElementById(id); if(p)p.classList.remove('open'); });
   buildAktualPanel();
   var ap=document.getElementById('aktualPanel'); ap.classList.toggle('open'); if(ap.classList.contains('open')){ ap.style.top=(_ab.offsetTop+_ab.offsetHeight+6)+'px'; }
 };
@@ -3902,7 +3932,7 @@ function buildNahledPanel(){
 }
 var _nb=document.getElementById('nahledBtn');
 if(_nb) _nb.onclick=function(e){ e.stopPropagation();
-  ['ownPanel','townPanel','stredPanel','menuPanel','ukolPanel','lidePanel','pushPanel','revListPanel','gisPanel','protokolPanel','aktualPanel'].forEach(function(id){ var p=document.getElementById(id); if(p)p.classList.remove('open'); });
+  ['ownPanel','townPanel','stredPanel','menuPanel','ukolPanel','pushPanel','revListPanel','gisPanel','protokolPanel','aktualPanel'].forEach(function(id){ var p=document.getElementById(id); if(p)p.classList.remove('open'); });
   buildNahledPanel();
   var np=document.getElementById('nahledPanel'); np.classList.toggle('open'); if(np.classList.contains('open')){ np.style.top=(_nb.offsetTop+_nb.offsetHeight+6)+'px'; }
 };
@@ -4467,11 +4497,10 @@ document.getElementById('ukolBtn').onclick=function(e){ e.stopPropagation();
 };
 document.getElementById('lideBtn').onclick=function(e){ e.stopPropagation();
   ['ownPanel','townPanel','stredPanel','menuPanel','ukolPanel','revListPanel'].forEach(function(id){ var p=document.getElementById(id); if(p)p.classList.remove('open'); });
-  buildLidePanel();
-  var lp=document.getElementById('lidePanel'); lp.classList.toggle('open'); if(lp.classList.contains('open')){var _b=document.getElementById('lideBtn'); lp.style.top=(_b.offsetTop+_b.offsetHeight+6)+'px';}
+  tymOpen();
 };
 document.getElementById('pushBtn').onclick=function(e){ e.stopPropagation();
-  ['ownPanel','townPanel','stredPanel','menuPanel','ukolPanel','lidePanel','revListPanel'].forEach(function(id){ var p=document.getElementById(id); if(p)p.classList.remove('open'); });
+  ['ownPanel','townPanel','stredPanel','menuPanel','ukolPanel','revListPanel'].forEach(function(id){ var p=document.getElementById(id); if(p)p.classList.remove('open'); });
   buildPushPanel();
   var pp=document.getElementById('pushPanel'); pp.classList.toggle('open'); if(pp.classList.contains('open')){var _b=document.getElementById('pushBtn'); pp.style.top=(_b.offsetTop+_b.offsetHeight+6)+'px';}
 };
@@ -4653,48 +4682,6 @@ const ROLE_LIST=['Admin','TŘ','PŘ','GIS','Vedoucí střediska','Vedoucí praco
 function roleCls(r){ return ({'Admin':'r-adm','TŘ':'r-tr','PŘ':'r-pr','GIS':'r-gis','Vedoucí střediska':'r-vs','Vedoucí pracoviště':'r-vp','Mistr':'r-mistr','Technik':'r-tech','Vlastník':'r-vl'})[r]||'r-tech'; }
 function lideArr(){ return Object.keys(lide||{}).map(function(pid){ var p=Object.assign({},lide[pid]); p._id=pid; return p; }).sort(function(a,b){ return (a.jmeno||'').localeCompare(b.jmeno||'','cs'); }); }
 function _roleOpts(sel){ return ROLE_LIST.map(function(r){ return '<option'+(r===sel?' selected':'')+'>'+esc(r)+'</option>'; }).join(''); }
-function _pracOpts(sel){ return '<option value="">— všechna pracoviště —</option>'+PRAC_ORDER.map(function(st){ return '<option value="'+esc(st)+'"'+(st===sel?' selected':'')+'>'+esc(PRAC_NAME[st]||st)+'</option>'; }).join(''); }
-function buildLidePanel(){
-  var panel=document.getElementById('lidePanel'); if(!panel) return;
-  var list=lideArr();
-  var rows=list.length? list.map(function(p){
-    return '<div class="ld-item" data-pid="'+esc(p._id)+'">'+
-      '<div class="ld-top"><span class="ld-name"><input class="ld-name-in" value="'+esc(p.jmeno||'')+'" placeholder="Jméno" autocomplete="off"><span class="ld-badge '+roleCls(p.role)+'">'+esc(p.role||'Technik')+'</span></span>'+
-        '<button class="ld-del" title="Smazat">✕</button></div>'+
-      '<div class="ld-row"><select class="ld-role">'+_roleOpts(p.role||'Technik')+'</select>'+
-        '<select class="ld-prac">'+_pracOpts(p.pracoviste||'')+'</select></div></div>';
-  }).join('') : '<div class="tp-empty">Zatím nikdo. Přidej člena níže.</div>';
-  var meOpts='<option value="">— vyber sebe —</option>'+list.map(function(p){ return '<option value="'+esc(p._id)+'"'+(p._id===flMe()?' selected':'')+'>'+esc(p.jmeno||'—')+'</option>'; }).join('');
-  var pushOn=('Notification'in window)&&Notification.permission==='granted'&&flMe();
-  panel.innerHTML='<div class="tp-head"><b>Tým ('+list.length+')</b></div>'+
-    '<div class="ld-dev"><div class="ld-dev-t">🔔 Notifikace na tomto zařízení</div>'+
-      '<select id="ldMe">'+meOpts+'</select>'+
-      '<button id="ldPushBtn">🔔 Povolit notifikace</button>'+
-      '<button id="ldTestBtn" class="ld-test">📨 Zkušební push sobě</button>'+
-      '<div id="flPushStav" class="fl-push-stav ld-dev-s">'+(pushOn?('✅ zapnuté ('+esc(flMeName()||'?')+')'):'')+'</div></div>'+
-    '<div class="tp-sub">role a pracoviště · pro cílení úkolů a push</div>'+
-    '<div class="tp-list">'+rows+'</div>'+
-    '<div class="ld-add"><input id="ldNew" type="text" placeholder="Jméno nového člena…" autocomplete="off"><button id="ldAddBtn">➕ Přidat</button></div>'+
-    (window._FL_ADMIN? '<div id="flAccessBox" style="margin-top:14px;border-top:1px solid #e6ecf3;padding-top:10px">Načítám přístupy…</div>' : '');
-  panel.onclick=function(e){ e.stopPropagation(); };
-  document.getElementById('ldMe').onchange=function(){ flSetMe(this.value); };
-  document.getElementById('ldPushBtn').onclick=function(){ flEnablePush(); };
-  document.getElementById('ldTestBtn').onclick=function(){ flTestPush(); };
-  Array.prototype.forEach.call(panel.querySelectorAll('.ld-item'),function(el){
-    var pid=el.getAttribute('data-pid');
-    el.querySelector('.ld-role').onchange=function(){ lideSet(pid,'role',this.value); };
-    el.querySelector('.ld-prac').onchange=function(){ lideSet(pid,'pracoviste',this.value); };
-    var nin=el.querySelector('.ld-name-in');
-    if(nin){ nin.onchange=function(){ var v=(this.value||'').trim(); var cur=(lide[pid]&&lide[pid].jmeno)||'';
-        if(v && v!==cur){ lideSet(pid,'jmeno',v); } else if(!v){ this.value=cur; } };  // prázdné jméno neuložíme
-      nin.addEventListener('keydown',function(e){ if(e.key==='Enter'){ e.preventDefault(); this.blur(); } }); }
-    el.querySelector('.ld-del').onclick=function(){ var nm=(lide[pid]&&lide[pid].jmeno)||'člena'; if(confirm('Smazat '+nm+' z týmu?')) lideDel(pid); };
-  });
-  var add=function(){ var inp=document.getElementById('ldNew'); var nm=(inp.value||'').trim(); if(!nm)return; lideAdd(nm); inp.value=''; };
-  document.getElementById('ldAddBtn').onclick=add;
-  document.getElementById('ldNew').addEventListener('keydown',function(e){ if(e.key==='Enter'){ e.preventDefault(); add(); } });
-  if(window._FL_ADMIN) flRenderAccess();
-}
 /* ===== Oznámení na tomto zařízení – dostupné VŠEM (nejen adminovi) ===== */
 function buildPushPanel(){
   var panel=document.getElementById('pushPanel'); if(!panel) return;
@@ -4723,23 +4710,19 @@ function _flAccKey(email){ return String(email||'').trim().toLowerCase().replace
 var FL_UCET_DOM='@florian.invalid';
 function flUcetEmail(n){ n=String(n||'').trim().toLowerCase(); return (!n||n.indexOf('@')>=0)?n:n+FL_UCET_DOM; }
 function flUcetName(email){ email=String(email||'').toLowerCase(); var i=email.length-FL_UCET_DOM.length; return (i>0&&email.indexOf(FL_UCET_DOM,i)===i)?email.slice(0,i):''; }
-function flUcetAdd(name,pass){
-  name=String(name||'').trim().toLowerCase(); pass=String(pass||'');
-  if(!/^[a-z0-9][a-z0-9._-]{1,30}$/.test(name)){ alert('Jméno účtu: 2–31 znaků, jen malá písmena bez diakritiky, číslice, tečka, pomlčka (např. svmt).'); return; }
-  if(pass.length<8){ alert('Heslo musí mít aspoň 8 znaků.'); return; }
-  if(!window._FDB||!(window.firebase&&firebase.auth)){ alert('Offline – nelze založit.'); return; }
-  var email=flUcetEmail(name), app, zprava='👥 Společný účet „'+name+'“ založen – teď pod ním vyber, co uvidí';
+function flUcetCheck(name,pass){
+  if(!/^[a-z0-9][a-z0-9._-]{1,30}$/.test(name)) return 'Jméno účtu: 2–31 znaků, jen malá písmena bez diakritiky, číslice, tečka, pomlčka (např. svmt).';
+  return String(pass||'').length<8?'Heslo musí mít aspoň 8 znaků.':''; }
+function flUcetZaloz(name,pass,zmena){ // založí účet ve Firebase Auth, nebo změní heslo stávajícího
+  if(!(window.firebase&&firebase.auth)) return Promise.reject({message:'Offline – nelze založit.'});
+  var email=flUcetEmail(name), app;
   try{ app=firebase.app('flUcetTmp'); }catch(e){ app=firebase.initializeApp(firebase.app().options,'flUcetTmp'); } // vedlejší instance → správce zůstane přihlášený
-  app.auth().createUserWithEmailAndPassword(email,pass).catch(function(err){
+  return app.auth().createUserWithEmailAndPassword(email,pass).catch(function(err){
     if(!err||err.code!=='auth/email-already-in-use') throw err;
-    var stare=window.prompt('Účet „'+name+'“ už existuje. Pro změnu hesla na to nově zadané napiš jeho dosavadní heslo:');
-    if(!stare) throw {message:'Účet už existuje, heslo se nezměnilo.'};
-    zprava='🔑 Heslo účtu „'+name+'“ změněno';
+    var stare=window.prompt((zmena?'Pro změnu hesla':'Účet „'+name+'“ už ve Firebase je. Pro nastavení nového hesla')+' napiš dosavadní heslo účtu „'+name+'“:');
+    if(!stare) throw {message:'Bez dosavadního hesla se nic nezměnilo.'};
     return app.auth().signInWithEmailAndPassword(email,stare).then(function(c){ return c.user.updatePassword(pass); });
-  }).then(function(){ return app.auth().signOut().catch(function(){}); })
-    .then(function(){ return _FDB.ref('florian_login_email/'+_flAccKey(email)).set(email); })
-    .then(function(){ flToast(zprava); flRenderAccess(); })
-    .catch(function(e){ alert('Nepovedlo se: '+flUcetErr(e)); });
+  }).then(function(){ return app.auth().signOut().catch(function(){}); });
 }
 function flUcetErr(e){ var c=e&&e.code||''; 
   if(c==='auth/invalid-credential'||c==='auth/wrong-password'||c==='auth/user-not-found'||c==='auth/invalid-login-credentials'||c==='auth/invalid-email') return 'Nesprávné jméno nebo heslo.';
@@ -4748,59 +4731,212 @@ function flUcetErr(e){ var c=e&&e.code||'';
   if(c==='auth/operation-not-allowed') return 'Přihlašování heslem není ve Firebase zapnuté (Authentication → Sign-in method → Email/Password).';
   if(c==='auth/weak-password') return 'Heslo je moc slabé.';
   return (e&&e.message)||String(e); }
-function flAccessAdd(email){
-  email=(email||'').trim().toLowerCase();
-  if(!email||email.indexOf('@')<1){ alert('Zadej platný e-mail.'); return; }
-  if(!window._FDB){ alert('Offline – nelze uložit.'); return; }
-  _FDB.ref('florian_login_email/'+_flAccKey(email)).set(email).then(flRenderAccess).catch(function(e){ alert('Chyba: '+(e&&e.message||e)); });
+/* ===== Okno 👥 Tým a přístupy (jen správce) =====
+   Jeden řádek = jeden člověk: jméno/role/pracoviště z florian_lide, přihlášení z florian_login_email
+   a rozsah z florian_config/obce_pristup. Propojuje je pole florian_lide/<pid>/email.
+   Přístup bez propojeného člověka je samostatný řádek „bez jména“ (společný účet jméno + heslo nikdy člověka nemá). */
+var TYM_SVAZKY=[['Skupinový vodovod Moravskotřebovska','SVMT'],['Svazek obcí skupinového vodovodu Malá Haná','Malá Haná'],['Svazek obcí Vodovody Poličsko','Vodovody Poličsko'],['Svazek majitelů skupinového vodovodu Janov - Strakov - Mikuleč','JSM'],['SO TEPLICE','Teplice']];
+var tym={sel:'all',q:'',logins:null,scopes:{},draft:null,orig:'',busy:false};
+function tymIsOpen(){ return !!document.getElementById('tymOv'); }
+function _tymFold(s){ return String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim(); }
+function _tymOwner(v){ for(var i=0;i<TYM_SVAZKY.length;i++) if(TYM_SVAZKY[i][0]===v) return TYM_SVAZKY[i][1]; return v; }
+function _tymGLabel(g,full){ if(g==='ved') return 'Vedení a technici'; if(g==='x') return 'Externí bez svazku';
+  var v=g.slice(2); return g.indexOf('s:')===0?(PRAC_NAME[v]||v):(full?v:_tymOwner(v)); }
+function tymRows(){
+  var L=tym.logins||{}, used={}, out=[];
+  lideArr().forEach(function(p){ var k=p.email?_flAccKey(p.email):''; if(!k||!L[k]) k=''; else used[k]=1;
+    out.push({key:'p:'+p._id,pid:p._id,k:k,name:p.jmeno||'',email:k?L[k]:'',role:p.role||'Technik',prac:p.pracoviste||'',ucet:false}); });
+  Object.keys(L).sort().forEach(function(k){ if(used[k]) return; var u=flUcetName(L[k]);
+    out.push({key:'a:'+k,pid:'',k:k,name:u,email:L[k],role:'',prac:'',ucet:!!u}); });
+  out.forEach(function(r){ var s=(r.k&&tym.scopes[r.k])||{}; r.obec=s.vlastnik?(s.obec||''):''; r.jen=!!s.stredisko;
+    r.g=s.vlastnik?'v:'+s.vlastnik:s.stredisko?'s:'+s.stredisko:r.prac?'s:'+r.prac:(!r.k&&r.role==='Vlastník')?'x':'ved'; });
+  return out; }
+function _tymVidi(r){ // co uvidí po přihlášení
+  if(!r.k&&!r.email) return 'nepřihlašuje se';
+  if(r.g.indexOf('v:')===0) return r.obec?'jen '+r.obec:'jen náhled';
+  if(r.jen) return 'jen své pracoviště';
+  return r.ucet?'zatím nic – nastav skupinu':'vidí vše'; }
+function tymLoad(){
+  if(!window._FDB){ tym.logins={}; tym.scopes={}; tymMsg('Offline – přístupy se nenačetly a změny nejde uložit.'); tymList(); return Promise.resolve(); }
+  return Promise.all([_FDB.ref('florian_login_email').get(),_FDB.ref('florian_config/obce_pristup').get()]).then(function(res){
+    var v=res[0].val()||{}, L={}; Object.keys(v).forEach(function(k){ L[k]=(typeof v[k]==='string'&&v[k].indexOf('@')>0)?v[k].toLowerCase():k.replace(/,/g,'.'); });
+    tym.logins=L; tym.scopes=res[1].val()||{}; tymMsg(''); tymList();
+  }).catch(function(e){ tym.logins=null; tymMsg('Přístupy se nepodařilo načíst: '+(e&&e.message||e)); tymList(); });
 }
-function flAccessDel(key){ if(!window._FDB) return; _FDB.ref('florian_config/obce_pristup/'+key).remove().catch(function(){}); _FDB.ref('florian_login_email/'+key).remove().then(flRenderAccess).catch(function(e){ alert('Chyba: '+(e&&e.message||e)); }); }
-/* rozsah přístupu obce: '' = plný (VHOS), 'vlastník|' = celý svazek, 'vlastník|obec' = jedna obec */
-function _flScopeOpts(cur){
-  var vl={}; HYDRANTY.forEach(function(h){ if(!h.vlastnik) return; var t=filterTown(h); (vl[h.vlastnik]||(vl[h.vlastnik]={}))[t||'']=1; });
-  var o='<option value="">PROVOZ – plný přístup (VHOS)</option>';
-  PRAC_ORDER.forEach(function(st){ if(!HYDRANTY.some(function(h){return h.provozniStredisko===st;})) return; var val='prac:'+st;
-    o+='<option value="'+esc(val)+'"'+(cur===val?' selected':'')+'>🏭 PROVOZ – pracoviště '+esc(PRAC_NAME[st]||st)+' (plná verze: úkoly, poznámky)</option>'; });
-  Object.keys(vl).sort(function(a,b){return a.localeCompare(b,'cs');}).forEach(function(v){
-    var val=v+'|'; o+='<option value="'+esc(val)+'"'+(cur===val?' selected':'')+'>🏘️ VLASTNÍK – '+esc(v)+' (jen náhled, celý)</option>';
-    var ts=Object.keys(vl[v]).filter(Boolean).sort(function(a,b){return a.localeCompare(b,'cs');});
-    if(ts.length>1) ts.forEach(function(t){ var tv=v+'|'+t; o+='<option value="'+esc(tv)+'"'+(cur===tv?' selected':'')+'>\u00a0\u00a0\u00a0↳ jen '+esc(t)+'</option>'; });
-  });
-  return o; }
-function flScopeSet(key,val){ if(!window._FDB) return; var ref=_FDB.ref('florian_config/obce_pristup/'+key);
-  var i=val.indexOf('|'), pr=val.indexOf('prac:')===0;
-  var p=pr?ref.set({stredisko:val.slice(5),ts:Date.now()}):(i<0)?null:ref.set({vlastnik:val.slice(0,i),obec:val.slice(i+1),ts:Date.now()});
-  (p||ref.remove()).then(function(){ flToast(pr?'🏭 Přístup omezen na pracoviště '+(PRAC_NAME[val.slice(5)]||val.slice(5)):val?'🏘️ Přístup omezen na '+val.replace('|',' ').trim():'✓ Plný přístup'); }).catch(function(e){ alert('Chyba: '+(e&&e.message||e)); }); }
-function flRenderAccess(){
-  var box=document.getElementById('flAccessBox'); if(!box||!window._FDB) return;
-  Promise.all([_FDB.ref('florian_login_email').get(),_FDB.ref('florian_config/obce_pristup').get().catch(function(){ return null; })]).then(function(res){
-    var sn=res[0], sc=(res[1]&&res[1].val())||{};
-    var v=sn.val()||{}; var keys=Object.keys(v).sort();
-    var rows=keys.length? keys.map(function(k){ var em=(typeof v[k]==='string'&&v[k].indexOf('@')>0)?v[k]:k.replace(/,/g,'.');
-      var cur=sc[k]&&sc[k].stredisko?('prac:'+sc[k].stredisko):sc[k]&&sc[k].vlastnik?(sc[k].vlastnik+'|'+(sc[k].obec||'')):'';
-      return '<div style="padding:6px 0;border-bottom:1px solid #f0f3f7">'+
-        '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px">'+
-        '<span style="font-size:14px;color:#26333f;word-break:break-all">'+(flUcetName(em)?'👥 <b>'+esc(flUcetName(em))+'</b> <span style="font-size:11.5px;color:#607d8b">· společný účet (jméno + heslo)</span>':esc(em))+'</span>'+
-        '<button class="acc-del" data-k="'+esc(k)+'" data-em="'+esc(em)+'" title="Zrušit přístup" style="border:0;background:#fde8e8;color:#c0392b;border-radius:7px;padding:4px 9px;cursor:pointer;font-weight:700">✕</button></div>'+
-        '<select class="acc-scope" data-k="'+esc(k)+'" title="Co uvidí: plný přístup, nebo jen svazek / obec" style="margin-top:4px;width:100%;font:inherit;font-size:12.5px;padding:3px 5px;border:1px solid #cdd6e0;border-radius:6px;background:'+(cur?'#e8f5e9':'#fff')+'">'+_flScopeOpts(cur)+'</select></div>';
-    }).join('') : '<div class="tp-empty">Zatím žádné povolené e-maily.</div>';
-    box.innerHTML='<div class="tp-sub" style="display:flex;align-items:center;gap:6px">🔒 Přístup (povolené e-maily) · jen správce</div>'+
-      '<div style="font-size:11.5px;color:#607d8b;margin:2px 0 4px">Pod e-mailem vyber, co uvidí: plný přístup, jen pracoviště (např. montéři Jevíčko – jen obce toho pracoviště), nebo jen svazek / jednu obec (zelená verze pro obec).</div>'+rows+
-      '<div class="ld-add"><input id="accNew" type="email" placeholder="email@firma.cz" autocomplete="off"><button id="accAddBtn">➕ Povolit</button></div>'+
-      '<div style="font-size:11.5px;color:#607d8b;margin:10px 0 4px">👥 <b>Společný účet</b> (jméno + heslo) – jeden pro celý svazek / obec, např. <b>svmt</b> pro ředitele i starosty. Stejné jméno s novým heslem = změna hesla.</div>'+
-      '<div style="display:flex;gap:6px;flex-wrap:wrap"><input id="accUcN" type="text" placeholder="jméno (svmt)" autocomplete="off" autocapitalize="none" style="flex:1 1 90px;min-width:0;font:inherit;font-size:14px;padding:7px 8px;border:1px solid #cdd6e0;border-radius:7px">'+
-      '<input id="accUcP" type="text" placeholder="heslo (min. 8 znaků)" autocomplete="off" autocapitalize="none" style="flex:1 1 120px;min-width:0;font:inherit;font-size:14px;padding:7px 8px;border:1px solid #cdd6e0;border-radius:7px">'+
-      '<button id="accUcBtn" style="border:0;background:#2e7d32;color:#fff;border-radius:7px;padding:7px 11px;font-weight:700;cursor:pointer">➕ Založit</button></div>';
-    box.querySelector('#accUcBtn').onclick=function(){ flUcetAdd(document.getElementById('accUcN').value,document.getElementById('accUcP').value); };
-    box.querySelector('#accAddBtn').onclick=function(){ var inp=document.getElementById('accNew'); flAccessAdd(inp.value); };
-    box.querySelector('#accNew').addEventListener('keydown',function(e){ if(e.key==='Enter'){ e.preventDefault(); flAccessAdd(this.value); } });
-    Array.prototype.forEach.call(box.querySelectorAll('.acc-del'),function(b){ b.onclick=function(){ var em=b.getAttribute('data-em')||''; if(confirm('Zrušit přístup pro '+em+'?')) flAccessDel(b.getAttribute('data-k')); }; });
-    Array.prototype.forEach.call(box.querySelectorAll('.acc-scope'),function(sel){ sel.onchange=function(){ sel.style.background=sel.value?'#e8f5e9':'#fff'; flScopeSet(sel.getAttribute('data-k'),sel.value); }; });
-  }).catch(function(){ box.innerHTML='<div class="tp-empty">Přístup se nepodařilo načíst (jsi přihlášený jako správce?).</div>'; });
+function tymMsg(t){ var el=document.getElementById('tymMsg'); if(el){ el.textContent=t; el.style.display=t?'':'none'; } }
+function tymOpen(){
+  if(!window._FL_ADMIN||tymIsOpen()) return;
+  tym.sel='all'; tym.q=''; tym.draft=null; tym.logins=null; tym.scopes={}; tym.busy=false;
+  var ov=document.createElement('div'); ov.id='tymOv';
+  ov.innerHTML='<div class="tym-win" role="dialog" aria-modal="true" aria-label="Tým a přístupy" tabindex="-1">'+
+    '<div class="tym-head"><h2>Tým a přístupy</h2><label>Hledat <input id="tymQ" type="search" placeholder="jméno nebo e-mail" autocomplete="off"></label>'+
+    '<button id="tymAdd">+ Přidat člověka</button><button id="tymX" class="tym-x" aria-label="Zavřít">✕</button></div>'+
+    '<div id="tymMsg" class="tym-msg" style="display:none"></div>'+
+    '<div class="tym-body"><nav id="tymNav" aria-label="Skupiny"></nav><div id="tymMain" class="tym-main"></div><div id="tymSide" class="tym-side"></div></div></div>';
+  document.body.appendChild(ov);
+  ov.addEventListener('click',function(e){ e.stopPropagation(); });
+  ov.addEventListener('keydown',function(e){ e.stopPropagation(); if(e.key==='Escape') tymClose(); });
+  document.getElementById('tymX').onclick=function(){ tymClose(); };
+  document.getElementById('tymQ').oninput=function(){ tym.q=this.value; tymList(); };
+  document.getElementById('tymAdd').onclick=function(){ if(tym.logins&&tymLeave()) tymNew(false); };
+  ov.firstChild.focus();
+  tymList(); tymPanel(); tymLoad();
 }
-function lideAdd(jmeno){ if(window._FDB){ var r=_FDB.ref('florian_lide').push(); r.set({jmeno:jmeno,role:'Technik',pracoviste:'',ts:Date.now()}); } else { var pid='loc'+Date.now(); lide[pid]={jmeno:jmeno,role:'Technik',pracoviste:'',ts:Date.now()}; buildLidePanel(); } }
-function lideSet(pid,key,val){ if(lide[pid]) lide[pid][key]=val; if(window._FDB){ _FDB.ref('florian_lide/'+pid+'/'+key).set(val).catch(function(){}); } }
-function lideDel(pid){ if(lide[pid]) delete lide[pid]; if(window._FDB){ _FDB.ref('florian_lide/'+pid).remove().catch(function(){}); } buildLidePanel(); }
+function tymClose(force){ if(!force&&(tym.busy||!tymLeave())) return; tym.draft=null; var ov=document.getElementById('tymOv'); if(ov) ov.remove(); }
+function tymLeave(){ return !tym.draft||JSON.stringify(tym.draft)===tym.orig||confirm('Zahodit neuložené změny?'); }
+function tymList(){
+  var nav=document.getElementById('tymNav'), main=document.getElementById('tymMain'); if(!nav||!main) return;
+  var rows=tymRows(), cnt={}; rows.forEach(function(r){ cnt[r.g]=(cnt[r.g]||0)+1; });
+  var vhos=['ved'].concat(PRAC_ORDER.map(function(p){ return 's:'+p; })), ext=TYM_SVAZKY.map(function(s){ return 'v:'+s[0]; });
+  Object.keys(cnt).sort(function(a,b){ return a.localeCompare(b,'cs'); }).forEach(function(g){ if(vhos.indexOf(g)<0&&ext.indexOf(g)<0) (g.indexOf('s:')===0?vhos:ext).push(g); });
+  if(tym.sel!=='all'&&vhos.indexOf(tym.sel)<0&&ext.indexOf(tym.sel)<0) tym.sel='all';
+  var btn=function(g,n){ return '<button data-g="'+esc(g)+'" aria-pressed="'+(tym.sel===g)+'"'+(ext.indexOf(g)>=0?' class="ext"':'')+'><span>'+esc(g==='all'?'Všichni':_tymGLabel(g))+'</span><b>'+n+'</b></button>'; };
+  var nb=function(g){ return btn(g,cnt[g]||0); };
+  nav.innerHTML=btn('all',rows.length)+'<div class="tym-nh">VHOS</div>'+vhos.map(nb).join('')+'<div class="tym-nh ext">Externí – svazky</div>'+ext.map(nb).join('');
+  Array.prototype.forEach.call(nav.querySelectorAll('button'),function(b){ b.onclick=function(){ tym.sel=b.getAttribute('data-g'); tymList(); }; });
+  var q=_tymFold(tym.q);
+  var vis=rows.filter(function(r){ return (tym.sel==='all'||r.g===tym.sel)&&(!q||_tymFold(r.name+' '+r.email).indexOf(q)>=0); });
+  var on=tym.draft&&tym.draft.key;
+  main.innerHTML='<h3>'+esc(tym.sel==='all'?'Všichni':_tymGLabel(tym.sel,true))+' <span>('+vis.length+')</span></h3>'+
+    (!tym.logins?'<div class="tp-empty">Načítám přístupy…</div>':!vis.length?'<div class="tp-empty">'+(q?'Hledání nic nenašlo.':'V této skupině zatím nikdo není.')+'</div>':
+    '<table class="tym-t"><thead><tr><th scope="col">Jméno</th><th scope="col" class="c-mail">E-mail</th><th scope="col">Role</th><th scope="col">Skupina</th><th scope="col" class="c-log">Přihlášení</th></tr></thead><tbody>'+
+    vis.map(function(r){ return '<tr data-key="'+esc(r.key)+'"'+(on===r.key?' class="on"':'')+'>'+
+      '<th scope="row"><button>'+(r.name?esc(r.name):'<i>bez jména</i>')+'</button>'+(r.email&&!r.ucet?'<small class="m-only">'+esc(r.email)+'</small>':'')+'</th>'+
+      '<td class="c-mail">'+(r.ucet?'<i>společný účet</i>':esc(r.email||'—'))+'</td>'+
+      '<td>'+(r.ucet?'<span class="ld-badge r-vl">Společný účet</span>':r.role?'<span class="ld-badge '+roleCls(r.role)+'">'+esc(r.role)+'</span>':'—')+'</td>'+
+      '<td>'+esc(_tymGLabel(r.g))+'<small>'+esc(_tymVidi(r))+'</small></td>'+
+      '<td class="c-log">'+(r.ucet?'jméno + heslo':r.k?'odkaz e-mailem':'—')+'</td></tr>'; }).join('')+'</tbody></table>');
+  Array.prototype.forEach.call(main.querySelectorAll('tbody tr'),function(tr){ tr.onclick=function(){ var k=tr.getAttribute('data-key');
+    if((tym.draft&&tym.draft.key===k)||tym.busy||!tymLeave()) return; tymEdit(k); }; });
+}
+function tymSetDraft(d){ tym.draft=d; tym.orig=JSON.stringify(d); tymList(); tymPanel();
+  var s=document.getElementById('tymSide'); if(d&&s&&window.innerWidth<900) s.scrollIntoView({block:'start'}); }
+function tymEdit(key){ var r=tymRows().filter(function(x){ return x.key===key; })[0]; if(!r){ tymSetDraft(null); return; }
+  var d={key:key,pid:r.pid,k:r.k,ucet:r.ucet,name:r.name,email:r.ucet?'':r.email,role:r.role||'Technik',g:r.g,jen:r.jen,obec:r.obec,pass:'',link:''};
+  tymSetDraft(d);
+  if(!r.pid&&!r.ucet){ // e-mail bez jména: navrhni člověka z týmu, jehož příjmení je v adrese
+    var loc=_tymFold(r.email.split('@')[0]).split(/[^a-z0-9]+/);
+    var c=tymRows().filter(function(x){ return x.pid&&!x.k&&loc.indexOf(_tymFold(x.name).split(/\s+/).pop())>=0; });
+    if(c.length===1){ tymLink(c[0]); tym.orig=JSON.stringify(tym.draft); tymPanel(); } }
+}
+function tymNew(ucet){ var s=tym.sel, g=s!=='all'&&s!=='x'?s:(ucet?'v:'+TYM_SVAZKY[0][0]:'ved');
+  if(ucet&&g==='ved') g='v:'+TYM_SVAZKY[0][0];
+  tymSetDraft({key:'',pid:'',k:'',ucet:ucet,name:'',email:'',role:g.indexOf('v:')===0?'Vlastník':'Technik',g:g,jen:g.indexOf('s:')===0,obec:'',pass:'',link:''}); 
+  var n=document.getElementById('tymName'); if(n) n.focus(); }
+function tymLink(r){ var d=tym.draft; d.link=r.pid; d.name=r.name; d.role=r.role; if(d.g==='ved'&&r.g.indexOf('s:')===0) d.g=r.g; }
+function _tymGroupOpts(d){
+  var o=function(g,full){ return '<option value="'+esc(g)+'"'+(g===d.g?' selected':'')+'>'+esc(_tymGLabel(g,full))+'</option>'; };
+  var own={}; HYDRANTY.forEach(function(h){ if(h.vlastnik) own[h.vlastnik]=1; }); if(d.g.indexOf('v:')===0) own[d.g.slice(2)]=1;
+  var sv=TYM_SVAZKY.map(function(s){ return s[0]; });
+  var ost=Object.keys(own).filter(function(v){ return sv.indexOf(v)<0; }).sort(function(a,b){ return a.localeCompare(b,'cs'); });
+  var pr=PRAC_ORDER.slice(); if(d.g.indexOf('s:')===0&&pr.indexOf(d.g.slice(2))<0) pr.push(d.g.slice(2));
+  return ((d.ucet&&d.g==='ved')||d.g==='x'?'<option value="'+d.g+'" selected>— vyber skupinu —</option>':'')+
+    '<optgroup label="VHOS">'+(d.ucet?'':o('ved'))+pr.map(function(p){ return o('s:'+p); }).join('')+'</optgroup>'+
+    '<optgroup label="Externí – svazky">'+sv.map(function(v){ return o('v:'+v); }).join('')+'</optgroup>'+
+    '<optgroup label="Externí – obce a ostatní">'+ost.map(function(v){ return o('v:'+v,true); }).join('')+'</optgroup>'; }
+function tymPanel(){
+  var box=document.getElementById('tymSide'); if(!box) return; var d=tym.draft;
+  if(!d){ box.innerHTML='<div class="tp-empty">Klikni na člověka v tabulce a tady ho upravíš.</div>'; return; }
+  var ext=d.g.indexOf('v:')===0, prac=d.g.indexOf('s:')===0, volni=(d.pid||d.ucet)?[]:tymRows().filter(function(r){ return r.pid&&!r.k; });
+  var vidi='';
+  if(ext){ var ts={}; HYDRANTY.forEach(function(h){ if(h.vlastnik===d.g.slice(2)){ var t=filterTown(h); if(t) ts[t]=1; } }); if(d.obec) ts[d.obec]=1;
+    vidi='<option value="">celý svazek / vlastníka</option>'+Object.keys(ts).sort(function(a,b){ return a.localeCompare(b,'cs'); }).map(function(t){ return '<option value="'+esc(t)+'"'+(t===d.obec?' selected':'')+'>jen '+esc(t)+'</option>'; }).join(''); }
+  else if(prac&&!d.ucet) vidi='<option value="1"'+(d.jen?' selected':'')+'>jen obce svého pracoviště</option><option value=""'+(d.jen?'':' selected')+'>vše (plný přístup)</option>';
+  var popis=d.g==='x'||(d.ucet&&d.g==='ved')?'Vyber skupinu, jinak se nepřihlásí.':ext?'Jen náhled na hydranty, bez úkolů a poznámek.':(prac&&(d.jen||d.ucet))?'Plná verze – úkoly, poznámky a změny jen pro obce pracoviště.':'Vidí a upravuje vše.';
+  box.innerHTML='<h3>'+(d.key?(d.ucet?'Společný účet':'Upravit přístup'):'Nový přístup')+'</h3>'+
+    (d.key?'':'<div class="tym-typ"><button id="tymT0" aria-pressed="'+!d.ucet+'">Člověk (e-mail)</button><button id="tymT1" aria-pressed="'+d.ucet+'">Společný účet</button></div>')+
+    '<label>'+(d.ucet?'Jméno účtu':'Jméno')+'<input id="tymName" type="text" autocomplete="off"'+(d.ucet?' autocapitalize="none" placeholder="např. svmt"':' placeholder="Jméno a příjmení"')+(d.ucet&&d.key?' disabled':'')+(volni.length?' list="tymVolni"':'')+' value="'+esc(d.name)+'"></label>'+
+    (volni.length?'<datalist id="tymVolni">'+volni.map(function(r){ return '<option value="'+esc(r.name)+'">'; }).join('')+'</datalist>':'')+
+    (d.key&&!d.pid&&!d.ucet?'<div class="tym-tip" id="tymTip"></div>':'')+
+    (d.ucet?'<label>'+(d.key?'Nové heslo (prázdné = beze změny)':'Heslo (min. 8 znaků)')+'<input id="tymPass" type="text" autocomplete="off" autocapitalize="none" value="'+esc(d.pass)+'"></label>'
+      :'<label>E-mail (prázdný = nepřihlašuje se)<input id="tymMail" type="email" autocomplete="off" placeholder="email@firma.cz" value="'+esc(d.email)+'"></label>'+
+       '<label>Role<select id="tymRole">'+_roleOpts(d.role)+'</select></label>')+
+    '<label>Skupina<select id="tymG">'+_tymGroupOpts(d)+'</select></label>'+
+    (vidi?'<label>Co uvidí<select id="tymV">'+vidi+'</select></label>':'')+
+    '<div class="tym-pop">'+popis+'</div>'+
+    '<button id="tymSave" class="tym-save">'+(d.key?'Uložit změny':(d.ucet?'Založit účet':'Přidat'))+'</button>'+
+    (d.key?'<button id="tymDel" class="tym-del">'+(d.k?'Zrušit přístup':'Odebrat z týmu')+'</button>':'');
+  var $=function(id){ return document.getElementById(id); };
+  var tip=function(){ var t=$('tymTip'); if(t) t.textContent=d.link?'Propojí se s člověkem z týmu: '+d.name+'. Zkontroluj a ulož.':'E-mail zatím nemá jméno. Napiš ho, nebo vyber člověka z týmu.'; };
+  var again=function(id){ tymPanel(); var e=$(id); if(e) e.focus(); };
+  tip();
+  if(!d.key){ $('tymT0').onclick=function(){ if(d.ucet) tymNew(false); }; $('tymT1').onclick=function(){ if(!d.ucet) tymNew(true); }; }
+  $('tymName').oninput=function(){ d.name=this.value; if(d.pid||d.ucet) return; d.link='';
+    var f=_tymFold(d.name), m=volni.filter(function(r){ return f&&_tymFold(r.name)===f; });
+    if(m.length===1){ tymLink(m[0]); again('tymName'); } else tip(); };
+  if($('tymPass')) $('tymPass').oninput=function(){ d.pass=this.value; };
+  if($('tymMail')) $('tymMail').oninput=function(){ d.email=this.value; };
+  if($('tymRole')) $('tymRole').onchange=function(){ d.role=this.value; };
+  $('tymG').onchange=function(){ var bylExt=d.g.indexOf('v:')===0, bylVse=d.g==='ved'||(d.g.indexOf('s:')===0&&!d.jen); d.g=this.value; d.obec='';
+    var e=d.g.indexOf('v:')===0; if(e) d.role='Vlastník'; else if(d.role==='Vlastník') d.role='Technik';
+    d.jen=d.g.indexOf('s:')===0&&(bylExt||!d.key||!bylVse); again('tymG'); };
+  if($('tymV')) $('tymV').onchange=function(){ if(ext) d.obec=this.value; else d.jen=!!this.value; again('tymV'); };
+  $('tymSave').onclick=tymSave; if($('tymDel')) $('tymDel').onclick=tymDel;
+}
+function _tymScope(d){ if(d.g.indexOf('v:')===0) return {vlastnik:d.g.slice(2),obec:d.obec||''};
+  return d.g.indexOf('s:')===0&&(d.jen||d.ucet)?{stredisko:d.g.slice(2)}:null; }
+function tymSave(){
+  var d=tym.draft; if(!d||tym.busy) return;
+  if(!window._FDB||!tym.logins){ alert('Offline – nelze uložit.'); return; }
+  var o=JSON.parse(tym.orig), name=d.name.trim(), u={}, now=Date.now(), email, pid='', pred=null;
+  var sc=_tymScope(d), old=(d.k&&tym.scopes[d.k])||null;
+  if(d.ucet){
+    name=name.toLowerCase(); email=flUcetEmail(name);
+    if(!sc){ alert('Společný účet musí mít vybrané pracoviště nebo svazek.'); return; }
+    if(!d.key||d.pass){ var err=flUcetCheck(name,d.pass); if(err){ alert(err); return; } }
+    if(!d.key&&tym.logins[_flAccKey(email)]){ alert('Účet „'+name+'“ už existuje. Najdeš ho v tabulce a tam mu můžeš změnit heslo.'); return; }
+  } else {
+    email=d.email.trim().toLowerCase();
+    if(!name){ alert('Vyplň jméno.'); return; }
+    if(email&&!/^[^\s@\/#$\[\]]+@[^\s@\/#$\[\]]+\.[^\s@\/#$\[\]]+$/.test(email)){ alert('Zadej platný e-mail.'); return; }
+    if(flUcetName(email)){ alert('Tohle je adresa společného účtu, nejde použít jako e-mail člověka.'); return; }
+    if(d.g==='x'&&email){ alert('Vyber svazek nebo obec, jinak by člověk viděl úplně vše.'); return; }
+    if(!d.key&&!email&&!confirm('Bez e-mailu se '+name+' nepřihlásí, bude jen v seznamu týmu. Přidat?')) return;
+  }
+  var k=email?_flAccKey(email):'';
+  if(k!==d.k){
+    if(d.k&&o.email.toLowerCase()===String(window._FL_EMAIL||'').toLowerCase()){ alert('Vlastní přihlašovací e-mail si tady změnit nemůžeš.'); return; }
+    if(k&&tym.logins[k]){ var jiny=tymRows().filter(function(r){ return r.k===k; })[0];
+      if(jiny&&jiny.pid){ alert('E-mail '+email+' už má '+jiny.name+'.'); return; }
+      if(!confirm('E-mail '+email+' už přístup má. Propojit ho s tímto člověkem a nastavit mu, co je teď vybrané?')) return; }
+    if(d.k&&!k&&!confirm(name+' se už nepřihlásí (e-mail je prázdný). Pokračovat?')) return;
+    if(d.k){ u['florian_login_email/'+d.k]=null; u['florian_config/obce_pristup/'+d.k]=null; }
+  }
+  if(k&&d.k&&old&&(old.vlastnik||old.stredisko)&&!sc&&!confirm(name+' teď uvidí úplně vše (plný přístup). Pokračovat?')) return;
+  if(k){
+    if(k!==d.k) u['florian_login_email/'+k]=email;
+    var same=k===d.k&&(sc?!!old&&(old.vlastnik||'')===(sc.vlastnik||'')&&(old.obec||'')===(sc.obec||'')&&(old.stredisko||'')===(sc.stredisko||''):!old);
+    if(!same) u['florian_config/obce_pristup/'+k]=sc?Object.assign({ts:now},sc):null;
+  }
+  if(!d.ucet){
+    var prac=d.g.indexOf('s:')===0?d.g.slice(2):'';
+    pid=d.pid||d.link;
+    if(!pid){ pid=_FDB.ref('florian_lide').push().key; u['florian_lide/'+pid]={jmeno:name,role:d.role,pracoviste:prac,email:email,ts:now}; }
+    else { var p=lide[pid]; if(!p){ alert('Tenhle člověk mezitím z týmu zmizel. Zavři okno a otevři ho znovu.'); return; }
+      var put=function(f,v){ if((p[f]||'')!==v) u['florian_lide/'+pid+'/'+f]=v; };
+      put('jmeno',name); put('role',d.role); put('email',email);
+      if(d.g!==o.g||(d.link&&prac)) put('pracoviste',prac); }
+  }
+  if(d.ucet&&d.pass) pred=function(){ return flUcetZaloz(name,d.pass,!!d.key); };
+  if(!pred&&!Object.keys(u).length){ flToast('Nic se nezměnilo'); return; }
+  tymRun(function(){ return (pred?pred():Promise.resolve()).then(function(){ return Object.keys(u).length?_FDB.ref().update(u):null; }); },
+    d.ucet?'✓ Účet „'+name+'“ uložen':'✓ '+name+' – uloženo', d.ucet?'a:'+k:'p:'+pid);
+}
+function tymDel(){
+  var d=tym.draft; if(!d||!d.key||tym.busy) return;
+  if(!window._FDB||!tym.logins){ alert('Offline – nelze uložit.'); return; }
+  var o=JSON.parse(tym.orig), kdo=o.name||o.email;
+  if(d.k&&!d.ucet&&o.email.toLowerCase()===String(window._FL_EMAIL||'').toLowerCase()){ alert('Vlastní přístup si zrušit nemůžeš.'); return; }
+  if(!confirm(d.k?'Zrušit přístup pro '+kdo+'?'+(d.pid?' Zmizí i ze seznamu týmu.':''):'Odebrat '+kdo+' z týmu?')) return;
+  var u={}; if(d.k){ u['florian_login_email/'+d.k]=null; u['florian_config/obce_pristup/'+d.k]=null; }
+  if(d.pid) u['florian_lide/'+d.pid]=null;
+  tymRun(function(){ return _FDB.ref().update(u); },'✓ '+kdo+' – '+(d.k?'přístup zrušen':'odebráno z týmu'),'');
+}
+function tymRun(fn,zprava,key){ // zápis jedním update() = uloží se všechno, nebo nic
+  tym.busy=true; var b=document.getElementById('tymSave'); if(b){ b.disabled=true; b.textContent='Ukládám…'; }
+  fn().then(function(){ return tymLoad(); }).then(function(){ tym.busy=false; if(!tymIsOpen()) return; if(key) tymEdit(key); else tymSetDraft(null); flToast(zprava); })
+    .catch(function(e){ tym.busy=false; tymPanel(); alert('Nepovedlo se uložit: '+flUcetErr(e)); });
+}
 
 /* ===== Push notifikace (FCM) — mechanika jako AquaCtrl (sdílený moje-budky) =====
    Klient zaregistruje token do florian_push_tokens/<devId> = {token, person, jmeno, ua, ts}.
@@ -4841,7 +4977,7 @@ function flApplyMyPracDefault(){
   applyFilter();
 }
 // ---- Tým + Sdílet appku: jen pro admina ----
-function flApplyAdminUI(){ var a=!!window._FL_ADMIN; try{ rezAdminUI(); }catch(_){} ['lideBtn','shareBtn','promoBtn','promoHBtn','revUploadBtn','qrPairBtn'].forEach(function(id){ var b=document.getElementById(id); if(b) b.style.display=a?'':'none'; }); if(!a){ var lp=document.getElementById('lidePanel'); if(lp) lp.classList.remove('open'); } if(typeof flApplyRoleUI==='function') flApplyRoleUI(); }
+function flApplyAdminUI(){ var a=!!window._FL_ADMIN; try{ rezAdminUI(); }catch(_){} ['lideBtn','shareBtn','promoBtn','promoHBtn','revUploadBtn','qrPairBtn'].forEach(function(id){ var b=document.getElementById(id); if(b) b.style.display=a?'':'none'; }); if(!a) tymClose(true); if(typeof flApplyRoleUI==='function') flApplyRoleUI(); }
 
 // ---- QR párování: správce vybere e-mail povoleného uživatele -> server vyrobí přihlašovací odkaz -> QR -> uživatel sejme tabletem ----
 function flQrPairClose(){ var ov=document.getElementById('qpOv'); if(ov&&ov.parentNode) ov.parentNode.removeChild(ov); }
@@ -5077,7 +5213,7 @@ function buildGisPanel(){ var panel=document.getElementById('gisPanel'); if(!pan
 }
 function flApplyRoleUI(){ flUpdChangeCount(); var gp=document.getElementById('gisPanel'); if(gp&&gp.classList.contains('open')) buildGisPanel(); }
 (function(){ var b=document.getElementById('gisBtn'); if(!b) return; b.onclick=function(e){ e.stopPropagation();
-  ['ownPanel','townPanel','stredPanel','menuPanel','ukolPanel','lidePanel','pushPanel','revListPanel'].forEach(function(id){ var pp=document.getElementById(id); if(pp) pp.classList.remove('open'); });
+  ['ownPanel','townPanel','stredPanel','menuPanel','ukolPanel','pushPanel','revListPanel'].forEach(function(id){ var pp=document.getElementById(id); if(pp) pp.classList.remove('open'); });
   var panel=document.getElementById('gisPanel'); buildGisPanel(); panel.classList.toggle('open'); if(panel.classList.contains('open')) panel.style.top=(b.offsetTop+b.offsetHeight+6)+'px'; };
 })();
 // ---- Nahrání revizí do Firebase (uzel florian_revize) pro denní notifikace ----
@@ -5303,7 +5439,7 @@ function flImport(files){ if(!files||!files.length) return;
     _FDB.ref('florian_ukoly').on('value',function(sn){ ukoly=sn.val()||{}; if(typeof refreshUkolBadge==='function')refreshUkolBadge(); }, function(){});
     _FDB.ref('florian_gis_requests').limitToLast(30).on('value',function(sn){ var out=[]; sn.forEach(function(c){ var v=c.val()||{}; if(v.ts) out.push(v); }); out.sort(function(a,b){ return (a.ts||0)-(b.ts||0); }); if(typeof flRenderGisReq==='function') flRenderGisReq(out); }, function(){});
     var _lideFirst=true;
-    _FDB.ref('florian_lide').on('value',function(sn){ lide=sn.val()||{}; var lp=document.getElementById('lidePanel'); if(lp&&lp.classList.contains('open')&&typeof buildLidePanel==='function') buildLidePanel(); try{ flApplyMyPracDefault(); }catch(_){} try{ flApplyRoleUI(); }catch(_){} if(_lideFirst){ _lideFirst=false; if(typeof flPushAutoRenew==='function') setTimeout(flPushAutoRenew,800); try{ flPresencePush(); }catch(_){} } }, function(){});
+    _FDB.ref('florian_lide').on('value',function(sn){ lide=sn.val()||{}; if(tymIsOpen()) tymList(); try{ flApplyMyPracDefault(); }catch(_){} try{ flApplyRoleUI(); }catch(_){} if(_lideFirst){ _lideFirst=false; if(typeof flPushAutoRenew==='function') setTimeout(flPushAutoRenew,800); try{ flPresencePush(); }catch(_){} } }, function(){});
     // jednorázový seed týmu (jen když je uzel úplně prázdný) – zápis do florian_lide smí jen admin
     if(window._FL_ADMIN) _FDB.ref('florian_lide').get().then(function(sn){ if(!sn.exists()){ [['Aleš Bubák','Mistr'],['Halva','Mistr']].forEach(function(pair){ var r=_FDB.ref('florian_lide').push(); r.set({jmeno:pair[0],role:pair[1],pracoviste:'',ts:Date.now()}); }); } }).catch(function(){});
   }
@@ -5453,9 +5589,8 @@ function flImport(files){ if(!files||!files.length) return;
               if(s.exists()) flApplyObecScope(s.val()); }).catch(function(){});
           }
           flStartData();
-          try{ var lp=document.getElementById('lidePanel'); if(lp&&lp.classList.contains('open')&&typeof buildLidePanel==='function') buildLidePanel(); }catch(_){}
         } else {
-          flLoginOverlay((flUcetName(user.email)?'Účet <b>'+esc(flUcetName(user.email))+'</b>':'Tenhle e-mail (<b>'+esc(user.email||'')+'</b>)')+' zatím nemá přístup do Floriána. Ozvi se správci (Petr Kobelka), ať tě přidá do „Přístup (e-maily)".');
+          flLoginOverlay((flUcetName(user.email)?'Účet <b>'+esc(flUcetName(user.email))+'</b>':'Tenhle e-mail (<b>'+esc(user.email||'')+'</b>)')+' zatím nemá přístup do Floriána. Ozvi se správci (Petr Kobelka), ať tě přidá v okně „Tým a přístupy".');
           auth.signOut();
         }
       }).catch(function(){ flLoginOverlay('Nepodařilo se ověřit přístup, zkus to prosím znovu.'); });
