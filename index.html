@@ -1109,6 +1109,9 @@ body.zasah .ni-acts button{min-height:52px;font-size:16px}
 .tym-typ button{flex:1;min-height:40px;border:1px solid var(--blue);border-radius:8px;background:#fff;color:var(--blue);font-size:13px!important}
 .tym-typ button[aria-pressed=true]{background:var(--blue);color:#fff}
 .tym-tip,.tym-pop{font-size:13px;line-height:1.4;background:#eef2f5;border-radius:8px;padding:9px 11px}
+.tym-posta{border-top:1px solid #d5dde5;padding-top:12px;display:flex;flex-direction:column;gap:8px;font-size:13px;color:#55626e}
+.tym-posta textarea{width:100%;box-sizing:border-box;border:1px solid #8a97a3;border-radius:8px;padding:8px 10px;font:inherit;font-size:13px;line-height:1.4;color:var(--ink);resize:vertical;overflow-wrap:anywhere}
+.tym-posta button{border:1px solid var(--blue);border-radius:8px;min-height:44px;font-weight:700!important;background:#fff;color:var(--blue)}
 .tym-save,.tym-del{border:0;border-radius:8px;min-height:44px;font-weight:700!important;background:var(--blue);color:#fff}
 .tym-del{background:#fdecec;color:#b71c1c}
 @media (max-width:899px){
@@ -1581,7 +1584,7 @@ let COVERAGE_RADIUS = 200; // metrů, dle ČSN 73 0873 (přepínatelné selektor
 const PRUTOK_MIN = 4;        // l/s – min. odběr dle ČSN 73 0873 (rodinné domy / objekty do 120 m²)
 const PRUTOK_MIN_LMIN = PRUTOK_MIN*60; // totéž v l/min (240) – zobrazení na obrazovce
 const TLAK_STAT_MIN = 0.2;   // MPa – min. hydrostatický přetlak pro splnění ČSN (dohodnuto 0,2 MPa)
-const APP_VERSION = '1.273';
+const APP_VERSION = '1.274';
 const APP_YEAR = 2026;
 const APP_UPDATED = '28. 12. 2026';
 
@@ -4736,7 +4739,7 @@ function flUcetErr(e){ var c=e&&e.code||'';
    a rozsah z florian_config/obce_pristup. Propojuje je pole florian_lide/<pid>/email.
    Přístup bez propojeného člověka je samostatný řádek „bez jména“ (společný účet jméno + heslo nikdy člověka nemá). */
 var TYM_SVAZKY=[['Skupinový vodovod Moravskotřebovska','SVMT'],['Svazek obcí skupinového vodovodu Malá Haná','Malá Haná'],['Svazek obcí Vodovody Poličsko','Vodovody Poličsko'],['Svazek majitelů skupinového vodovodu Janov - Strakov - Mikuleč','JSM'],['SO TEPLICE','Teplice']];
-var tym={sel:'all',q:'',logins:null,scopes:{},draft:null,orig:'',busy:false};
+var tym={sel:'all',q:'',logins:null,scopes:{},hesla:{},draft:null,orig:'',busy:false}; // hesla = jen právě nastavená, v paměti do zavření okna
 function tymIsOpen(){ return !!document.getElementById('tymOv'); }
 function _tymFold(s){ return String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim(); }
 function _tymOwner(v){ for(var i=0;i<TYM_SVAZKY.length;i++) if(TYM_SVAZKY[i][0]===v) return TYM_SVAZKY[i][1]; return v; }
@@ -4766,7 +4769,7 @@ function tymLoad(){
 function tymMsg(t){ var el=document.getElementById('tymMsg'); if(el){ el.textContent=t; el.style.display=t?'':'none'; } }
 function tymOpen(){
   if(!window._FL_ADMIN||tymIsOpen()) return;
-  tym.sel='all'; tym.q=''; tym.draft=null; tym.logins=null; tym.scopes={}; tym.busy=false;
+  tym.sel='all'; tym.q=''; tym.draft=null; tym.logins=null; tym.scopes={}; tym.hesla={}; tym.busy=false;
   var ov=document.createElement('div'); ov.id='tymOv';
   ov.innerHTML='<div class="tym-win" role="dialog" aria-modal="true" aria-label="Tým a přístupy" tabindex="-1">'+
     '<div class="tym-head"><h2>Tým a přístupy</h2><label>Hledat <input id="tymQ" type="search" placeholder="jméno nebo e-mail" autocomplete="off"></label>'+
@@ -4782,7 +4785,7 @@ function tymOpen(){
   ov.firstChild.focus();
   tymList(); tymPanel(); tymLoad();
 }
-function tymClose(force){ if(!force&&(tym.busy||!tymLeave())) return; tym.draft=null; var ov=document.getElementById('tymOv'); if(ov) ov.remove(); }
+function tymClose(force){ if(!force&&(tym.busy||!tymLeave())) return; tym.draft=null; tym.hesla={}; var ov=document.getElementById('tymOv'); if(ov) ov.remove(); }
 function tymLeave(){ return !tym.draft||JSON.stringify(tym.draft)===tym.orig||confirm('Zahodit neuložené změny?'); }
 function tymList(){
   var nav=document.getElementById('tymNav'), main=document.getElementById('tymMain'); if(!nav||!main) return;
@@ -4842,6 +4845,7 @@ function tymPanel(){
   if(ext){ var ts={}; HYDRANTY.forEach(function(h){ if(h.vlastnik===d.g.slice(2)){ var t=filterTown(h); if(t) ts[t]=1; } }); if(d.obec) ts[d.obec]=1;
     vidi='<option value="">celý svazek / vlastníka</option>'+Object.keys(ts).sort(function(a,b){ return a.localeCompare(b,'cs'); }).map(function(t){ return '<option value="'+esc(t)+'"'+(t===d.obec?' selected':'')+'>jen '+esc(t)+'</option>'; }).join(''); }
   else if(prac&&!d.ucet) vidi='<option value="1"'+(d.jen?' selected':'')+'>jen obce svého pracoviště</option><option value=""'+(d.jen?'':' selected')+'>vše (plný přístup)</option>';
+  var posta=d.ucet&&d.k?_tymPosta(d):'';
   var popis=d.g==='x'||(d.ucet&&d.g==='ved')?'Vyber skupinu, jinak se nepřihlásí.':ext?'Jen náhled na hydranty, bez úkolů a poznámek.':(prac&&(d.jen||d.ucet))?'Plná verze – úkoly, poznámky a změny jen pro obce pracoviště.':'Vidí a upravuje vše.';
   box.innerHTML='<h3>'+(d.key?(d.ucet?'Společný účet':'Upravit přístup'):'Nový přístup')+'</h3>'+
     (d.key?'':'<div class="tym-typ"><button id="tymT0" aria-pressed="'+!d.ucet+'">Člověk (e-mail)</button><button id="tymT1" aria-pressed="'+d.ucet+'">Společný účet</button></div>')+
@@ -4855,7 +4859,9 @@ function tymPanel(){
     (vidi?'<label>Co uvidí<select id="tymV">'+vidi+'</select></label>':'')+
     '<div class="tym-pop">'+popis+'</div>'+
     '<button id="tymSave" class="tym-save">'+(d.key?'Uložit změny':(d.ucet?'Založit účet':'Přidat'))+'</button>'+
-    (d.key?'<button id="tymDel" class="tym-del">'+(d.k?'Zrušit přístup':'Odebrat z týmu')+'</button>':'');
+    (d.key?'<button id="tymDel" class="tym-del">'+(d.k?'Zrušit přístup':'Odebrat z týmu')+'</button>':'')+
+    (posta?'<div class="tym-posta"><label>Údaje k odeslání<textarea id="tymPosta" rows="16" spellcheck="false">'+esc(posta)+'</textarea></label>'+
+      (tym.hesla[d.k]?'':'<div>Heslo tu Florián nezná, doplň ho do textu před kopírováním.</div>')+'<button id="tymCopy">📋 Zkopírovat vše</button></div>':'');
   var $=function(id){ return document.getElementById(id); };
   var tip=function(){ var t=$('tymTip'); if(t) t.textContent=d.link?'Propojí se s člověkem z týmu: '+d.name+'. Zkontroluj a ulož.':'E-mail zatím nemá jméno. Napiš ho, nebo vyber člověka z týmu.'; };
   var again=function(id){ tymPanel(); var e=$(id); if(e) e.focus(); };
@@ -4864,6 +4870,9 @@ function tymPanel(){
   $('tymName').oninput=function(){ d.name=this.value; if(d.pid||d.ucet) return; d.link='';
     var f=_tymFold(d.name), m=volni.filter(function(r){ return f&&_tymFold(r.name)===f; });
     if(m.length===1){ tymLink(m[0]); again('tymName'); } else tip(); };
+  if($('tymCopy')) $('tymCopy').onclick=function(){ var ta=$('tymPosta'), ok=function(){ flToast('📋 Zkopírováno – vlož do e-mailu nebo zprávy'); };
+    var ruc=function(){ ta.focus(); ta.select(); var x=false; try{ x=document.execCommand('copy'); }catch(e){} if(x) ok(); else alert('Kopírování nejde. Text je označený, zkopíruj ho přes Ctrl+C.'); };
+    if(navigator.clipboard&&navigator.clipboard.writeText) navigator.clipboard.writeText(ta.value).then(ok,ruc); else ruc(); };
   if($('tymPass')) $('tymPass').oninput=function(){ d.pass=this.value; };
   if($('tymMail')) $('tymMail').oninput=function(){ d.email=this.value; };
   if($('tymRole')) $('tymRole').onchange=function(){ d.role=this.value; };
@@ -4873,6 +4882,10 @@ function tymPanel(){
   if($('tymV')) $('tymV').onchange=function(){ if(ext) d.obec=this.value; else d.jen=!!this.value; again('tymV'); };
   $('tymSave').onclick=tymSave; if($('tymDel')) $('tymDel').onclick=tymDel;
 }
+/* text k odeslání: odkaz + jméno + heslo společného účtu (heslo jen když bylo právě nastavené, nikam se neukládá) */
+function _tymPosta(d){ var s=tym.scopes[d.k]||{}, co=s.vlastnik?(s.obec||s.vlastnik):s.stredisko?('pracoviště '+(PRAC_NAME[s.stredisko]||s.stredisko)):''; if(!co) return '';
+  return 'Dobrý den,\nposílám přístup do mapy požárních hydrantů Florián ('+co+').\n\nOdkaz: '+(s.vlastnik?rezUrl('M',s.vlastnik):rezUrl('P'))+
+    '\nJméno: '+flUcetName(tym.logins[d.k])+'\nHeslo: '+(tym.hesla[d.k]||'(doplňte)')+'\n\nJméno a heslo zadejte v přihlašovacím okně dole, u „Máte jméno a heslo“.'; }
 function _tymScope(d){ if(d.g.indexOf('v:')===0) return {vlastnik:d.g.slice(2),obec:d.obec||''};
   return d.g.indexOf('s:')===0&&(d.jen||d.ucet)?{stredisko:d.g.slice(2)}:null; }
 function tymSave(){
@@ -4917,7 +4930,7 @@ function tymSave(){
       put('jmeno',name); put('role',d.role); put('email',email);
       if(d.g!==o.g||(d.link&&prac)) put('pracoviste',prac); }
   }
-  if(d.ucet&&d.pass) pred=function(){ return flUcetZaloz(name,d.pass,!!d.key); };
+  if(d.ucet&&d.pass) pred=function(){ return flUcetZaloz(name,d.pass,!!d.key).then(function(){ tym.hesla[k]=d.pass; }); };
   if(!pred&&!Object.keys(u).length){ flToast('Nic se nezměnilo'); return; }
   tymRun(function(){ return (pred?pred():Promise.resolve()).then(function(){ return Object.keys(u).length?_FDB.ref().update(u):null; }); },
     d.ucet?'✓ Účet „'+name+'“ uložen':'✓ '+name+' – uloženo', d.ucet?'a:'+k:'p:'+pid);

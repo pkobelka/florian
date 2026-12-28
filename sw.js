@@ -1,6 +1,6 @@
 // Florián – samostatný service worker pro /florian/
 // Účel: vlastní scope (oddělení od dalších PWA) a instalace na plochu.
-const CACHE = 'florian-v276';
+const CACHE = 'florian-v277';
 const ASSETS = [
   './',
   './index.html',

@@ -6,7 +6,11 @@ https://pkobelka.github.io/florian/ · repo `pkobelka/florian`, větev `main`.
 
 ## Aktuální verze
 - `APP_VERSION` v `index.html` a `CACHE` v `sw.js` — **při každém nasazení obojí zvýšit**.
-- Nyní: **v1.273** (28. 12. 2026), cache `florian-v276`. (Nasazuje se přes merge dev větve do `main`.)
+- Nyní: **v1.274** (28. 12. 2026), cache `florian-v277`. (Nasazuje se přes merge dev větve do `main`.)
+
+## Hotovo v1.274 — Údaje k odeslání u společného účtu
+- Okno Tým → společný účet: dole hotový text (odkaz na náhled svazku, jméno, heslo) a **📋 Zkopírovat vše** (`_tymPosta`). Text jde před kopírováním upravit.
+- Heslo se do textu doplní jen hned po založení / změně (`tym.hesla`, v paměti do zavření okna). **Nikam se neukládá**, jinak ho správce dopíše. Cache `florian-v277`.
 
 ## Hotovo v1.273 — Okno „Tým a přístupy“ místo dlouhého sloupce
 - Tlačítko **👥 Tým** (jen správce) otevře velké okno (`tymOpen`, `#tymOv`): vlevo skupiny s počty (VHOS: vedení a technici + pracoviště;
